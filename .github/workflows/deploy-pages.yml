@@ -18,7 +18,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -47,6 +47,18 @@ jobs:
         with:
           path: "_site"
 
-      - name: Deploy to GitHub Pages
+      # Tránh lỗi tạm thời "No artifacts named github-pages" khi deploy chạy
+      # trước lúc artifact kịp hiển thị — chờ một chút cho ổn định.
+      - name: Wait for artifact to settle
+        run: sleep 15
+
+      - name: Deploy to GitHub Pages (attempt 1)
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # Tự động thử lại nếu lần đầu thất bại (thường là lỗi flake nói trên).
+      - name: Deploy to GitHub Pages (retry)
+        if: steps.deployment.outcome == 'failure'
+        id: deployment_retry
         uses: actions/deploy-pages@v4
