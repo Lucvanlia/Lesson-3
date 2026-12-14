@@ -96,6 +96,7 @@ for (const subj of meta.subjects) {
     totalGoc,
     chapters,
     essays: subj.essays || [],
+    keywords: subj.keywords || [],
   };
 
   subjectsIndex.push({

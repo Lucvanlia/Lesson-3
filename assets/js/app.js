@@ -27,6 +27,8 @@
     example: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4l4 9a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 16l4-9V3z"/><line x1="9" y1="3" x2="15" y2="3"/><line x1="7.5" y1="12" x2="16.5" y2="12"/></svg>`,
     info: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
     grid: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>`,
+    save: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`,
+    marker: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h6l10-10a2.5 2.5 0 0 0-3.5-3.5L5 17.5z"/><path d="M12.5 6.5l3.5 3.5"/><path d="M3 21l1.5-4"/></svg>`,
   };
 
   function loadJson(key) {
@@ -85,6 +87,176 @@
     return esc(text)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/\*(.+?)\*/g, "<em>$1</em>");
+  }
+
+  /* ------------------------------------------------------------------
+     HIGHLIGHT CÁ NHÂN THEO LỰA CHỌN — người học bôi đen một đoạn trong câu
+     hỏi rồi bấm "Thêm highlight"; đoạn đó của ĐÚNG câu đó được tô ĐỎ và lưu
+     trên trình duyệt (localStorage). Bấm vào đoạn đỏ để bỏ. Không có tô tự
+     động. Dữ liệu xuất/nhập được bằng file JSON để mang sang máy khác.
+     Cấu trúc: hlStore = { [subjectId]: { [questionId]: ["đoạn đã chọn", …] } }
+     ------------------------------------------------------------------ */
+  const HL_KEY = "ontap_highlights_v2";
+  const hlStore = loadJson(HL_KEY);
+  function saveHlStore() { saveJson(HL_KEY, hlStore); }
+  function qHighlights(subjectId, questionId) {
+    return (hlStore[subjectId] && hlStore[subjectId][questionId]) || [];
+  }
+  function setQHighlights(subjectId, questionId, arr) {
+    if (!hlStore[subjectId]) hlStore[subjectId] = {};
+    if (arr && arr.length) hlStore[subjectId][questionId] = arr;
+    else {
+      delete hlStore[subjectId][questionId];
+      if (!Object.keys(hlStore[subjectId]).length) delete hlStore[subjectId];
+    }
+    saveHlStore();
+  }
+  function hlCount() {
+    let spans = 0, qs = 0;
+    for (const s of Object.values(hlStore))
+      for (const arr of Object.values(s)) { qs++; spans += arr.length; }
+    return { spans, qs };
+  }
+
+  // Regex khớp đúng chuỗi đã chọn; mọi khoảng trắng khớp \s+ để chịu được
+  // xuống dòng / nhiều dấu cách trong văn bản gốc.
+  function compileLiteralRegex(list) {
+    if (!list || !list.length) return null;
+    const alts = list
+      .slice()
+      .sort((a, b) => b.length - a.length)
+      .map((k) =>
+        esc(String(k))
+          .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+          .replace(/\s+/g, "\\s+")
+      )
+      .filter(Boolean);
+    if (!alts.length) return null;
+    return new RegExp(`(${alts.join("|")})`, "g");
+  }
+
+  // Bọc <mark> chỉ ở phần NGOÀI các <mark> đã có (tránh lồng nhau).
+  function wrapOutsideMarks(html, re) {
+    if (!re) return html;
+    return html
+      .split(/(<mark[^>]*>[\s\S]*?<\/mark>)/g)
+      .map((seg) =>
+        seg.indexOf("<mark") === 0
+          ? seg
+          : seg.replace(re, (m) => `<mark class="hl-user" title="Bấm để bỏ tô">${m}</mark>`)
+      )
+      .join("");
+  }
+  // raw = văn bản gốc; questionId có thì áp các highlight đã lưu của câu đó.
+  function highlightText(raw, subjectId, questionId) {
+    const html = esc(String(raw == null ? "" : raw));
+    if (!questionId) return html;
+    return wrapOutsideMarks(html, compileLiteralRegex(qHighlights(subjectId, questionId)));
+  }
+
+  // Lấy đoạn người dùng vừa bôi đen, nếu nằm trong phần tử cho phép.
+  function getSelectionWithin(containerEl) {
+    const sel = window.getSelection && window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return "";
+    if (!containerEl || !containerEl.contains(sel.anchorNode) || !containerEl.contains(sel.focusNode)) return "";
+    return sel.toString().replace(/\s+/g, " ").trim();
+  }
+
+  /* ---------- Panel "Sao lưu highlight" (xuất / nhập JSON / xóa) ---------- */
+  let hlPanelOpen = false;
+
+  function updateHlButton() {
+    const btn = document.getElementById("btn-hl-manager");
+    if (!btn) return;
+    const { spans } = hlCount();
+    btn.innerHTML = `${ICONS.save} Sao lưu highlight${spans ? ` (${spans})` : ""}`;
+    btn.classList.toggle("btn-primary", hlPanelOpen);
+  }
+
+  function downloadHlJson() {
+    const blob = new Blob([JSON.stringify(hlStore, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "highlight-ontap.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function importHlJson(file, subj, ch) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      let data;
+      try {
+        data = JSON.parse(String(reader.result));
+      } catch {
+        alert("File JSON không hợp lệ.");
+        return;
+      }
+      if (!data || typeof data !== "object") {
+        alert("File JSON không đúng định dạng highlight.");
+        return;
+      }
+      // Hợp nhất: giữ highlight hiện có, bản nhập ghi đè theo từng câu.
+      for (const sid of Object.keys(data)) {
+        if (!data[sid] || typeof data[sid] !== "object") continue;
+        if (!hlStore[sid]) hlStore[sid] = {};
+        for (const qid of Object.keys(data[sid])) {
+          const arr = data[sid][qid];
+          if (Array.isArray(arr) && arr.length) hlStore[sid][qid] = arr.map(String);
+        }
+      }
+      saveHlStore();
+      refreshAfterHlChange(subj, ch);
+      alert("Đã nhập highlight từ file. Các câu tương ứng sẽ được tô theo file của bạn.");
+    };
+    reader.readAsText(file);
+  }
+
+  function refreshAfterHlChange(subj, ch) {
+    const quizPane = document.getElementById("quiz-pane");
+    if (quizPane && !quizPane.hidden) renderQuizPane(subj, ch);
+    updateHlButton();
+    renderHlManager(subj, ch);
+  }
+
+  function renderHlManager(subj, ch) {
+    const mount = document.getElementById("hl-manager-mount");
+    if (!mount) return;
+    if (!hlPanelOpen) { mount.innerHTML = ""; return; }
+    const { spans, qs } = hlCount();
+    mount.innerHTML = `
+      <div class="hl-panel">
+        <div class="hl-info">
+          Bôi đen một đoạn trong câu hỏi rồi bấm <strong>Thêm highlight</strong> để tô đỏ đoạn đó; bấm vào đoạn đỏ để bỏ.
+          Highlight lưu trên trình duyệt này${spans ? ` — hiện có <strong>${spans}</strong> đoạn trong <strong>${qs}</strong> câu` : ""}.
+        </div>
+        <div class="hl-add-row">
+          <button type="button" class="btn btn-primary btn-sm" id="hl-export" ${spans ? "" : "disabled"}>${ICONS.save} Xuất file JSON</button>
+          <button type="button" class="btn btn-sm" id="hl-import-btn">Nhập file JSON</button>
+          <input type="file" id="hl-import" accept="application/json,.json" hidden>
+          <button type="button" class="btn btn-sm" id="hl-clear" ${spans ? "" : "disabled"}>Xóa tất cả</button>
+        </div>
+        <div class="hl-hint">Mang sang điện thoại: xuất file ở máy này → mở web trên điện thoại → bấm "Nhập file JSON" và chọn file.</div>
+      </div>
+    `;
+
+    mount.querySelector("#hl-export").addEventListener("click", downloadHlJson);
+    const fileInput = mount.querySelector("#hl-import");
+    mount.querySelector("#hl-import-btn").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) importHlJson(f, subj, ch);
+      e.target.value = "";
+    });
+    mount.querySelector("#hl-clear").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ highlight đã lưu trên trình duyệt này?")) return;
+      for (const k of Object.keys(hlStore)) delete hlStore[k];
+      saveHlStore();
+      refreshAfterHlChange(subj, ch);
+    });
   }
 
   function sameSet(a, b) {
@@ -828,13 +1000,25 @@
           </button>
         </div>
 
-        <div style="display:flex;gap:8px;align-items:center;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm ${hlPanelOpen ? "btn-primary" : ""}" id="btn-hl-manager">${ICONS.save} Sao lưu highlight${hlCount().spans ? ` (${hlCount().spans})` : ""}</button>
           <button type="button" class="btn btn-sm hide-tablet ${quizState.splitView ? "btn-primary" : ""}" id="btn-toggle-split" title="Mở song song Sơ đồ bên trái và Câu hỏi bên phải">
             ${ICONS.split} ${quizState.splitView ? "Đang mở song song" : "Xem song song"}
           </button>
         </div>
       </div>
+      <div id="hl-manager-mount"></div>
     `;
+
+    const hlBtn = document.getElementById("btn-hl-manager");
+    if (hlBtn) {
+      hlBtn.addEventListener("click", () => {
+        hlPanelOpen = !hlPanelOpen;
+        updateHlButton();
+        renderHlManager(subj, ch);
+      });
+    }
+    renderHlManager(subj, ch);
 
     tb.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1037,8 +1221,8 @@
                            <span class="badge">Bạn chọn: ${esc(chosenText)}</span>
                            <span class="badge badge-ok">Đáp án: ${esc(q.dapAn.join(", "))}</span>
                          </div>
-                         <div style="font-weight:600;margin-bottom:4px;">${esc(q.cauHoi)}</div>
-                         <div style="color:var(--muted);">${esc(q.giaiThich)}</div>
+                         <div style="font-weight:600;margin-bottom:4px;">${highlightText(q.cauHoi, subj.id, q.id)}</div>
+                         <div style="color:var(--muted);">${highlightText(q.giaiThich, subj.id, q.id)}</div>
                        </div>
                      `;
                    })
@@ -1146,7 +1330,17 @@
             : ""
         }
 
-        <p class="quiz-question">${esc(q.cauHoi)}</p>
+        <p class="quiz-question" id="quiz-question-text">${highlightText(q.cauHoi, subj.id, q.id)}</p>
+
+        <div class="hl-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-add-hl">${ICONS.marker} Thêm highlight phần đang chọn</button>
+          ${
+            qHighlights(subj.id, q.id).length
+              ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-clear-hl">Bỏ tô câu này (${qHighlights(subj.id, q.id).length})</button>`
+              : ""
+          }
+          <span class="hl-actions-hint" id="hl-hint"></span>
+        </div>
 
         <div class="option-list">
           ${q.options
@@ -1182,7 +1376,7 @@
           rec
             ? `<div class="explain-box ${rec.correct ? "ok" : "err"}">
                  <strong>${rec.correct ? "Đúng!" : `Sai — Đáp án đúng: ${q.dapAn.join(", ")}.`}</strong>
-                 ${esc(q.giaiThich)}
+                 ${highlightText(q.giaiThich, subj.id, q.id)}
                </div>`
             : ""
         }
@@ -1202,6 +1396,44 @@
     `;
 
     renderMath(pane);
+
+    // Highlight cá nhân: thêm theo vùng bôi đen, bấm đoạn đỏ để bỏ.
+    const addHlBtn = document.getElementById("btn-add-hl");
+    if (addHlBtn) {
+      // Giữ vùng bôi đen: không để nút cướp focus làm mất selection khi bấm.
+      addHlBtn.addEventListener("mousedown", (e) => e.preventDefault());
+      addHlBtn.addEventListener("click", () => {
+        const qText = document.getElementById("quiz-question-text");
+        const picked = getSelectionWithin(qText);
+        const hint = document.getElementById("hl-hint");
+        if (!picked) {
+          if (hint) hint.textContent = "Hãy bôi đen một đoạn chữ trong câu hỏi trước đã.";
+          return;
+        }
+        const arr = qHighlights(subj.id, q.id).slice();
+        if (!arr.includes(picked)) arr.push(picked);
+        setQHighlights(subj.id, q.id, arr);
+        if (window.getSelection) window.getSelection().removeAllRanges();
+        updateHlButton();
+        renderQuizPane(subj, ch);
+      });
+    }
+    const clearHlBtn = document.getElementById("btn-clear-hl");
+    if (clearHlBtn) {
+      clearHlBtn.addEventListener("click", () => {
+        setQHighlights(subj.id, q.id, []);
+        updateHlButton();
+        renderQuizPane(subj, ch);
+      });
+    }
+    pane.querySelectorAll("mark.hl-user").forEach((mk) => {
+      mk.addEventListener("click", () => {
+        const t = mk.textContent.replace(/\s+/g, " ").trim();
+        setQHighlights(subj.id, q.id, qHighlights(subj.id, q.id).filter((x) => x !== t));
+        updateHlButton();
+        renderQuizPane(subj, ch);
+      });
+    });
 
     // Filter pills
     pane.querySelectorAll("[data-filter]").forEach((fBtn) => {
@@ -1466,8 +1698,8 @@
                          <span class="badge">Bạn chọn: ${sel.length ? esc(sel.join(", ")) : "Chưa làm"}</span>
                          <span class="badge badge-ok">Đáp án: ${esc(q.dapAn.join(", "))}</span>
                        </div>
-                       <div style="font-weight:600;margin-bottom:4px;">${esc(q.cauHoi)}</div>
-                       <div style="color:var(--muted);">${esc(q.giaiThich)}</div>
+                       <div style="font-weight:600;margin-bottom:4px;">${highlightText(q.cauHoi, subj.id, q.id)}</div>
+                       <div style="color:var(--muted);">${highlightText(q.giaiThich, subj.id, q.id)}</div>
                      </div>
                    `
                  )
@@ -1516,7 +1748,7 @@
 
       ${isMulti ? `<div class="quiz-tags"><span class="badge badge-warn">Chọn ${q.dapAn.length} đáp án</span></div>` : `<div style="height:10px;"></div>`}
 
-      <p class="quiz-question">${esc(q.cauHoi)}</p>
+      <p class="quiz-question">${highlightText(q.cauHoi, subj.id, q.id)}</p>
 
       <div class="option-list">
         ${q.options

@@ -404,7 +404,9 @@ body {
   color: var(--accent);
 }
 
-/* Split view (Lesson + Quiz side by side on wide desktop) */
+/* Split view (Lesson + Quiz side by side on wide desktop).
+   Mỗi cột tự cuộn độc lập trong khung cao bằng màn hình để nội dung bài học
+   và phần làm bài không bị trôi lệch nhau, và không bị tràn ngoài tầm cuộn. */
 .chapter-panes.is-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -412,9 +414,16 @@ body {
   align-items: start;
 }
 
-.chapter-panes.is-split .quiz-sticky-pane {
+.chapter-panes.is-split > #lesson-pane,
+.chapter-panes.is-split > #quiz-pane {
   position: sticky;
   top: 76px;
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  padding-right: 6px;
+  overscroll-behavior: contain;
 }
 
 /* ---------- Visual Diagram Cards (Mermaid) ---------- */
@@ -823,6 +832,45 @@ body {
 @media (max-width: 640px) {
   .term-item { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ---------- Highlight cá nhân (đỏ) do người học bôi chọn ---------- */
+mark.hl-user {
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 700;
+  border-radius: 3px;
+  padding: 0 2px;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.hl-user:hover { background: #fecaca; }
+
+/* Thanh nút thêm/bỏ highlight dưới câu hỏi */
+.hl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: -6px 0 14px;
+}
+.hl-actions-hint { font-size: 12.5px; color: var(--err); }
+
+/* ---------- Panel "Sao lưu highlight" ---------- */
+.hl-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin: 0 0 18px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 10px;
+}
+.hl-info { font-size: 13.5px; color: var(--ink-secondary); }
+.hl-info strong { color: var(--ink); }
+.hl-hint { font-size: 12.5px; color: var(--muted); }
+.hl-add-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- Box & Comparison Table ---------- */
 .box {
@@ -1330,6 +1378,13 @@ details.variant-item > summary { cursor: pointer; font-weight: 600; font-size: 1
   .sidebar-heading { display: none; }
   .sidebar-link { white-space: nowrap; flex-shrink: 0; border: 1px solid var(--border); }
   .chapter-panes.is-split { grid-template-columns: 1fr; }
+  .chapter-panes.is-split > #lesson-pane,
+  .chapter-panes.is-split > #quiz-pane {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
   .hide-tablet { display: none !important; }
 }
 

@@ -85,8 +85,17 @@ Mỗi chương trong `subjects-meta.json` có `lesson`. Cách **mới, ưu tiên
 2. Thêm 1 object vào mảng `subjects` trong `subjects-meta.json`: `id`, `code`, `name`, `subtitle`, `questionsDir`, `chapters[]` (mỗi chương có `id`, `code`, `title`, `file`, và `lesson.blocks` theo template mục 4), `essays[]` nếu có.
 3. `node scripts/build-data.mjs` → môn mới xuất hiện ở Trang chủ.
 
-## 6. Khi sửa `app.js` / `style.css`
+## 6. Highlight cá nhân trong câu hỏi (tự bôi chọn, màu đỏ)
+
+**Không** có tô tự động. Người học **bôi đen một đoạn trong câu hỏi** rồi bấm **"Thêm highlight phần đang chọn"** → đoạn đó của **đúng câu đó** được tô **đỏ**. Bấm vào đoạn đỏ để bỏ; nút **"Bỏ tô câu này"** xóa hết highlight của câu. Logic trong `highlightText(raw, subjectId, questionId)` + `getSelectionWithin()` (`app.js`), style `mark.hl-user` (`style.css`).
+
+- Lưu client-side ở `localStorage` khóa `ontap_highlights_v2` = `{ [subjectId]: { [questionId]: ["đoạn đã chọn", …] } }` — site tĩnh GitHub Pages không cần server; **dữ liệu nằm trong trình duyệt từng người**.
+- Khớp **đúng chuỗi đã chọn** (không ràng buộc biên từ); mọi khoảng trắng khớp `\s+` để chịu được xuống dòng. Bọc `<mark>` chỉ ở phần ngoài các `<mark>` đã có (không lồng). Áp cho cả câu hỏi lẫn giải thích của câu đó, ở cả phần học theo chương và thi thử.
+- **Đồng bộ đa thiết bị:** panel **"Sao lưu highlight"** (nút ở thanh công cụ chương) cho **Xuất file JSON** và **Nhập file JSON** (nhập = hợp nhất, bản nhập ghi đè theo từng câu) → mở web trên điện thoại, nhập file để "mang" highlight theo.
+- Trường `keywords` cũ trong `subjects-meta.json` (nếu còn) **không còn dùng** cho tô tự động nữa — có thể bỏ qua.
+
+## 7. Khi sửa `app.js` / `style.css`
 - Giữ **tương thích ngược**: đừng xóa nhánh render legacy (chương cũ còn dùng `lesson.topics`/`diagrams`/`summary`/`table`).
 - Thêm loại khối mới: viết nhánh trong `renderBlock()`, thêm CSS vào mục "LESSON BLOCK SYSTEM", cập nhật bảng ở mục 4 của file này.
-- Tiến độ & ghi chú lưu ở `localStorage` (`ontap_course_progress_v2`, `ontap_personal_notes_v1`) — đổi cấu trúc thì nhớ đổi tên khóa.
+- Tiến độ, ghi chú & highlight cá nhân lưu ở `localStorage` (`ontap_course_progress_v2`, `ontap_personal_notes_v1`, `ontap_highlights_v2`) — đổi cấu trúc thì nhớ đổi tên khóa.
 - Không thêm thư viện nặng; giữ phong cách tối giản, responsive, có dark-friendly focus states sẵn có.
