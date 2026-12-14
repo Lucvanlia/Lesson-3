@@ -1,0 +1,2697 @@
+{
+  "subjects": [
+    {
+      "id": "attt-koday",
+      "code": "ATTT-KODAY",
+      "name": "Mạng không dây & Bảo mật không dây",
+      "subtitle": "8 chương giáo trình PDF · 14 câu gốc đề thi · 4 bài tự luận",
+      "questionsDir": "questions",
+      "chapters": [
+        {
+          "id": 1,
+          "code": "Chương 01",
+          "file": "chuong-01.md",
+          "title": "Tổng quan công nghệ không dây",
+          "summary": [
+            "Truyền thông không dây sử dụng sóng điện từ lan truyền trong không gian tự do thay cho cáp dẫn vật lý.",
+            "Tín hiệu tương tự (analog) liên tục theo thời gian; tín hiệu số (digital) rời rạc dùng các mức điện áp biểu diễn bit 0 và 1.",
+            "Mọi tín hiệu tuần hoàn đều có thể phân tích thành tổng các sóng sin theo chuỗi Fourier; sóng vuông biên độ ±A chỉ gồm các họa âm bậc lẻ (f₀, 3f₀, 5f₀...).",
+            "Băng thông hiệu dụng của tín hiệu tính theo công thức B = f_cao − f_thấp; với sóng vuông biểu diễn bit, 1 chu kỳ chứa 2 bit nên T = 2·T_bit và f₀ = R/2.",
+            "Điều chế (modulation) đưa tín hiệu tin nhắn băng gốc lên sóng mang tần số cao tạo tín hiệu thông dải (bandpass).",
+            "Điều chế biên độ (AM) chiếm băng thông hẹp hơn, còn điều chế tần số (FM) chống nhiễu tốt hơn nhưng tốn dải tần rộng hơn.",
+            "Dung lượng kênh lý thuyết không nhiễu xác định theo Nyquist; kênh có nhiễu trắng xác định theo định lý Shannon C = B·log₂(1 + SNR).",
+            "Các loại nhiễu trên kênh truyền gồm: nhiễu nhiệt (không thể loại bỏ), nhiễu điều chế chéo, nhiễu xuyên âm và nhiễu xung.",
+            "Công suất tín hiệu thường biểu diễn theo đơn vị logarit dBW (10·log₁₀ P_W) hoặc dBm (10·log₁₀ P_mW).",
+            "Tín hiệu vô tuyến chịu suy hao đường truyền (Free-Space Path Loss với hệ số n = 2), phản xạ (vật cản lớn hơn bước sóng), nhiễu xạ, tán xạ và hiệu ứng Doppler.",
+            "Ăng-ten đẳng hướng (isotropic) là ăng-ten lý tưởng bức xạ đều theo mọi hướng với độ lợi đơn vị.",
+            "Kỹ thuật trải phổ gồm DSSS (nhân chuỗi giả ngẫu nhiên PN) và FHSS (nhảy tần tuần hoàn qua tập hopset) giúp chống nhiễu và giảm fading đa đường."
+          ],
+          "table": {
+            "headers": [
+              "Kỹ thuật / Khái niệm",
+              "Đặc trưng chính",
+              "Ưu / Nhược điểm nổi bật"
+            ],
+            "rows": [
+              [
+                "AM vs FM",
+                "AM đổi biên độ; FM đổi tần số (biên độ hằng số)",
+                "AM hẹp băng thông; FM chống nhiễu tốt hơn nhưng dải tần rộng"
+              ],
+              [
+                "DSSS vs FHSS",
+                "DSSS nhân mã PN; FHSS nhảy tần qua hopset",
+                "Chống nhiễu tốt nhưng tốn băng thông với 1 người dùng"
+              ],
+              [
+                "Môi trường truyền",
+                "Free space (n = 2); đô thị (2.7–3.5); trong nhà có vật cản (4–6)",
+                "Hệ số n càng lớn, suy hao theo khoảng cách càng nhanh"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Nắm vững cơ chế lan truyền sóng vô tuyến, điều chế AM/FM, trải phổ DSSS/FHSS và các công thức tính toán kênh truyền.",
+            "diagrams": [
+              {
+                "title": "Quy trình Điều chế & Trải phổ (DSSS / FHSS)",
+                "caption": "Đối chiếu đường đi từ tín hiệu băng gốc sang điều chế thông dải AM/FM và hai nhánh trải phổ chống nhiễu.",
+                "mermaid": "flowchart LR\n  SRC[\"Tín hiệu băng gốc\"] --> MOD[\"Điều chế sóng mang tần số cao\"]\n  MOD --> BP[\"Tín hiệu thông dải (AM / FM)\"]\n  BP --> AM[\"AM: Đổi biên độ, hẹp băng thông\"]\n  BP --> FM[\"FM: Đổi tần số, chống nhiễu tốt, dải tần rộng\"]\n  SRC --> DSSS[\"DSSS: Nhân chuỗi mã giả ngẫu nhiên PN\"]\n  SRC --> FHSS[\"FHSS: Nhảy tần tuần hoàn qua tập Hopset\"]",
+                "qRefs": [
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8",
+                  "Q9",
+                  "Q13",
+                  "Q14",
+                  "Q15",
+                  "Q19",
+                  "Q20",
+                  "Q21"
+                ]
+              },
+              {
+                "title": "Cơ chế Lan truyền sóng & Bức xạ Ăng-ten",
+                "caption": "Ba cơ chế lan truyền di động chuẩn (không gồm khúc xạ) và chuẩn tham chiếu ăng-ten đẳng hướng lý tưởng.",
+                "mermaid": "flowchart TD\n  ANT[\"Ăng-ten đẳng hướng lý tưởng (Độ lợi G = 1 mọi hướng)\"] --> FRIIS[\"Suy hao khoảng cách T-R (Công thức Friis)\"]\n  FRIIS --> REF[\"Phản xạ: Vật cản lớn hơn bước sóng, khác tính chất điện\"]\n  FRIIS --> DIF[\"Nhiễu xạ: Uốn cong quanh mép vật cản sắc\"]\n  FRIIS --> SCA[\"Tán xạ: Vật cản nhỏ hoặc bề mặt gồ ghề\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q23",
+                  "Q24",
+                  "Q25"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch1-t1",
+                "title": "Lan truyền sóng & Ăng-ten",
+                "tag": "Vật lý vô tuyến",
+                "points": [
+                  "**3 cơ chế di động:** Gồm phản xạ, nhiễu xạ và tán xạ; **khúc xạ** không thuộc 3 cơ chế chuẩn này.",
+                  "**Điều kiện phản xạ:** Xảy ra khi vật cản **lớn hơn bước sóng** và hai môi trường **khác tính chất điện**.",
+                  "**Hệ số phản xạ:** Phụ thuộc vật liệu, phân cực và góc tới; **không phải** hàm của tổn thất nhiễu xạ.",
+                  "**Ăng-ten đẳng hướng:** Mô hình ăng-ten **lý tưởng** bức xạ đồng đều mọi hướng với **độ lợi đơn vị** (G = 1).",
+                  "**Công thức Friis:** Liên hệ **công suất thu hiệu dụng** và **khoảng cách T-R** (suy hao không gian tự do có n = 2)."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q23",
+                  "Q24",
+                  "Q25"
+                ]
+              },
+              {
+                "id": "ch1-t2",
+                "title": "Kỹ thuật Điều chế AM & FM",
+                "tag": "Điều chế tín hiệu",
+                "points": [
+                  "**Bản chất điều chế:** Mã hóa nguồn tin lên **sóng mang tần số cao** để tạo **tín hiệu thông dải** (bandpass).",
+                  "**Điều chế AM:** Mang toàn bộ thông tin ở **biên độ**; chất lượng thu quan hệ **tuyến tính** với công suất thu.",
+                  "**Điều chế FM:** Biên độ giữ **hằng số**, toàn bộ thông tin nằm ở sự **thay đổi tần số** sóng mang.",
+                  "**AM đối chiếu FM:** AM **chiếm ít băng thông hơn**; FM **ít bị nhiễu xung/khí quyển** và chống nhiễu **tốt hơn** nhưng tốn **dải tần rộng**."
+                ],
+                "qRefs": [
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8",
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14",
+                  "Q15"
+                ]
+              },
+              {
+                "id": "ch1-t3",
+                "title": "Kỹ thuật Trải phổ DSSS & FHSS",
+                "tag": "Trải phổ",
+                "points": [
+                  "**Đặc trưng trải phổ:** Chống nhiễu, đa truy cập, bỏ quy hoạch tần số; **kém hiệu quả cho 1 người dùng** vì tốn băng thông lớn.",
+                  "**Bẫy đề thi trải phổ:** **Fading đa đường** là suy giảm của kênh vô tuyến, không phải đặc trưng ưu việt của trải phổ.",
+                  "**Chuỗi mã PN:** Có tính **xác định** (sinh bởi thanh ghi dịch), số bit 0/1 xấp xỉ nhau và tự tương quan thấp.",
+                  "**Trải phổ DSSS:** Trải tín hiệu băng tần cơ sở bằng phép **nhân** trực tiếp với chuỗi xung nhiễu giả PN.",
+                  "**Nhảy tần FHSS:** Đổi tuần hoàn **tần số** qua tập **Hopset**; độ lợi xử lý = **Tổng băng thông nhảy / Băng thông tức thời**."
+                ],
+                "qRefs": [
+                  "Q16",
+                  "Q17",
+                  "Q18",
+                  "Q19",
+                  "Q20",
+                  "Q21",
+                  "Q22"
+                ]
+              },
+              {
+                "id": "ch1-t4",
+                "title": "Công thức Trọng tâm Giải Bài tập",
+                "tag": "Toán kênh truyền",
+                "points": [
+                  "**Sóng vuông số:** 1 chu kỳ chứa 2 bit nên T = 2·T_bit, tần số cơ bản f₀ = R/2, chỉ gồm các họa âm bậc lẻ.",
+                  "**Định lý Shannon:** Dung lượng tối đa kênh nhiễu trắng C = B·log₂(1 + SNR) với B = f_cao − f_thấp.",
+                  "**Công suất Decibel:** P(dBW) = 10·log₁₀(P_W); suy hao L(dB) = P_tx(dBW) − P_rx(dBW) = 20·log₁₀(4πd/λ)."
+                ],
+                "qRefs": [
+                  "Q24"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 2,
+          "code": "Chương 02",
+          "file": "chuong-02.md",
+          "title": "Chuẩn IEEE 802.11",
+          "summary": [
+            "Ngăn xếp giao thức IEEE 802 chia tầng Liên kết dữ liệu thành 2 lớp con: LLC (kiểm soát luồng, kiểm soát lỗi, theo dõi khung) và MAC (kiểm soát truy cập môi trường không dây).",
+            "Lớp vật lý (Physical Layer) quy định băng tần hoạt động, điều chế và mã hóa tín hiệu vô tuyến.",
+            "Dữ liệu từ tầng LLC đưa xuống MAC gọi là MSDU (MAC Service Data Unit); khung MAC gồm phần đầu (MAC Control, Destination MAC, Source MAC), thân dữ liệu và đuôi CRC.",
+            "Khối xây dựng nhỏ nhất của mạng WLAN 802.11 là BSS (Basic Service Set); nhiều BSS nối qua hệ thống phân phối (DS) tạo thành ESS (Extended Service Set).",
+            "Chuẩn IEEE 802.11 định nghĩa 9 dịch vụ (chia thành Station Services ở mọi trạm và Distribution Services giữa các BSS), trong đó 3 dịch vụ kiểm soát truy cập/bảo mật.",
+            "Dịch vụ Integration cho phép trao đổi dữ liệu giữa mạng không dây 802.11 và mạng có dây 802.x; Reassociation chuyển liên kết từ AP này sang AP khác khi roaming.",
+            "Ba mức di chuyển trạm: No transition (trong 1 BSS), BSS transition (giữa 2 BSS cùng 1 ESS), ESS transition (từ BSS của ESS này sang BSS của ESS khác).",
+            "WLAN hoạt động ở công suất thấp trên băng tần không cần cấp phép như ISM 2.4 GHz và UNII 5 GHz (300 MHz do FCC phân bổ).",
+            "Chuẩn 802.11 gốc dùng trải phổ FHSS và DSSS; chuẩn 802.11b (DSSS, 11 Mbps) là chuẩn tốc độ cao đầu tiên gắn thương hiệu Wi-Fi.",
+            "Các thế hệ chuẩn Wi-Fi: 802.11a (5 GHz, 54 Mbps), 802.11g (2.4 GHz, 54 Mbps), 802.11n (Wi-Fi 4), 802.11ac (Wi-Fi 5), 802.11ax (Wi-Fi 6).",
+            "Chuẩn WLAN châu Âu là HIPERLAN/1 (1–20 Mbps) và HIPERLAN/2 (54 Mbps ở 5 GHz); còn Bluetooth là chuẩn WPAN băng tần ISM 2.4 GHz phạm vi ~10 m."
+          ],
+          "table": {
+            "headers": [
+              "Chuẩn",
+              "Tên Wi-Fi",
+              "Băng tần",
+              "Tốc độ / Đặc điểm"
+            ],
+            "rows": [
+              [
+                "802.11 (gốc)",
+                "—",
+                "2.4 GHz",
+                "1–2 Mbps, FHSS và DSSS"
+              ],
+              [
+                "802.11a",
+                "Wi-Fi",
+                "5 GHz",
+                "54 Mbps, OFDM"
+              ],
+              [
+                "802.11b",
+                "Wi-Fi (High-Rate)",
+                "2.4 GHz",
+                "11 Mbps, DSSS"
+              ],
+              [
+                "802.11n",
+                "Wi-Fi 4",
+                "2.4 & 5 GHz",
+                "600 Mbps, MIMO"
+              ],
+              [
+                "802.11ac",
+                "Wi-Fi 5",
+                "5 GHz",
+                "3.47 Gbps, MU-MIMO"
+              ],
+              [
+                "802.11ax",
+                "Wi-Fi 6",
+                "2.4 & 5 GHz",
+                "14 Gbps, OFDMA"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Làm chủ ngăn xếp giao thức IEEE 802.11, cấu trúc khung MAC, kiến trúc BSS/ESS, 9 dịch vụ WLAN và các thế hệ chuẩn vô tuyến.",
+            "diagrams": [
+              {
+                "title": "Ngăn xếp Giao thức IEEE 802.11 & Cấu trúc Khung MAC",
+                "caption": "Phân tách nhiệm vụ giữa LLC, MAC, PHY và thứ tự trường chuẩn của khung dữ liệu MAC.",
+                "mermaid": "flowchart TD\n  LLC[\"Lớp LLC: Kiểm soát luồng, kiểm soát lỗi & theo dõi khung\"] -->|\"Đơn vị MSDU\"| MAC[\"Lớp MAC: Kiểm soát truy cập không dây & truyền tin cậy\"]\n  MAC --> PHY[\"Lớp Vật lý (PHY): Định nghĩa băng tần & mã hóa tín hiệu\"]\n  MAC --> HDR[\"MAC Header: MAC Control → Dest MAC → Source MAC\"]\n  HDR --> PAY[\"Phần thân dữ liệu (MSDU Payload)\"]\n  PAY --> TRL[\"MAC Trailer: Mã kiểm tra dư vòng CRC\"]",
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8",
+                  "Q22"
+                ]
+              },
+              {
+                "title": "Kiến trúc BSS / ESS & 3 Mức Chuyển vùng (Transition)",
+                "caption": "Cách ghép nối nhiều BSS qua Distribution System thành ESS và phân loại di chuyển của trạm không dây.",
+                "mermaid": "flowchart LR\n  LAN[\"Mạng LAN có dây 802.x\"] -->|\"Dịch vụ Integration\"| DS[\"Hệ thống phân phối DS (ESS 1)\"]\n  DS --- BSS1[\"BSS 1 (AP 1)\"]\n  DS --- BSS2[\"BSS 2 (AP 2)\"]\n  BSS1 -.->|\"Trong cùng 1 BSS: No transition\"| BSS1\n  BSS1 -->|\"Đổi AP cùng ESS: BSS transition (Reassociation)\"| BSS2\n  BSS2 -->|\"Sang BSS của ESS khác: ESS transition\"| ESS2[\"BSS 3 (Thuộc ESS 2)\"]",
+                "qRefs": [
+                  "Q9",
+                  "Q10",
+                  "Q15",
+                  "Q16",
+                  "Q17",
+                  "Q18"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch2-t1",
+                "title": "Ngăn xếp Giao thức & Khung MAC",
+                "tag": "Kiến trúc phân tầng",
+                "points": [
+                  "**Lớp con LLC:** Đảm nhiệm **kiểm soát luồng, kiểm soát lỗi** và **theo dõi các khung** đã truyền/nhận.",
+                  "**Lớp con MAC:** Thực hiện **kiểm soát truy cập không dây** và truyền dữ liệu tin cậy theo bộ chuẩn **IEEE 802.11**.",
+                  "**Lớp Vật lý (PHY):** Quy định **băng tần hoạt động**, điều chế và mã hóa tín hiệu vô tuyến.",
+                  "**MSDU & Khung MAC:** LLC gửi **MSDU** (*MAC Service Data Unit*) xuống MAC; Header theo thứ tự **MAC Control → Dest MAC → Source MAC**, đuôi chứa **CRC**."
+                ],
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8",
+                  "Q22"
+                ]
+              },
+              {
+                "id": "ch2-t2",
+                "title": "Mô hình BSS, ESS & 9 Dịch vụ 802.11",
+                "tag": "Tô-pô & Dịch vụ",
+                "points": [
+                  "**BSS & ESS:** **BSS** (*Basic Service Set*) là khối nhỏ nhất; ≥ 2 BSS nối qua hệ thống phân phối tạo thành **ESS**.",
+                  "**9 dịch vụ chuẩn 802.11:** Gồm **3 dịch vụ** kiểm soát truy cập/bảo mật, **5 dịch vụ** phân phối MSDU và 1 dịch vụ giao MSDU.",
+                  "**Station vs Distribution:** **Station services** đặt tại mọi trạm (kể cả AP); **Distribution services** vận hành giữa các BSS.",
+                  "**Integration & Reassociation:** **Integration** nối WLAN 802.11 với LAN có dây 802.x; **Reassociation** chuyển liên kết từ AP cũ sang AP mới.",
+                  "**3 mức di chuyển trạm:** Nội bộ 1 BSS là **No transition**; đổi BSS cùng ESS là **BSS transition**; sang ESS khác là **ESS transition** (đề gốc)."
+                ],
+                "qRefs": [
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14",
+                  "Q15",
+                  "Q16",
+                  "Q17",
+                  "Q18"
+                ]
+              },
+              {
+                "id": "ch2-t3",
+                "title": "Phổ tần & Các Thế hệ Chuẩn Wi-Fi",
+                "tag": "Gia đình 802.11",
+                "points": [
+                  "**Bản chất WLAN:** *Mạng cục bộ không dây* phát **công suất thấp** trên băng tần **không cần cấp phép** (ISM 2.4 GHz, **300 MHz UNII** 5 GHz).",
+                  "**Chuẩn 802.11 ban đầu:** Giới thiệu năm 1997 (1–2 Mbps), sử dụng hai kỹ thuật trải phổ **FHSS và DSSS**.",
+                  "**802.11b & 802.11a:** **DSSS 802.11b** (11 Mbps) là chuẩn **Tốc độ cao** đầu tiên gắn tên **Wi-Fi**; **802.11a** (5 GHz, 54 Mbps) cũng gọi là **Wi-Fi** (đề gốc).",
+                  "**Định danh thế hệ mới:** Wi-Fi 4 = **802.11n**, Wi-Fi 5 = **802.11ac**, Wi-Fi 6 = **802.11ax**."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q19",
+                  "Q20",
+                  "Q21",
+                  "Q24",
+                  "Q25",
+                  "Q26"
+                ]
+              },
+              {
+                "id": "ch2-t4",
+                "title": "HIPERLAN, Bluetooth & Phân biệt Chuẩn",
+                "tag": "Chuẩn châu Âu & WPAN",
+                "points": [
+                  "**Loại trừ chuẩn di động:** **AMPS** là hệ thống điện thoại tế bào 1G, **không phải** tiêu chuẩn của WLAN.",
+                  "**HIPERLAN châu Âu:** Viết tắt *Mạng cục bộ vô tuyến hiệu suất cao*; bản 1 đạt **1–20 Mbps**, **HIPERLAN/2** đạt tới **54 Mbps**.",
+                  "**Bluetooth (WPAN):** Hoạt động ở **băng tần ISM 2,4 GHz** với cự ly phủ sóng danh nghĩa **10 m**."
+                ],
+                "qRefs": [
+                  "Q23",
+                  "Q27",
+                  "Q28",
+                  "Q29",
+                  "Q30",
+                  "Q31"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 3,
+          "code": "Chương 03",
+          "file": "chuong-03.md",
+          "title": "Mobile Wireless Networks",
+          "summary": [
+            "Mạng không dây và di động gồm 2 thách thức khác nhau: không dây (giao tiếp qua sóng vô tuyến) và di động (xử lý người dùng thay đổi điểm kết nối).",
+            "Ba thành phần cốt lõi: Wireless hosts (laptop, smartphone, IoT — có thể đứng yên hoặc di động), Base Station (AP, cell tower nối với mạng có dây), và Wireless link.",
+            "Chế độ Infrastructure: thiết bị kết nối qua Base Station để ra mạng có dây và có cơ chế chuyển giao (handoff) khi đổi BS.",
+            "Chế độ Ad-hoc: không có Base Station, các node tự tổ chức và giao tiếp trực tiếp với các node nằm trong vùng phủ sóng.",
+            "Phân loại 4 nhóm theo hạ tầng và số bước nhảy: Single-hop Infrastructure (Wi-Fi, Cellular), Multi-hop Infrastructure (Mesh), Single-hop No-infra (Bluetooth), Multi-hop No-infra (MANET, VANET).",
+            "Tổn thất đường truyền trong không gian tự do tỷ lệ thuận với (f·d)²: tần số càng cao hoặc khoảng cách càng xa thì suy hao càng mạnh.",
+            "Lan truyền đa đường (multipath) do phản xạ từ vật thể/mặt đất khiến tín hiệu đến đích lệch thời điểm, giới hạn tốc độ truyền qua thời gian kết hợp (coherence time).",
+            "Tăng công suất phát giúp tăng SNR và giảm tỷ lệ lỗi bit (BER); hệ thống có thể tự điều chỉnh kỹ thuật điều chế (BPSK, QAM16, QAM256) theo SNR thực tế.",
+            "Bài toán nút ẩn (Hidden Terminal): A và C đều nghe được B nhưng không nghe được nhau, dẫn tới cùng phát và gây xung đột tại B.",
+            "CDMA cấp cho mỗi người dùng một chuỗi mã chipping trực giao riêng, cho phép nhiều người truyền đồng thời trên cùng một tần số với can nhiễu tối thiểu.",
+            "Trong băng tần 2.4–2.4835 GHz (85 MHz), IEEE 802.11 định nghĩa 11 kênh chồng lấn một phần; chuẩn 802.11af dùng băng tần TV 54–790 MHz đạt tầm phủ 1 km."
+          ],
+          "table": {
+            "headers": [
+              "Kiến trúc mạng",
+              "Single-hop (1 bước nhảy)",
+              "Multiple-hops (Nhiều bước nhảy)"
+            ],
+            "rows": [
+              [
+                "Có hạ tầng (Infrastructure)",
+                "Wi-Fi (802.11), Cellular (4G/5G)",
+                "Mạng lưới không dây (Wireless Mesh)"
+              ],
+              [
+                "Không hạ tầng (No infrastructure)",
+                "Bluetooth, Ad-hoc đơn giản",
+                "MANET, VANET (tự định tuyến qua nhiều node)"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Phân loại kiến trúc mạng không dây di động, phân tích suy hao vô tuyến, bài toán nút ẩn và đa truy cập phân chia theo mã CDMA.",
+            "diagrams": [
+              {
+                "title": "Ma trận Phân loại Mạng Không dây (Hạ tầng & Bước nhảy)",
+                "caption": "Bốn mô hình mạng không dây phân chia theo sự hiện diện của Base Station và số chặng chuyển tiếp.",
+                "mermaid": "flowchart TD\n  NET[\"Mạng Không dây (Wireless Networks)\"] --> INF[\"Có hạ tầng (Có Base Station nối mạng dây)\"]\n  NET --> NOINF[\"Không hạ tầng (Ad-hoc tự tổ chức)\"]\n  INF --> SH1[\"1 bước nhảy: Wi-Fi 802.11, Cellular 4G/5G (Hỗ trợ Handoff)\"]\n  INF --> MH1[\"Nhiều bước nhảy: Mạng lưới không dây (Wireless Mesh)\"]\n  NOINF --> SH2[\"1 bước nhảy: Bluetooth, Ad-hoc trực tiếp\"]\n  NOINF --> MH2[\"Nhiều bước nhảy: MANET, VANET\"]",
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5"
+                ]
+              },
+              {
+                "title": "Bài toán Nút ẩn (Hidden Terminal) & Đa truy cập CDMA",
+                "caption": "Xung đột tại trạm trung gian B do khuất tầm phủ sóng và cách CDMA tách kênh bằng chuỗi mã trực giao.",
+                "mermaid": "flowchart LR\n  A[\"Trạm A\"] -->|\"Cùng phát tới B\"| B[\"Trạm B (Ở giữa: Xảy ra xung đột!)\"]\n  C[\"Trạm C (Không nghe thấy A)\"] -->|\"Cùng phát tới B\"| B\n  CDMA[\"Đa truy cập CDMA\"] --> CODE[\"Mỗi người dùng 1 chuỗi mã Chipping trực giao\"]\n  CODE --> FREQ[\"Truyền đồng thời chung 1 tần số, nhiễu tối thiểu\"]",
+                "qRefs": [
+                  "Q9",
+                  "Q10"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch3-t1",
+                "title": "Thành phần & Phân loại Mạng Không dây",
+                "tag": "Kiến trúc & Di động",
+                "points": [
+                  "**Wireless Host:** Thiết bị đầu cuối có thể đứng yên hoặc di chuyển — **không dây không luôn đồng nghĩa di động**.",
+                  "**Base Station & Handoff:** BS (AP, cell tower) **chuyển tiếp gói tin** giữa mạng dây và vô tuyến; đổi BS gọi là **Handoff**.",
+                  "**Mạng Ad-hoc:** **Không có Base Station**, các node tự tổ chức và chỉ giao tiếp trực tiếp trong tầm liên kết.",
+                  "**MANET & VANET:** Xếp vào nhóm **không hạ tầng, nhiều bước nhảy** (*No infrastructure, multiple hops*)."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5"
+                ]
+              },
+              {
+                "id": "ch3-t2",
+                "title": "Đặc tính Liên kết Vô tuyến & Bài toán Nút ẩn",
+                "tag": "Kênh truyền & Xung đột",
+                "points": [
+                  "**Suy hao không gian tự do:** Tỷ lệ thuận với **(f · d)²** — tần số càng cao hoặc cự ly càng xa thì suy hao càng mạnh.",
+                  "**Lan truyền đa đường:** Sóng vô tuyến **phản xạ từ mặt đất, công trình** và tới máy thu tại các thời điểm lệch nhau.",
+                  "**Quan hệ Công suất – SNR – BER:** Tăng công suất phát giúp **SNR tăng và tỷ lệ lỗi bit (BER) giảm**.",
+                  "**Bài toán nút ẩn:** A và C đều nghe được B nhưng **không nghe được nhau**, nên truyền đồng thời gây nhiễu tại B."
+                ],
+                "qRefs": [
+                  "Q6",
+                  "Q7",
+                  "Q8",
+                  "Q9"
+                ]
+              },
+              {
+                "id": "ch3-t3",
+                "title": "Đa truy cập CDMA & Quy hoạch Phổ tần 802.11",
+                "tag": "CDMA & Kênh tần số",
+                "points": [
+                  "**Nguyên lý CDMA:** Gán cho mỗi người dùng một **chuỗi mã chipping duy nhất và trực giao** để chia sẻ chung tần số.",
+                  "**Chuẩn tầm xa 802.11af:** Hoạt động trên băng tần TV chưa sử dụng (**54–790 MHz**), đạt bán kính phủ sóng **1 km**.",
+                  "**Kênh 802.11 ở 2,4 GHz:** Phổ 2,4–2,4835 GHz (~85 MHz) định nghĩa **11 kênh chồng lấn một phần** (chỉ 1, 6, 11 không đè nhau)."
+                ],
+                "qRefs": [
+                  "Q10",
+                  "Q11",
+                  "Q12"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 4,
+          "code": "Chương 04",
+          "file": "chuong-04.md",
+          "title": "Cơ bản an toàn không dây",
+          "summary": [
+            "An toàn không dây (Wireless security) nhằm phòng ngừa truy cập trái phép hoặc đột nhập dữ liệu qua sóng vô tuyến.",
+            "Mạng không dây dễ bị nghe lén (sniffing) và gây nhiễu hơn nhiều so với mạng có dây vì tín hiệu phát tán trong không gian mở.",
+            "Các mối đe dọa chính: Accidental Association (kết nối nhầm AP hàng xóm), Malicious Association (Rogue AP/Evil Twin đánh cắp mật khẩu), MITM, Identity Theft (giả mạo MAC), Network Injection và DoS.",
+            "Mạng Ad-hoc thiếu điểm kiểm soát trung tâm nên dễ bị truy cập trái phép và khó giám sát.",
+            "Wireless Traffic Sniffing dùng công cụ như Wireshark để bắt và phân tích lưu lượng không dây phục vụ khắc phục sự cố hoặc điều tra số.",
+            "Kỹ thuật hạn chế rò rỉ sóng RF: giảm công suất phát vừa đủ dùng, đặt AP vào giữa tòa nhà, dùng ăng-ten định hướng và che chắn sóng (như lồng Faraday cho khu vực tối mật).",
+            "Bảo mật thiết bị di động chia 3 nhóm: Device security (cấm cài app bên thứ 3, OS hardening), Traffic security (VPN, HTTPS) và Barrier security (tường lửa, NAC).",
+            "Laptop làm việc từ xa trên Wi-Fi công cộng cần ưu tiên OS hardening để giảm bề mặt tấn công; smartphone mang vào công ty (physically bring) có rủi ro vật lý lớn nhất là chụp ảnh tài liệu mật.",
+            "Trình duyệt xác minh chứng chỉ số máy chủ theo chuỗi tin cậy (Certificate Chaining); thiếu chứng chỉ CA trung gian trên Captive Portal sẽ gây lỗi trust error.",
+            "So sánh độ mạnh chuẩn mã hóa Wi-Fi: WEP (yếu nhất, 1999) < WPA < WPA2 < WPA3 (mạnh nhất)."
+          ],
+          "table": {
+            "headers": [
+              "Mối đe dọa",
+              "Dấu hiệu nhận diện",
+              "Biện pháp chính"
+            ],
+            "rows": [
+              [
+                "Accidental Association",
+                "Vô tình kết nối vào AP mạng lân cận",
+                "Tắt Auto-connect, dùng 802.1X"
+              ],
+              [
+                "Malicious Association",
+                "Rogue AP / Evil Twin lừa lấy mật khẩu",
+                "WIDS/WIPS, xác thực máy chủ TLS"
+              ],
+              [
+                "Man-in-the-Middle",
+                "Lưu lượng đi qua đối thủ trung gian",
+                "VPN, HTTPS/TLS, kiểm tra chứng chỉ"
+              ],
+              [
+                "Identity Theft",
+                "Nghe lén lấy địa chỉ MAC hợp lệ để giả mạo",
+                "Không chỉ lọc MAC; dùng WPA2/WPA3"
+              ],
+              [
+                "Network Injection",
+                "Tiêm lệnh cấu hình giả vào router/switch",
+                "Mã hóa quản trị, tách VLAN quản trị"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Nhận diện các mối đe dọa không dây điển hình, nắm vững 3 lớp bảo mật di động và giải quyết 4 tình huống thực tế trong đề thi gốc.",
+            "diagrams": [
+              {
+                "title": "Phân loại Các Mối đe dọa Mạng Không dây",
+                "caption": "Sáu kịch bản tấn công và rủi ro kết nối không dây thường gặp nhất trong câu hỏi nhận diện.",
+                "mermaid": "flowchart TD\n  WSEC[\"Mạng Không dây (Dễ bị nghe lén & nhiễu hơn mạng dây)\"] --> ACC[\"Accidental Association: Vô tình bắt nhầm AP lân cận\"]\n  WSEC --> MAL[\"Malicious Association: Dựng Rogue AP đánh cắp mật khẩu\"]\n  WSEC --> MITM[\"Man-in-the-Middle: Giao tiếp đi qua đối thủ trung gian\"]\n  WSEC --> IDT[\"Identity Theft: Nghe lén lấy địa chỉ MAC hợp lệ\"]\n  WSEC --> INJ[\"Network Injection: Tiêm lệnh cấu hình giả vào Router / Switch\"]\n  WSEC --> ADH[\"Ad Hoc Networks: Thiếu điểm kiểm soát trung tâm\"]",
+                "qRefs": [
+                  "Q5",
+                  "Q19",
+                  "Q20",
+                  "Q21",
+                  "Q22",
+                  "Q23",
+                  "Q24",
+                  "Q25"
+                ]
+              },
+              {
+                "title": "Phòng thủ 3 Lớp Thiết bị Di động & Chuỗi Chứng chỉ",
+                "caption": "Ba trụ cột bảo vệ thiết bị di động cùng cơ chế xác minh Certificate Chaining trên Captive Portal.",
+                "mermaid": "flowchart LR\n  MOB[\"Bảo mật Di động (3 nhóm)\"] --> DEV[\"Device Security: Cấm app bên thứ 3, OS Hardening\"]\n  MOB --> TRF[\"Traffic Security: Mã hóa đường truyền VPN, HTTPS\"]\n  MOB --> BAR[\"Barrier Security: Lồng Faraday, ăng-ten định hướng\"]\n  CA[\"Chứng chỉ CA gốc / trung gian (Geotrust)\"] -->|\"Certificate Chaining\"| LEAF[\"Chứng chỉ máy chủ (*company.com)\"]",
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q27",
+                  "Q28",
+                  "Q29",
+                  "Q30"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch4-t1",
+                "title": "Thuật ngữ Cốt lõi & Xếp hạng Chuẩn Mã hóa",
+                "tag": "Nền tảng bảo mật",
+                "points": [
+                  "**Wireless Security:** Phòng chống đột nhập qua sóng vô tuyến; mạng không dây **dễ bị nghe lén và gây nhiễu hơn** mạng dây.",
+                  "**Xếp hạng độ mạnh:** **WEP** (chuẩn cũ năm **1999**) yếu nhất → WPA → WPA2 → **WPA3** bảo mật mạnh nhất hiện nay.",
+                  "**Nút mạng & Xác thực:** **AP** (*Access Point*) là trung tâm 802.11; **BTS** (*Base Transceiver Station*) phủ sóng di động; có **2 chế độ** xác thực.",
+                  "**WPS & Sniffing:** **WPS** (*WiFi Protected Setup*) kết nối nhanh thiết bị mới; **Wireless Traffic Sniffing** dùng **Wireshark** giám sát gói tin.",
+                  "**Từ viết tắt cần nhớ:** **Wi-Fi** = *Wireless Fidelity*; **VPN** = *Virtual Private Network*; **SSID** trong slide gốc chọn *Secure Set Identifier*."
+                ],
+                "qRefs": [
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8",
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14",
+                  "Q15",
+                  "Q16",
+                  "Q17",
+                  "Q18",
+                  "Q19",
+                  "Q26",
+                  "Q30"
+                ]
+              },
+              {
+                "id": "ch4-t2",
+                "title": "Nhận diện 6 Mối đe dọa Không dây",
+                "tag": "Phân loại tấn công",
+                "points": [
+                  "**Accidental vs Malicious:** Vô tình nối nhầm AP hàng xóm là **Accidental Association**; tạo AP gian lận lấy mật khẩu là **Malicious Association**.",
+                  "**Ad Hoc Networks:** Mối đe dọa phát sinh do mạng ngang hàng **thiếu điểm kiểm soát trung tâm**.",
+                  "**MITM & Identity Theft:** Luồng tin đi qua kẻ đứng giữa là **Man-in-the-Middle**; nghe lén lấy địa chỉ MAC được phép là **Identity Theft**.",
+                  "**Network Injection:** Bơm lệnh cấu hình lại giả mạo vào bộ định tuyến/chuyển mạch làm giảm hiệu suất mạng."
+                ],
+                "qRefs": [
+                  "Q20",
+                  "Q21",
+                  "Q22",
+                  "Q23",
+                  "Q24",
+                  "Q25"
+                ]
+              },
+              {
+                "id": "ch4-t3",
+                "title": "Bảo mật Di động, Ẩn sóng & 4 Câu Tình huống Đề gốc",
+                "tag": "Tình huống đề thi",
+                "points": [
+                  "**3 lớp bảo mật di động:** Gồm **Device** (cấm cài app bên thứ 3), **Traffic** (VPN) và **Barrier** (lưu ý Q28 lỗi dịch chọn *All of the above*).",
+                  "**Kỹ thuật ẩn tín hiệu RF:** Giảm công suất tối thiểu, dùng ăng-ten định hướng, che chắn sóng và đặt vị trí AP hợp lý (Q27 chọn *không phương án nào sai*).",
+                  "**BYOD & Laptop công tác (Đề gốc):** Mang smartphone vào công ty rủi ro nhất là **chụp ảnh khu vực hạn chế**; laptop dùng Wi-Fi lạ cần **OS hardening**.",
+                  "**Captive Portal & Ngân hàng (Đề gốc):** Lỗi thiếu CA trung gian khắc phục bằng **Certificate chaining**; chống thu trộm sóng ngoài ngân hàng dùng **Lồng Faraday**."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q27",
+                  "Q28",
+                  "Q29",
+                  "Q30"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 5,
+          "code": "Chương 05",
+          "file": "chuong-05.md",
+          "title": "Bảo mật WLAN & WEP",
+          "summary": [
+            "WLAN đối mặt với các tấn công lớp 2 đặc thù như Deauthentication flood (DoS), Rogue AP, nghe lén thụ động và giả mạo khung quản lý.",
+            "WEP (Wired Equivalent Privacy, 1999) là thuật toán bảo mật đầu tiên được định nghĩa cho IEEE 802.11.",
+            "Hai phương pháp xác thực gốc của 802.11 là Open System Authentication (mở, không kiểm tra danh tính thực sự) và Shared Key Authentication (thách thức - phản hồi dùng khóa WEP).",
+            "Shared Key Authentication thực tế kém an toàn hơn Open System vì kẻ nghe lén bắt được cặp challenge (bản rõ) và response (bản mã), XOR ra ngay chuỗi khóa RC4.",
+            "WEP mã hóa bằng thuật toán mã dòng RC4 với khóa tĩnh chia sẻ chung (40-bit hoặc 104-bit) ghép với Vector khởi tạo (IV) dài chỉ 24-bit.",
+            "Do IV chỉ dài 24-bit và gửi ở dạng bản rõ, trên mạng có lưu lượng cao IV nhanh chóng lặp lại (nghịch lý ngày sinh), làm lộ chuỗi khóa RC4.",
+            "Kiểm tra toàn vẹn ICV của WEP dùng hàm CRC-32 có tính chất tuyến tính (không có khóa bí mật), cho phép kẻ tấn công sửa đổi nội dung gói tin mà vẫn hợp lệ.",
+            "Để khắc phục toàn diện các lỗ hổng của WEP, IEEE ban hành chuẩn 802.11i với kiến trúc đích gọi là RSN (Robust Security Network).",
+            "Trong 802.11i/RSN, trạm (STA) và máy chủ xác thực (AS) chứng minh danh tính lẫn nhau trong giai đoạn Authentication.",
+            "Đặc điểm kỹ thuật của một giao thức mật mã kèm độ dài khóa tương ứng được gọi là Cipher Suite."
+          ],
+          "table": {
+            "headers": [
+              "Thành phần WEP",
+              "Thiết kế gốc",
+              "Điểm yếu chí mạng"
+            ],
+            "rows": [
+              [
+                "Mã hóa",
+                "RC4 (Stream cipher) + khóa tĩnh",
+                "Trùng (Key, IV) → lộ keystream, giải mã bằng XOR"
+              ],
+              [
+                "IV (Vector khởi tạo)",
+                "24-bit truyền bản rõ",
+                "Không gian nhỏ (~16.7 triệu), nhanh đụng độ"
+              ],
+              [
+                "Toàn vẹn (ICV)",
+                "CRC-32",
+                "Tuyến tính, dễ bị tấn công sửa bit (bit-flipping)"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Hiểu sâu lỗ hổng xác thực và mã hóa của WEP (RC4, IV 24-bit, CRC-32) cùng lộ trình thay thế bằng kiến trúc RSN chuẩn IEEE 802.11i.",
+            "diagrams": [
+              {
+                "title": "So sánh Xác thực 802.11: Open System vs Shared Key",
+                "caption": "Nghịch lý bảo mật: Shared Key gửi cả bản rõ lẫn bản mã WEP làm lộ chuỗi khóa RC4 cho kẻ nghe lén.",
+                "mermaid": "sequenceDiagram\n  participant STA as Trạm STA\n  participant AP as Điểm truy cập AP\n  participant ATK as Kẻ nghe lén\n  Note over STA,AP: Open System (Không kiểm tra khóa, cho phép ngay)\n  STA->>AP: 1. Auth Request\n  AP-->>STA: 2. Auth Success\n  Note over STA,AP: Shared Key (Thách thức - Phản hồi bằng WEP)\n  AP->>STA: 1. Challenge (Bản rõ P)\n  STA->>AP: 2. Response (Bản mã C = P XOR Keystream)\n  ATK->>ATK: Thu P và C → Tính P XOR C lộ ngay Keystream",
+                "qRefs": [
+                  "Q1",
+                  "Q3"
+                ]
+              },
+              {
+                "title": "Lỗ hổng Mã hóa WEP & Kiến trúc Đích RSN (802.11i)",
+                "caption": "Ba điểm yếu chí mạng của WEP dẫn tới sự ra đời của chuẩn Robust Security Network.",
+                "mermaid": "flowchart LR\n  IV[\"IV 24-bit truyền bản rõ (Dễ trùng lặp)\"] --> RC4[\"Mã dòng RC4 + Khóa tĩnh dùng chung\"]\n  ICV[\"ICV dùng CRC-32 (Tuyến tính, dễ sửa bit)\"] --> RC4\n  RC4 --> WEP[\"WEP: Chuẩn bảo mật gốc 802.11 (Dễ phá mã)\"]\n  WEP -->|\"Nâng cấp lên IEEE 802.11i\"| RSN[\"RSN: Xác thực 2 chiều STA-AS & Cipher Suite mạnh\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch5-t1",
+                "title": "Xác thực 802.11 Gốc & Điểm yếu Chí mạng của WEP",
+                "tag": "Phân tích WEP",
+                "points": [
+                  "**Thuật toán gốc 802.11:** **WEP** (*Wired Equivalent Privacy*) là thuật toán bảo mật đầu tiên định nghĩa cho chuẩn IEEE 802.11.",
+                  "**Shared Key phản tác dụng:** Kẻ tấn công bắt cặp Challenge (bản rõ) và Response (bản mã) rồi XOR để rút trích chuỗi khóa RC4.",
+                  "**Đụng độ IV 24-bit:** Vector khởi tạo IV dài chỉ **24-bit** gửi dạng bản rõ làm lặp lại cặp (Key, IV) trên mạng đông lưu lượng.",
+                  "**Giả mạo toàn vẹn ICV:** Kiểm tra ICV dùng **CRC-32 có tính tuyến tính** (không khóa bí mật), dễ bị tấn công lật bit (*bit-flipping*)."
+                ],
+                "qRefs": [
+                  "Q1"
+                ]
+              },
+              {
+                "id": "ch5-t2",
+                "title": "Chuẩn IEEE 802.11i & Kiến trúc RSN",
+                "tag": "Kiến trúc 802.11i",
+                "points": [
+                  "**Kiến trúc đích 802.11i:** Hình thức hoàn chỉnh cuối cùng của chuẩn IEEE 802.11i được gọi là **RSN** (*Robust Security Network*).",
+                  "**Giai đoạn Authentication:** Pha hoạt động mà trạm (**STA**) và máy chủ xác thực (**AS**) chứng minh danh tính của nhau.",
+                  "**Cipher Suite (Bộ mật mã):** Đặc tả kỹ thuật của một giao thức mật mã đi kèm với **độ dài khóa** được lựa chọn."
+                ],
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q4"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 6,
+          "code": "Chương 06",
+          "file": "chuong-06.md",
+          "title": "Giao thức EAP & IEEE 802.1X",
+          "summary": [
+            "IEEE 802.1X là chuẩn kiểm soát truy cập theo cổng hoạt động ở tầng 2 (Data Link) cho cả mạng LAN và WLAN.",
+            "Mô hình 802.1X gồm 3 thực thể: Supplicant (thiết bị yêu cầu truy cập), Authenticator (AP/Switch kiểm soát cổng), và Authentication Server (máy chủ RADIUS).",
+            "Khi Supplicant chưa được xác thực, Authenticator chỉ cho phép lưu lượng EAPOL đi qua; nếu không nhận được phản hồi EAP sẽ từ chối truy cập và đóng cổng.",
+            "Supplicant và Authentication Server không giao tiếp trực tiếp mà luôn trao đổi thông điệp xác thực thông qua trung gian Authenticator.",
+            "EAPOL (EAP over LAN) vận chuyển thông điệp EAP trên mạng Ethernet/Wi-Fi với 5 loại khung: Packet (0), Start (1), Logoff (2), Key (3) và Encapsulated-ASF-Alert (4).",
+            "RADIUS là giải pháp AAA chuẩn cho xác thực không dây tập trung, tích hợp trực tiếp với hệ thống thư mục nền (Active Directory / LDAP).",
+            "EAP (Extensible Authentication Protocol) hỗ trợ nhiều phương thức và nhiều yếu tố xác thực linh hoạt.",
+            "EAP-MD5 chỉ xác thực 1 chiều, không mã hóa và không xác thực máy chủ → dễ bị tấn công MITM, không dùng cho Wi-Fi.",
+            "EAP-TLS sử dụng chứng chỉ số X.509 cho cả hai phía (server & client), cung cấp mức bảo mật cao nhất trong WPA2-Enterprise.",
+            "PEAP, EAP-TLS và EAP-TTLS đều cung cấp xác thực lẫn nhau (Mutual authentication) thông qua đường hầm TLS.",
+            "EAP-FAST do Cisco phát triển sử dụng PAC (Protected Access Credential) nhằm giảm chi phí triển khai và quản lý chứng chỉ số PKI."
+          ],
+          "table": {
+            "headers": [
+              "Phương thức EAP",
+              "Chứng chỉ số",
+              "Xác thực 2 chiều",
+              "Mức bảo mật & Ứng dụng"
+            ],
+            "rows": [
+              [
+                "EAP-MD5",
+                "Không",
+                "Không",
+                "Yếu, dễ MITM — cấm dùng trên Wi-Fi"
+              ],
+              [
+                "EAP-TLS",
+                "Cả Server & Client (X.509)",
+                "Có",
+                "Cao nhất (WPA2/3-Enterprise), quản lý PKI phức tạp"
+              ],
+              [
+                "PEAP / EAP-TTLS",
+                "Chỉ Server",
+                "Có (TLS + inner auth)",
+                "Phổ biến, cân bằng bảo mật & chi phí"
+              ],
+              [
+                "EAP-FAST",
+                "Không bắt buộc (dùng PAC)",
+                "Có",
+                "Cisco phát triển để giảm chi phí chứng chỉ số"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Làm chủ kiến trúc kiểm soát truy cập cổng IEEE 802.1X tầng 2, khung EAPOL, máy chủ RADIUS và cách chọn chuẩn EAP an toàn cho doanh nghiệp.",
+            "diagrams": [
+              {
+                "title": "Luồng xác thực IEEE 802.1X / EAPOL / RADIUS",
+                "caption": "Đọc từ trên xuống: Cổng đóng chỉ cho EAPOL đi qua cho đến khi RADIUS trả về Access-Accept.",
+                "mermaid": "sequenceDiagram\n  participant S as Supplicant (Client)\n  participant A as Authenticator (AP / Switch)\n  participant R as RADIUS Server (AS)\n  Note over S,A: Chưa xác thực - Cổng đóng (chỉ cho phép EAPOL)\n  S->>A: EAPOL-Start (khởi tạo phiên tầng 2)\n  A->>S: EAP-Request / Identity\n  S->>A: EAP-Response / Identity (qua EAPOL)\n  A->>R: RADIUS Access-Request (đóng gói EAP)\n  R-->>S: Thử thách chứng chỉ / đường hầm TLS (qua A)\n  S->>R: Phản hồi xác thực 2 chiều (qua A)\n  alt Xác thực thành công\n    R->>A: RADIUS Access-Accept kèm khóa phiên\n    A->>S: EAP-Success (mở cổng Controlled)\n  else Không phản hồi hoặc thất bại\n    A->>S: EAP-Failure (từ chối truy cập và đóng cổng)\n  end",
+                "qRefs": [
+                  "Q2",
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8",
+                  "Q14",
+                  "Q19",
+                  "Q22"
+                ]
+              },
+              {
+                "title": "Cây quyết định lựa chọn phương thức EAP",
+                "caption": "So sánh yêu cầu chứng chỉ số X.509, xác thực hai chiều và chi phí triển khai PKI giữa 4 họ EAP.",
+                "mermaid": "flowchart TD\n  ROOT[\"Chọn phương thức EAP cho mạng 802.1X\"] --> Q_MUTUAL{\"Có xác thực 2 chiều (Mutual Auth)?\"}\n  Q_MUTUAL -->|\"Không (1 chiều, không mã hóa)\"| MD5[\"EAP-MD5: Dễ bị MITM, cấm dùng cho bảo mật cao\"]\n  Q_MUTUAL -->|\"Có (qua đường hầm TLS / PAC)\"| Q_CERT{\"Yêu cầu chứng chỉ số X.509?\"}\n  Q_CERT -->|\"Cả Server và Client\"| TLS[\"EAP-TLS: Bảo mật cao nhất cho WPA2-Enterprise\"]\n  Q_CERT -->|\"Chỉ cần phía Server\"| PEAP[\"PEAP / EAP-TTLS: Cân bằng bảo mật và chi phí (kèm MSCHAP / PAP)\"]\n  Q_CERT -->|\"Dùng PAC thay chứng chỉ\"| FAST[\"EAP-FAST (Cisco): Giảm chi phí triển khai chứng chỉ số\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q3",
+                  "Q12",
+                  "Q15",
+                  "Q16",
+                  "Q18",
+                  "Q21",
+                  "Q23"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch6-t1",
+                "title": "Kiến trúc IEEE 802.1X & Ba thực thể cốt lõi",
+                "tag": "Kiến trúc 802.1X",
+                "points": [
+                  "**Phạm vi & Tầng OSI:** IEEE 802.1X kiểm soát truy cập theo cổng ở **tầng 2 (Data Link)** cho cả **LAN và WLAN**.",
+                  "**Supplicant (Máy khách):** Thiết bị đầu cuối (laptop, smartphone) gửi yêu cầu xin truy cập mạng.",
+                  "**Authenticator (Thiết bị kiểm soát):** Switch hoặc Access Point đứng giữa kiểm soát đóng/mở cổng truy cập.",
+                  "**Authentication Server (RADIUS):** Máy chủ AAA xác thực tập trung, tích hợp trực tiếp với thư mục nền (AD/LDAP).",
+                  "**Nguyên tắc trung gian:** Supplicant và RADIUS không nối trực tiếp mà luôn trao đổi qua **Authenticator**."
+                ],
+                "qRefs": [
+                  "Q2",
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q8",
+                  "Q10",
+                  "Q22"
+                ]
+              },
+              {
+                "id": "ch6-t2",
+                "title": "Giao thức EAPOL & Cơ chế kiểm soát cổng",
+                "tag": "Đóng gói tầng 2",
+                "points": [
+                  "**Vai trò EAPOL (EAP over LAN):** Giao thức phổ biến nhất dùng để vận chuyển thông điệp EAP qua mạng LAN và Wi-Fi.",
+                  "**Trạng thái chưa xác thực:** Authenticator chặn mọi dữ liệu thường, **chỉ cho phép khung EAPOL** đi qua.",
+                  "**Xử lý mất phản hồi:** Nếu Supplicant không phản hồi EAP, Authenticator lập tức **từ chối truy cập và đóng cổng**.",
+                  "**Trường EAPOL Type:** Chỉ định loại thông điệp khung EAPOL đang truyền (Packet, Start, Logoff, Key)."
+                ],
+                "qRefs": [
+                  "Q7",
+                  "Q13",
+                  "Q14",
+                  "Q17",
+                  "Q19",
+                  "Q20"
+                ]
+              },
+              {
+                "id": "ch6-t3",
+                "title": "Bản chất EAP & Điểm yếu chí mạng của EAP-MD5",
+                "tag": "Khung xác thực",
+                "points": [
+                  "**EAP (Extensible Authentication Protocol):** Khung giao thức xác thực mở rộng linh hoạt, hỗ trợ xác thực **nhiều yếu tố (MFA)**.",
+                  "**Nhược điểm EAP-MD5:** Chỉ xác thực mật khẩu 1 chiều, **không hỗ trợ xác thực hai chiều** (không xác thực máy chủ).",
+                  "**Lỗ hổng EAP-MD5:** Thiếu mã hóa và xác thực máy chủ nên dễ bị tấn công nghe lén và **MITM** trên Wi-Fi."
+                ],
+                "qRefs": [
+                  "Q9",
+                  "Q11",
+                  "Q16",
+                  "Q21"
+                ]
+              },
+              {
+                "id": "ch6-t4",
+                "title": "Các chuẩn EAP bảo mật cao: EAP-TLS, PEAP & EAP-FAST",
+                "tag": "Đường hầm TLS",
+                "points": [
+                  "**Điểm chung PEAP, EAP-TLS, EAP-TTLS:** Đều dựng đường hầm TLS cung cấp **xác thực hai chiều (Mutual authentication)**.",
+                  "**EAP-TLS:** Dùng **chứng chỉ số X.509** ở cả client và server, đạt mức **bảo mật cao nhất** cho WPA2-Enterprise.",
+                  "**Cấu hình IAS / PEAP thực tế:** Kết hợp xác thực trong đường hầm **PAP** và tổ hợp **EAP-PEAP** hỗ trợ hai yếu tố.",
+                  "**EAP-FAST (Cisco):** Thay chứng chỉ phức tạp bằng PAC nhằm **giảm chi phí triển khai chứng chỉ số** PKI."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q3",
+                  "Q12",
+                  "Q15",
+                  "Q18",
+                  "Q23"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 7,
+          "code": "Chương 07",
+          "file": "chuong-07.md",
+          "title": "WPA, WPA2 & WPA3",
+          "summary": [
+            "WPA (Wi-Fi Protected Access) ra đời thay thế khẩn cấp WEP bằng giao thức TKIP (khóa động trên nền phần cứng RC4 cũ), nhưng TKIP vẫn dễ bị tấn công tái sử dụng gói tin.",
+            "WPA2 (chuẩn hóa từ IEEE 802.11i) chuyển sang thuật toán mã hóa mạnh AES-CCMP, cải thiện vượt trội cả tính bí mật lẫn xác thực toàn vẹn dữ liệu.",
+            "WPA/WPA2 có 2 chế độ triển khai: Personal (PSK — chia sẻ 1 mật khẩu chung, dùng cho gia đình) và Enterprise (EAP + 802.1X + RADIUS cho doanh nghiệp).",
+            "WPS (Wi-Fi Protected Setup) đơn giản hóa kết nối client mà không cần cấp mật khẩu/chứng chỉ, nhưng mã PIN WPS dễ bị brute-force.",
+            "Quá trình bắt tay 4 bước (4-way handshake) giữa client và AP dùng để xác minh PMK và sinh/trao đổi các khóa phiên tạm thời (PTK, GTK).",
+            "Nếu bản ghi 4-way handshake của WPA2-PSK bị lộ, kẻ tấn công có thể chạy tấn công từ điển ngoại tuyến (offline dictionary attack) để dò mật khẩu yếu.",
+            "Lỗ hổng KRACK khai thác bước 3 của 4-way handshake khi nạn nhân kết nối lại, ép cài đặt lại khóa và reset nonce về giá trị cũ.",
+            "WPA3-Personal thay thế PSK bằng giao thức SAE (Simultaneous Authentication of Equals / Dragonfly), chống tấn công từ điển ngoại tuyến và bổ sung Forward Secrecy.",
+            "WPA3 bổ sung OWE (Opportunistic Wireless Encryption) để mã hóa mạng Wi-Fi công cộng mở không cần mật khẩu, và DPP thay cho WPS khi cấu hình thiết bị IoT.",
+            "Biện pháp bảo vệ WPA2-PSK hiệu quả nhất: dùng mật khẩu dài, khó đoán và nâng cấp lên WPA3 hoặc 802.1X nếu có thể."
+          ],
+          "table": {
+            "headers": [
+              "Chuẩn",
+              "Mã hóa",
+              "Xác thực Personal",
+              "Điểm nổi bật / Lỗ hổng"
+            ],
+            "rows": [
+              [
+                "WPA",
+                "TKIP (RC4 động)",
+                "PSK",
+                "Bản vá tạm cho WEP; TKIP dễ bị tấn công gói tin"
+              ],
+              [
+                "WPA2",
+                "AES-CCMP",
+                "PSK (4-way handshake)",
+                "Mạnh nhưng PSK yếu dễ bị offline dictionary & KRACK"
+              ],
+              [
+                "WPA3",
+                "AES-CCMP / GCMP",
+                "SAE (Forward Secrecy)",
+                "Chống từ điển ngoại tuyến, có OWE & DPP; cần phần cứng mới"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Hệ thống hóa lộ trình nâng cấp bảo mật Wi-Fi từ WPA (TKIP), WPA2 (AES-CCMP) lên WPA3 (SAE, OWE, DPP) cùng cơ chế tấn công 4-way handshake.",
+            "diagrams": [
+              {
+                "title": "Tiến hóa chuẩn bảo mật Wi-Fi: WEP đến WPA3",
+                "caption": "Đọc từ trái sang phải để thấy cách từng thế hệ vá lỗ hổng mã hóa và xác thực của chuẩn tiền nhiệm.",
+                "mermaid": "flowchart LR\n  WEP[\"WEP (1999): RC4 khóa tĩnh + IV 24-bit yếu\"] -->|\"Bản vá tạm trên phần cứng cũ\"| WPA[\"WPA: TKIP (khóa động) - Dễ bị replay gói tin\"]\n  WPA -->|\"Chuẩn hóa 802.11i\"| WPA2[\"WPA2: AES-CCMP mạnh - Lộ PSK yếu qua 4-way handshake & KRACK\"]\n  WPA2 -->|\"Nâng cấp phần cứng mới\"| WPA3[\"WPA3: SAE (chống từ điển), OWE (mạng mở), DPP (thay WPS cho IoT)\"]",
+                "qRefs": [
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q14",
+                  "Q15",
+                  "Q24",
+                  "Q28",
+                  "Q29"
+                ]
+              },
+              {
+                "title": "Bắt tay 4 bước (4-Way Handshake) & Điểm tấn công",
+                "caption": "Theo dõi 4 thông điệp trao đổi khóa tạm PTK/GTK và hai mũi tấn công kinh điển: Offline Dictionary và KRACK.",
+                "mermaid": "sequenceDiagram\n  participant C as Client (STA)\n  participant AP as Access Point (AP)\n  participant K as Kẻ tấn công (Attacker)\n  Note over C,AP: Cùng giữ khóa nền PMK (từ PSK hoặc 802.1X) - Sinh khóa tạm thời PTK và GTK\n  AP->>C: Msg 1 - Gửi ANonce\n  C->>AP: Msg 2 - Gửi SNonce + MIC\n  C-->>K: Bắt gói handshake -> Tấn công từ điển ngoại tuyến dò mật khẩu yếu\n  AP->>C: Msg 3 - Gửi GTK + MIC (yêu cầu cài khóa PTK)\n  K->>C: Tấn công KRACK (khi kết nối lại) - Chặn Msg 4 để ép phát lại Msg 3 -> Reset nonce về giá trị cũ\n  C->>AP: Msg 4 - Xác nhận hoàn tất cài khóa",
+                "qRefs": [
+                  "Q2",
+                  "Q12",
+                  "Q13",
+                  "Q16",
+                  "Q17",
+                  "Q20",
+                  "Q27",
+                  "Q30"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch7-t1",
+                "title": "Từ WPA (TKIP) lên chuẩn mã hóa mạnh WPA2 (AES-CCMP)",
+                "tag": "Thuật toán mã hóa",
+                "points": [
+                  "**WPA (Wi-Fi Protected Access):** Giải pháp trung gian ra đời để **thay thế khẩn cấp WEP**.",
+                  "**Giao thức TKIP (trong WPA):** Bọc khóa động trên nền RC4 cũ nhưng vẫn **dễ bị tấn công tái sử dụng gói tin**.",
+                  "**WPA2 & AES-CCMP:** Dùng **AES-CCMP** (*Cipher Counter Mode with MAC Protocol*), thay thế hoàn toàn TKIP.",
+                  "**Ưu thế AES-CCMP:** Cung cấp cơ chế mã hóa khối AES và **xác thực toàn vẹn dữ liệu mạnh hơn** hẳn TKIP."
+                ],
+                "qRefs": [
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q14",
+                  "Q22",
+                  "Q23"
+                ]
+              },
+              {
+                "id": "ch7-t2",
+                "title": "Hai chế độ triển khai (Personal vs Enterprise) & WPS",
+                "tag": "Chế độ vận hành",
+                "points": [
+                  "**Hai chế độ WPA/WPA2:** Gồm **Personal** (mạng gia đình/nhỏ) và **Enterprise** (doanh nghiệp).",
+                  "**WPA/WPA2-Personal (PSK):** Viết tắt *Pre-Shared Key*, phù hợp **mạng gia đình** nhưng yếu ở chỗ **chia sẻ chung một khóa**.",
+                  "**WPA/WPA2-Enterprise:** Xác thực từng người dùng qua giao thức **EAP** kết hợp **máy chủ RADIUS**.",
+                  "**WPS (Wi-Fi Protected Setup):** Kết nối nhanh thiết bị di động bằng nút bấm/PIN **không cần cấp mật khẩu hay chứng chỉ**."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q7",
+                  "Q8",
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q21"
+                ]
+              },
+              {
+                "id": "ch7-t3",
+                "title": "4-Way Handshake, Tấn công từ điển ngoại tuyến & KRACK",
+                "tag": "Lỗ hổng WPA2",
+                "points": [
+                  "**4-way handshake (Bắt tay 4 bước):** Quy trình xác thực 4 bước giữa client và AP để **trao đổi khóa tạm thời** (PTK/GTK).",
+                  "**Tấn công từ điển & Brute-force:** Bắt bản ghi 4-way handshake để **dò mật khẩu ngoại tuyến** khi WPA2 dùng **mật khẩu yếu**.",
+                  "**Mục tiêu tấn công KRACK:** Khai thác lỗ hổng ngay trong **4-way handshake**, kích hoạt khi **nạn nhân kết nối lại mạng**.",
+                  "**Cơ chế KRACK:** Ép cài đặt lại khóa phiên làm **reset nonce về giá trị cũ**, phá vỡ tính bí mật luồng mã."
+                ],
+                "qRefs": [
+                  "Q2",
+                  "Q12",
+                  "Q13",
+                  "Q16",
+                  "Q17",
+                  "Q19",
+                  "Q20",
+                  "Q27",
+                  "Q32"
+                ]
+              },
+              {
+                "id": "ch7-t4",
+                "title": "Đột phá WPA3 (SAE, OWE, DPP) & Gia cố WPA2-PSK",
+                "tag": "Chuẩn WPA3",
+                "points": [
+                  "**Giao thức SAE (Dragonfly):** Thay thế PSK và **thay thế cho handshake 4 bước**, chống triệt để **brute-force và từ điển**.",
+                  "**Tính năng OWE:** *Opportunistic Wireless Encryption* tự động mã hóa dữ liệu trên mạng Wi-Fi mở **không cần xác thực**.",
+                  "**DPP & Yêu cầu phần cứng:** Dùng **DPP** cấu hình nhanh thiết bị IoT (thay WPS); WPA3 cần phần cứng mới vì **tính toán mật mã phức tạp hơn**.",
+                  "**Khuyến nghị phòng thủ:** Chống thu thập handshake bằng **WPA3 hoặc 802.1X**; với WPA2-PSK phải dùng **mật khẩu dài, khó đoán và lên WPA3**."
+                ],
+                "qRefs": [
+                  "Q15",
+                  "Q18",
+                  "Q24",
+                  "Q25",
+                  "Q26",
+                  "Q28",
+                  "Q29",
+                  "Q30",
+                  "Q31"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 8,
+          "code": "Chương 08",
+          "file": "chuong-08.md",
+          "title": "Mạng di động tế bào (Cellular Network)",
+          "summary": [
+            "Hệ thống Cellular chia vùng phủ sóng thành các ô (cell) nhỏ dựa trên 3 nguyên tắc: lát gạch vùng phủ sóng, chuyển giao (handoff) và tái sử dụng tần số.",
+            "Mạng di động giao tiếp Full Duplex (truyền và nhận đồng thời) giữa thiết bị di động (MU), trạm gốc (BS/BTS) và trung tâm chuyển mạch (MTSO/MSC).",
+            "1G (AMPS): tín hiệu tương tự (analog), đa truy cập FDMA/FDD, không mã hóa dữ liệu nên rất dễ bị nghe lén.",
+            "2G (Digital — GSM dùng TDMA/FDD và IS-95 dùng CDMA/FDD): bổ sung thẻ SIM định danh thuê bao (IMSI) và mã hóa vô tuyến.",
+            "Bộ 3 thuật toán bảo mật GSM (2G): A3 (xác thực thuê bao), A8 (sinh khóa phiên Kc), A5/1 & A5/2 (mã hóa luồng; A5/2 bị làm yếu do chính sách xuất khẩu nên dễ phá mã).",
+            "GSM chỉ xác thực 1 chiều (không có xác thực mạng) và gửi IMSI không mã hóa ban đầu → dễ bị tấn công giả trạm gốc (IMSI Catcher / Stingray).",
+            "3G (UMTS do 3GPP phát triển): giới thiệu AKA (Authentication and Key Agreement) cung cấp xác thực 2 chiều, cùng UIA (toàn vẹn) và UEA (mã hóa).",
+            "4G (LTE / EPC): kiến trúc thuần chuyển mạch gói (packet switching), xác thực USIM + AKA nâng cao, mã hóa bằng AES-CTR và SNOW 3G, dùng số thứ tự gói COUNT chống replay và IPsec bảo vệ backhaul.",
+            "Các lỗ hổng nổi bật: lỗi báo hiệu SS7 ảnh hưởng mạng 2G/3G; tấn công hạ cấp (downgrade) ép thiết bị 4G quay về 2G; lộ IMSI qua Tracking Area Update ở 4G.",
+            "5G khắc phục triệt để IMSI Catcher bằng cách ẩn định danh thuê bao ngay từ đầu bằng định danh mã hóa SUCI."
+          ],
+          "table": {
+            "headers": [
+              "Thế hệ",
+              "Công nghệ / Đa truy cập",
+              "Xác thực & Mã hóa",
+              "Điểm yếu / Cải tiến chính"
+            ],
+            "rows": [
+              [
+                "1G",
+                "Analog · FDMA/FDD (AMPS)",
+                "Không mã hóa",
+                "Dễ nghe lén thoại"
+              ],
+              [
+                "2G",
+                "Digital · TDMA/FDD (GSM), CDMA/FDD (IS-95)",
+                "SIM: A3, A8 (Kc), A5/1, A5/2",
+                "Không xác thực mạng → Stingray/IMSI Catcher; A5/2 yếu"
+              ],
+              [
+                "3G",
+                "UMTS (3GPP)",
+                "AKA (2 chiều), UIA, UEA",
+                "Bổ sung xác thực 2 chiều; vẫn chịu ảnh hưởng SS7"
+              ],
+              [
+                "4G",
+                "LTE / EPC (Chuyển mạch gói)",
+                "USIM, EPS-AKA, AES-CTR & SNOW 3G, COUNT",
+                "Downgrade về 2G, lộ IMSI qua TAU"
+              ],
+              [
+                "5G",
+                "5G NR (3GPP)",
+                "5G-AKA / EAP-AKA'",
+                "Ẩn IMSI bằng SUCI chống IMSI Catcher"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Nắm vững tiến trình phát triển mạng di động 1G đến 5G, cơ chế mật mã SIM/USIM và cách khắc phục lỗ hổng trạm gốc giả Stingray/IMSI Catcher.",
+            "diagrams": [
+              {
+                "title": "Tiến hóa công nghệ & Bảo mật mạng di động 1G -> 5G",
+                "caption": "Đọc từ trái sang phải: sự chuyển dịch từ Analog không mã hóa sang 5G ẩn danh thuê bao bằng SUCI.",
+                "mermaid": "flowchart LR\n  G1[\"1G: Analog - Không mã hóa dữ liệu\"] -->|\"Số hóa (TDMA/FDD & CDMA/FDD)\"| G2[\"2G (GSM): SIM + A3/A8 (Kc) + A5/1, A5/2\"]\n  G2 -->|\"3GPP chuẩn hóa\"| G3[\"3G (UMTS): AKA (2 chiều) + UIA / UEA\"]\n  G3 -->|\"Chuyển mạch gói EPC\"| G4[\"4G (LTE): USIM + EPS-AKA + AES-CTR / SNOW 3G + COUNT\"]\n  G4 -->|\"Bảo vệ định danh gốc\"| G5[\"5G NR: Ẩn IMSI qua định danh mã hóa SUCI\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q5",
+                  "Q6",
+                  "Q10",
+                  "Q14",
+                  "Q21",
+                  "Q31",
+                  "Q36"
+                ]
+              },
+              {
+                "title": "Lỗ hổng trạm gốc giả GSM (2G) vs Xác thực 2 chiều 3G/5G",
+                "caption": "So sánh vì sao GSM bị Stingray/IMSI Catcher bắt lén còn 3G/4G/5G xác thực ngược lại mạng.",
+                "mermaid": "sequenceDiagram\n  participant UE as Thuê bao (SIM / USIM)\n  participant FBS as Stingray (Base Station giả)\n  participant NET as Mạng lõi hợp lệ (3G / 4G / 5G)\n  rect rgb(255, 235, 235)\n    Note over UE,FBS: Mạng 2G (GSM) - Chỉ xác thực 1 chiều (không xác thực mạng)\n    FBS->>UE: Phát sóng mạnh giả mạo BTS (hoặc ép Downgrade từ 4G về 2G)\n    UE->>FBS: Gửi IMSI bản rõ (không mã hóa) -> Bị IMSI Catcher thu thập\n  end\n  rect rgb(235, 250, 240)\n    Note over UE,NET: Mạng 3G / 4G / 5G - Xác thực hai chiều (AKA) và SUCI\n    UE->>NET: 5G gửi định danh mã hóa SUCI (ẩn IMSI trên kênh vô tuyến)\n    NET->>UE: Gửi RAND và AUTN chứng minh mạng hợp lệ\n    UE->>NET: Xác minh AUTN thành công -> Gửi RES hoàn tất xác thực 2 chiều\n  end",
+                "qRefs": [
+                  "Q15",
+                  "Q17",
+                  "Q18",
+                  "Q23",
+                  "Q24",
+                  "Q30",
+                  "Q34",
+                  "Q36"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch8-t1",
+                "title": "Thế hệ 1G & 2G: Bước ngoặt từ Analog sang Digital",
+                "tag": "Nền tảng 1G - 2G",
+                "points": [
+                  "**Mạng 1G:** Truyền tín hiệu **tương tự (analog)**, nhược điểm bảo mật lớn nhất là **không mã hóa dữ liệu**.",
+                  "**Mạng 2G & GSM:** Chuyển sang truyền tín hiệu **số hóa (Digital)**; **GSM** là chuẩn tiêu biểu thuộc thế hệ **2G**.",
+                  "**Đa truy cập 2G (câu gốc đề thi):** Sử dụng hai kỹ thuật **TDMA/FDD** (nhánh GSM) và **CDMA/FDD** (nhánh IS-95).",
+                  "**Cải tiến bảo mật 2G so với 1G:** Bổ sung đồng thời cả **định danh người dùng (SIM)** và **mã hóa dữ liệu** vô tuyến."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q8",
+                  "Q9"
+                ]
+              },
+              {
+                "id": "ch8-t2",
+                "title": "Bảo mật GSM (2G): Bộ thuật toán A3/A8/A5 & Stingray",
+                "tag": "Bảo mật GSM",
+                "points": [
+                  "**Bộ ba thuật toán GSM:** Thẻ SIM dùng **A3** xác thực thuê bao, **A8** sinh khóa **Kc**, và **A5/1, A5/2** mã hóa luồng.",
+                  "**Điểm yếu mã hóa 2G:** **A5/2 rất dễ bị phá mã** do thiết kế thuật toán yếu và giới hạn từ **chính sách xuất khẩu (export)**.",
+                  "**IMSI & IMSI Catcher:** **IMSI** là danh tính thuê bao; bị thu lén do GSM truyền **không mã hóa IMSI** lúc kết nối đầu.",
+                  "**Giả trạm gốc (Stingray):** Kẻ tấn công mô phỏng **Base Station** thành công vì GSM **không có xác thực mạng** (chỉ 1 chiều)."
+                ],
+                "qRefs": [
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q17",
+                  "Q18",
+                  "Q24",
+                  "Q27",
+                  "Q34"
+                ]
+              },
+              {
+                "id": "ch8-t3",
+                "title": "Thế hệ 3G (UMTS): Xác thực hai chiều AKA, UIA & SS7",
+                "tag": "Chuẩn 3G UMTS",
+                "points": [
+                  "**3GPP & Giao thức 3G:** Tổ chức **3GPP** phát triển chuỗi chuẩn **UMTS (3G), LTE và 5G**.",
+                  "**Giao thức AKA:** Xuất hiện từ **3G**, lần đầu mang lại **xác thực hai chiều** giữa thuê bao và nhà mạng.",
+                  "**UIA, UEA & EAP-AKA:** **UIA** bảo vệ tính toàn vẹn/xác thực, **UEA** mã hóa dữ liệu; **EAP-AKA** mở rộng xác thực cho **IMS**.",
+                  "**Lỗ hổng báo hiệu SS7:** Hệ thống báo hiệu lõi SS7 thiếu xác thực ảnh hưởng trực tiếp tới mạng **2G và 3G**."
+                ],
+                "qRefs": [
+                  "Q5",
+                  "Q14",
+                  "Q15",
+                  "Q16",
+                  "Q23",
+                  "Q26",
+                  "Q28",
+                  "Q29",
+                  "Q31"
+                ]
+              },
+              {
+                "id": "ch8-t4",
+                "title": "Mạng 4G (LTE / EPC), Tấn công hạ cấp & Đột phá 5G (SUCI)",
+                "tag": "4G LTE & 5G",
+                "points": [
+                  "**Kiến trúc 4G LTE & EPC:** Thuần **chuyển mạch gói (packet switching)**; mạng lõi **EPC** điều phối, chuyển mạch và định tuyến gói tin.",
+                  "**Xác thực & Mật mã LTE:** Dùng thẻ **USIM** với **AKA nâng cao**, mã hóa/xác thực bằng **AES-CTR và SNOW 3G**.",
+                  "**Chống Replay & Bảo vệ lõi:** Dùng **số thứ tự gói (COUNT)** chống phát lại và **IPsec** bảo vệ lưu lượng user plane.",
+                  "**Rủi ro trên 4G:** Bị **downgrade attack** ép thiết bị quay về **2G từ 4G**, và lộ **IMSI qua Tracking Area Update**.",
+                  "**Đột phá bảo mật 5G:** Triệt tiêu IMSI Catcher bằng cách **ẩn định danh người dùng qua SUCI** (mã hóa khóa công khai)."
+                ],
+                "qRefs": [
+                  "Q6",
+                  "Q7",
+                  "Q19",
+                  "Q20",
+                  "Q21",
+                  "Q22",
+                  "Q25",
+                  "Q30",
+                  "Q32",
+                  "Q33",
+                  "Q35",
+                  "Q36"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 9,
+          "code": "Đề ôn cuối kỳ",
+          "file": "de-on-cuoi-ky.md",
+          "excludeFromExam": true,
+          "title": "Tổng hợp 14 câu gốc (DE-ON-CUOI-KY.docx)",
+          "summary": [
+            "Chương tổng hợp riêng toàn bộ 14 câu trắc nghiệm trong file DE-ON-CUOI-KY.docx — đây là 14 câu CHẮC CHẮN xuất hiện trong đề thi cuối kỳ 40 câu.",
+            "Toàn bộ Q1–Q8 (bản gốc tiếng Anh) đã được Việt hóa 100% kèm giữ nguyên thuật ngữ kỹ thuật chuẩn.",
+            "Nhóm Chương 04 (4 câu): Q3 (mang smartphone vào công ty -> chụp ảnh khu vực hạn chế), Q4 (laptop đi công tác -> OS hardening), Q5 (captive portal thiếu CA -> certificate chaining), Q6 (ngân hàng chắn sóng -> Faraday cage).",
+            "Nhóm Chương 06 (4 câu): Q1 (PAP & EAP-PEAP — chọn 2 đáp án A, F), Q7 (AAA tích hợp directory -> RADIUS), Q8 (PEAP/EAP-TLS/EAP-TTLS -> Mutual authentication), Câu 13 (Cisco EAP-FAST -> giảm chi phí chứng chỉ số).",
+            "Nhóm Chương 07 (3 câu): Q2 (không cấp mật khẩu/cert -> WPS), Câu 12 (xác thực 4 bước -> 4-way handshake), Câu 14 (bảo vệ WPA2-PSK -> mật khẩu dài + WPA3).",
+            "Nhóm Chương 02 & 08 (3 câu): Câu 9 (giữa 2 ESS -> ESS transition), Câu 10 (đa truy cập 2G -> TDMA/FDD và CDMA/FDD), Câu 11 (tên khác 802.11a -> Wi-Fi).",
+            "Lưu ý 2 câu dễ nhầm: Q1 chọn đúng 2 đáp án (A. PAP và F. EAP-PEAP); Câu 10 chọn B (TDMA/FDD và CDMA/FDD — không nhầm sang A)."
+          ],
+          "lesson": {
+            "overview": "Tổng duyệt 14 câu trắc nghiệm gốc từ DE-ON-CUOI-KY.docx chắc chắn xuất hiện trong đề thi cuối kỳ, gom theo 4 mảng kiến thức trọng tâm.",
+            "diagrams": [
+              {
+                "title": "Bản đồ phân nhóm 14 câu gốc đề thi cuối kỳ",
+                "caption": "Gom toàn bộ Q1..Q14 vào 4 miền kiến thức để tra cứu nhanh từ khóa chốt đáp án.",
+                "mermaid": "flowchart TD\n  EXAM[\"14 câu gốc DE-ON-CUOI-KY.docx\"] --> D1[\"An ninh vật lý & Thiết bị (Q3, Q4, Q6)\"]\n  EXAM --> D2[\"PKI & Xác thực EAP / RADIUS (Q1, Q5, Q7, Q8, Q13)\"]\n  EXAM --> D3[\"Bảo mật Wi-Fi WPA / WPS (Q2, Q12, Q14)\"]\n  EXAM --> D4[\"Kiến trúc 802.11 & 2G (Q9, Q10, Q11)\"]\n  D1 --> D1A[\"Q3: Chụp ảnh khu vực hạn chế · Q4: OS hardening · Q6: Faraday cage\"]\n  D2 --> D2A[\"Q1: PAP + EAP-PEAP · Q5: Certificate chaining · Q7: RADIUS · Q8: Mutual auth · Q13: EAP-FAST\"]\n  D3 --> D3A[\"Q2: WPS · Q12: 4-way handshake · Q14: Mật khẩu dài + WPA3\"]\n  D4 --> D4A[\"Q9: ESS transition · Q10: TDMA/FDD & CDMA/FDD · Q11: 802.11a = Wi-Fi\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8",
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14"
+                ]
+              },
+              {
+                "title": "Sơ đồ gỡ bẫy 6 câu dễ nhầm nhất trong đề gốc",
+                "caption": "Kiểm tra điều kiện đề bài từ trái sang phải để tránh chọn nhầm phương án nhiễu.",
+                "mermaid": "flowchart LR\n  T1[\"Q1 (Chọn 2 đáp án): IAS + PAP + PEAP/EAP\"] -->|\"Gộp EAP-PEAP, không tách lẻ\"| A1[\"Chọn A (PAP) và F (EAP-PEAP)\"]\n  T2[\"Q5: Thiếu Geotrust Global CA trên Captive Portal\"] -->|\"Đứt đường dẫn tin cậy\"| A2[\"Chọn B (Certificate chaining)\"]\n  T3[\"Q9 & Q11: Roaming khác ESS vs Tên 802.11a\"] -->|\"Khác ESS / Chuẩn đầu\"| A3[\"Q9: ESS transition · Q11: Wi-Fi (không số)\"]\n  T4[\"Q10: Đa truy cập thế hệ 2G\"] -->|\"Loại FDMA/FDD của 1G\"| A4[\"Chọn B (TDMA/FDD và CDMA/FDD)\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q5",
+                  "Q9",
+                  "Q10",
+                  "Q11"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch9-t1",
+                "title": "An ninh vật lý, Chắn sóng RF & Bảo vệ Laptop từ xa",
+                "tag": "Vật lý & Thiết bị",
+                "points": [
+                  "**Q3 (Mang smartphone vào công ty):** Rủi ro vật lý lớn nhất là **chụp ảnh thông tin độc quyền/thiết bị** ở khu vực hạn chế.",
+                  "**Q4 (Laptop kinh doanh đi công tác):** Kết nối Wi-Fi lạ thường xuyên → ưu tiên **OS hardening** (tăng cường bảo mật HĐH).",
+                  "**Q6 (Ngân hàng truyền thẻ tín dụng):** Dùng **Lồng Faraday (Faraday cage)** chắn sóng RF không lọt ra ngoài tòa nhà."
+                ],
+                "qRefs": [
+                  "Q3",
+                  "Q4",
+                  "Q6"
+                ]
+              },
+              {
+                "id": "ch9-t2",
+                "title": "Chuỗi chứng chỉ PKI & Xác thực tập trung EAP / RADIUS",
+                "tag": "PKI & EAP/RADIUS",
+                "points": [
+                  "**Q1 (IAS + PAP + PEAP 2 yếu tố):** Câu duy nhất chọn **2 đáp án**: **A. PAP** và **F. EAP-PEAP**.",
+                  "**Q5 (Captive Portal lỗi trust error):** Đường dẫn thiếu CA trung gian → khắc phục bằng **chuỗi chứng chỉ (certificate chaining)**.",
+                  "**Q7 (AAA tích hợp directory back end):** Chọn máy chủ **RADIUS** để xác thực không dây tập trung (không chọn TACACS+/LDAP).",
+                  "**Q8 & Q13 (Đặc trưng các họ EAP):** PEAP/EAP-TLS/EAP-TTLS đều có **xác thực hai chiều**; Cisco tạo **EAP-FAST** để **giảm chi phí chứng chỉ số**."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q5",
+                  "Q7",
+                  "Q8",
+                  "Q13"
+                ]
+              },
+              {
+                "id": "ch9-t3",
+                "title": "Cấu hình nhanh WPS, Bắt tay 4 bước & Gia cố WPA2-PSK",
+                "tag": "WPA & WPS",
+                "points": [
+                  "**Q2 (Văn phòng nhỏ không cấp pass/cert):** Dùng **WPS (Wi-Fi Protected Setup)** để kết nối thiết bị di động đơn giản.",
+                  "**Q12 (Xác thực 4 bước client - AP):** Gọi chính xác là **quá trình bắt tay 4 bước (4-way handshake)**.",
+                  "**Q14 (Bảo vệ mạng WPA2-PSK tốt hơn):** Dùng **mật khẩu dài, khó đoán và nâng cấp WPA3** nếu có thể."
+                ],
+                "qRefs": [
+                  "Q2",
+                  "Q12",
+                  "Q14"
+                ]
+              },
+              {
+                "id": "ch9-t4",
+                "title": "Chuyển vùng IEEE 802.11, Tên gọi Wi-Fi & Đa truy cập 2G",
+                "tag": "802.11 & 2G",
+                "points": [
+                  "**Q9 (Di chuyển trạm sang ESS khác):** Từ BSS thuộc ESS này sang BSS thuộc ESS khác là **ESS transition**.",
+                  "**Q10 (Đa truy cập di động 2G):** Chọn **TDMA/FDD và CDMA/FDD** (nhớ loại FDMA/FDD vì thuộc thế hệ 1G).",
+                  "**Q11 (Tên gọi khác của 802.11a):** Là **Wi-Fi** (phân biệt rõ: Wi-Fi 4 = 802.11n, Wi-Fi 5 = 11ac, Wi-Fi 6 = 11ax)."
+                ],
+                "qRefs": [
+                  "Q9",
+                  "Q10",
+                  "Q11"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "essays": [
+        {
+          "id": 1,
+          "title": "Bài tập 1: Dung lượng kênh truyền Shannon",
+          "formulas": [
+            "$$C = B \\cdot \\log_2\\left(1 + \\text{SNR}\\right) \\qquad \\text{SNR} = 10^{\\frac{\\text{SNR}_{dB}}{10}} \\qquad B = f_{\\text{cao}} - f_{\\text{thấp}}$$"
+          ],
+          "legend": [
+            "$B$: Băng thông kênh truyền ($\\text{Hz}$ hoặc $\\text{MHz}$)",
+            "$\\text{SNR}_{dB}$: Tỷ số tín hiệu trên nhiễu theo decibel ($\\text{dB}$)",
+            "$\\text{SNR}$: Tỷ số tín hiệu trên nhiễu dạng tuyến tính (không đơn vị)",
+            "$C$: Dung lượng tối đa của kênh truyền ($\\text{bps}$ hoặc $\\text{Mbps}$)"
+          ],
+          "originalPrompt": "Một kênh truyền thông có phổ tần từ $3\\ \\text{MHz}$ đến $4\\ \\text{MHz}$. Tỷ số tín hiệu trên nhiễu đo được là $24\\ \\text{dB}$. Tính băng thông $B$, $\\text{SNR}$ dạng tuyến tính và dung lượng tối đa $C$.",
+          "steps": [
+            {
+              "label": "Bước 1: Băng thông kênh truyền",
+              "math": "$$B = f_{\\text{cao}} - f_{\\text{thấp}} = 4\\ \\text{MHz} - 3\\ \\text{MHz} = 1\\ \\text{MHz} = 10^{6}\\ \\text{Hz}$$"
+            },
+            {
+              "label": "Bước 2: Đổi SNR sang dạng tuyến tính",
+              "math": "$$\\text{SNR} = 10^{\\frac{24}{10}} = 10^{2{,}4} \\approx 251{,}19$$"
+            },
+            {
+              "label": "Bước 3: Dung lượng tối đa của kênh truyền",
+              "math": "$$C = 10^{6} \\cdot \\log_2\\left(1 + 251{,}19\\right) = 10^{6} \\cdot \\log_2(252{,}19) \\approx \\boxed{7{,}98\\ \\text{Mbps}}$$"
+            }
+          ],
+          "variants": [
+            {
+              "title": "Biến thể 1 (Đổi số xuôi): Phổ tần từ $10\\ \\text{MHz}$ đến $15\\ \\text{MHz}$, $\\text{SNR}_{dB} = 20\\ \\text{dB}$. Tính $B$, $\\text{SNR}$ và $C$.",
+              "solution": "$$B = 15 - 10 = 5\\ \\text{MHz}, \\qquad \\text{SNR} = 10^{\\frac{20}{10}} = 100$$$$C = 5 \\cdot \\log_2(1 + 100) = 5 \\cdot \\log_2(101) \\approx \\boxed{33{,}29\\ \\text{Mbps}}$$"
+            },
+            {
+              "title": "Biến thể 2 (Tìm ngược $B$): Cần dung lượng $C = 20\\ \\text{Mbps}$ trên kênh có $\\text{SNR}_{dB} = 15\\ \\text{dB}$. Tính băng thông tối thiểu $B$.",
+              "solution": "$$\\text{SNR} = 10^{\\frac{15}{10}} = 10^{1{,}5} \\approx 31{,}62 \\Rightarrow \\log_2(1 + 31{,}62) \\approx 5{,}03$$$$B = \\dfrac{C}{\\log_2(1 + \\text{SNR})} = \\dfrac{20}{5{,}03} \\approx \\boxed{3{,}98\\ \\text{MHz}}$$"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Bài tập 2: Suy hao truyền dẫn & Khoảng cách truyền sóng",
+          "formulas": [
+            "$$P_{dBW} = 10\\log_{10}\\left(P_W\\right) \\qquad L_{dB} = P_{tx(dBW)} - P_{rx(dBW)}$$",
+            "$$L = \\dfrac{P_{tx}}{P_{rx}} = \\left(\\dfrac{4\\pi d}{\\lambda}\\right)^2 \\iff L_{dB} = 20\\log_{10}\\left(\\dfrac{4\\pi d}{\\lambda}\\right) \\Rightarrow d = \\dfrac{\\lambda \\cdot 10^{\\frac{L_{dB}}{20}}}{4\\pi}$$"
+          ],
+          "legend": [
+            "$P_{tx}, P_{rx}$: Công suất phát và công suất thu ($\\text{W}$ hoặc $\\text{dBW}$)",
+            "$L, L_{dB}$: Độ suy hao truyền dẫn trong không gian tự do (tuyến tính và theo $\\text{dB}$, với $G_t = G_r = 1$)",
+            "$\\lambda$: Bước sóng tín hiệu ($\\text{m}$); $d$: Khoảng cách truyền sóng ($\\text{m}$)"
+          ],
+          "originalPrompt": "Một hệ thống truyền thông không dây có công suất phát $P_{tx} = 120\\ \\text{W}$ và công suất thu $P_{rx} = 0{,}3\\ \\text{W}$. Tính $P_{tx}, P_{rx}$ theo $\\text{dBW}$, độ suy hao $L$ theo $\\text{dB}$, và khoảng cách $d$ khi $\\lambda = 0{,}5\\ \\text{m}$.",
+          "steps": [
+            {
+              "label": "Bước 1: Đổi công suất phát và thu sang dBW",
+              "math": "$$P_{tx(dBW)} = 10\\log_{10}(120) \\approx 20{,}79\\ \\text{dBW}, \\qquad P_{rx(dBW)} = 10\\log_{10}(0{,}3) \\approx -5{,}23\\ \\text{dBW}$$"
+            },
+            {
+              "label": "Bước 2: Độ suy hao truyền dẫn theo dB",
+              "math": "$$L_{dB} = P_{tx(dBW)} - P_{rx(dBW)} = 20{,}79 - (-5{,}23) = 26{,}02\\ \\text{dB} \\quad \\left(L = \\dfrac{120}{0{,}3} = 400\\right)$$"
+            },
+            {
+              "label": "Bước 3: Khoảng cách truyền sóng trong không gian tự do",
+              "math": "$$d = \\dfrac{\\lambda \\cdot \\sqrt{L}}{4\\pi} = \\dfrac{0{,}5 \\cdot \\sqrt{400}}{4\\pi} = \\dfrac{10}{4\\pi} \\approx \\boxed{0{,}80\\ \\text{m}} \\quad (0{,}796\\ \\text{m})$$"
+            }
+          ],
+          "variants": [
+            {
+              "title": "Biến thể 1 (Ví dụ slide Chương 01): $P_{tx} = 100\\ \\text{W}$, $P_{rx} = 0{,}5\\ \\text{W}$, $\\lambda = 0{,}25\\ \\text{m}$. Tính $P_{tx(dBW)}$, $P_{rx(dBW)}$, $L_{dB}$ và $d$.",
+              "solution": "$$P_{tx(dBW)} = 10\\log_{10}(100) = 20\\ \\text{dBW}, \\qquad P_{rx(dBW)} = 10\\log_{10}(0{,}5) \\approx -3{,}01\\ \\text{dBW}$$$$L_{dB} = 20 - (-3{,}01) = 23{,}01\\ \\text{dB} \\quad (L = 200) \\Rightarrow d = \\dfrac{0{,}25 \\cdot \\sqrt{200}}{4\\pi} \\approx \\boxed{0{,}28\\ \\text{m}}$$"
+            },
+            {
+              "title": "Biến thể 2 (Tìm ngược $P_{tx}$): Biết $P_{rx} = 0{,}01\\ \\text{W}$ và suy hao $L_{dB} = 30\\ \\text{dB}$. Tìm công suất phát $P_{tx}$ (theo $\\text{dBW}$ và $\\text{W}$).",
+              "solution": "$$P_{rx(dBW)} = 10\\log_{10}(0{,}01) = -20\\ \\text{dBW} \\Rightarrow P_{tx(dBW)} = -20 + 30 = 10\\ \\text{dBW}$$$$P_{tx} = 10^{\\frac{10}{10}} = \\boxed{10\\ \\text{W}}$$"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Bài tập 3: Biểu diễn tín hiệu số sóng vuông (Thời gian & Tần số)",
+          "formulas": [
+            "$$T_{bit} = \\dfrac{1}{R} \\qquad T = 2 \\cdot T_{bit} \\qquad f_0 = \\dfrac{1}{T} = \\dfrac{R}{2}$$$$f_n = n \\cdot f_0 \\ (n \\text{ lẻ}) \\qquad B = f_{\\text{cao}} - f_{\\text{thấp}} = f_n - f_0$$"
+          ],
+          "legend": [
+            "$R$: Tốc độ truyền dữ liệu ($\\text{bps}$ hoặc $\\text{Mbps}$)",
+            "$T_{bit}$: Thời gian truyền một bit ($\\text{s}$ hoặc $\\mu\\text{s}$); $T$: Chu kỳ sóng vuông (gồm 2 bit)",
+            "$f_0$: Tần số cơ bản ($\\text{Hz}$ hoặc $\\text{MHz}$); $f_n$: Tần số họa âm bậc $n$",
+            "$B$: Băng thông tín hiệu theo định nghĩa giáo trình Chương 01 tr. 23 & 26 ($B = f_{\\text{cao}} - f_{\\text{thấp}}$)"
+          ],
+          "originalPrompt": "Một tín hiệu số sóng vuông biểu diễn bit 0 và 1 có tốc độ ban đầu $2\\ \\text{Mbps}$ ($T_{bit} = 0{,}5\\ \\mu\\text{s}$), nay tăng lên $R = 4\\ \\text{Mbps}$. Tính $T_{bit}$, tần số cơ bản $f_0$, họa âm bậc 3 ($f_3$) và băng thông $B$ khi xét đến họa âm bậc 3.",
+          "steps": [
+            {
+              "label": "Bước 1: Thời gian truyền một bit",
+              "math": "$$T_{bit} = \\dfrac{1}{R} = \\dfrac{1}{4 \\cdot 10^{6}} = 0{,}25 \\cdot 10^{-6}\\ \\text{s} = \\boxed{0{,}25\\ \\mu\\text{s}}$$"
+            },
+            {
+              "label": "Bước 2: Tần số cơ bản (1 chu kỳ sóng vuông = 2 bit)",
+              "math": "$$T = 2 \\cdot T_{bit} = 0{,}5\\ \\mu\\text{s} \\Rightarrow f_0 = \\dfrac{1}{T} = \\dfrac{R}{2} = \\boxed{2\\ \\text{MHz}}$$"
+            },
+            {
+              "label": "Bước 3: Tần số họa âm bậc 3",
+              "math": "$$f_3 = 3 \\cdot f_0 = 3 \\cdot 2\\ \\text{MHz} = \\boxed{6\\ \\text{MHz}}$$"
+            },
+            {
+              "label": "Bước 4: Băng thông tín hiệu khi xét đến họa âm bậc 3",
+              "math": "$$B = f_3 - f_0 = 6\\ \\text{MHz} - 2\\ \\text{MHz} = \\boxed{4\\ \\text{MHz}}$$"
+            }
+          ],
+          "variants": [
+            {
+              "title": "Biến thể 1 (Đổi tốc độ $R$): Tăng tốc độ lên $R = 10\\ \\text{Mbps}$, xét đến họa âm bậc 3. Tính $T_{bit}, f_0, f_3, B$.",
+              "solution": "$$T_{bit} = \\dfrac{1}{10 \\cdot 10^{6}} = 0{,}1\\ \\mu\\text{s}, \\qquad f_0 = \\dfrac{10}{2} = 5\\ \\text{MHz}$$$$f_3 = 3 \\cdot 5 = 15\\ \\text{MHz} \\Rightarrow B = 15 - 5 = \\boxed{10\\ \\text{MHz}}$$"
+            },
+            {
+              "title": "Biến thể 2 (Tìm ngược $R$): Biết băng thông khi xét đến họa âm bậc 3 là $B = 12\\ \\text{MHz}$. Tìm tốc độ $R$ và $T_{bit}$.",
+              "solution": "$$B = f_3 - f_0 = 2f_0 = 12\\ \\text{MHz} \\Rightarrow f_0 = 6\\ \\text{MHz}$$$$R = 2 \\cdot f_0 = \\boxed{12\\ \\text{Mbps}} \\Rightarrow T_{bit} = \\dfrac{1}{12 \\cdot 10^{6}} \\approx \\boxed{0{,}083\\ \\mu\\text{s}}$$"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Bài tập 4: Vận dụng — An toàn khi sử dụng Wi-Fi công cộng",
+          "originalPrompt": "Một sinh viên dùng smartphone kết nối Wi-Fi miễn phí tại quán cà phê để truy cập Internet, đăng nhập email và thực hiện giao dịch trực tuyến. (1) Phân tích 3 nguy cơ; (2) Trình bày 3 biện pháp bảo vệ; (3) Đề xuất 2 việc cần làm ngay khi phát hiện dấu hiệu bị truy cập trái phép.",
+          "outline": [
+            {
+              "heading": "1. Ba nguy cơ mất an toàn thông tin (dùng chung cho quán cà phê / sân bay / khách sạn)",
+              "points": [
+                "Nghe lén lưu lượng (Traffic Sniffing): Wi-Fi công cộng thường mở (Open) hoặc dùng chung mật khẩu công khai nên kẻ tấn công dễ thu bắt gói tin chưa mã hóa.",
+                "Điểm truy cập giả mạo (Evil Twin / Rogue AP) & tấn công trung gian (MITM): Kẻ tấn công dựng Wi-Fi trùng tên quán/sân bay để chặn đọc tài khoản email, mật khẩu, mã OTP hoặc chuyển hướng sang trang giả mạo (phishing).",
+                "Chiếm phiên đăng nhập (Session Hijacking) & phát tán mã độc: Thiết bị dùng chung mạng nội bộ dễ bị rà quét lỗ hổng, đánh cắp cookie phiên hoặc bị chèn mã độc qua trang đăng nhập Captive Portal giả."
+              ]
+            },
+            {
+              "heading": "2. Ba biện pháp bảo vệ thông tin cá nhân và thiết bị di động",
+              "points": [
+                "Sử dụng VPN uy tín để mã hóa toàn bộ đường truyền; ưu tiên chuyển sang 4G/5G khi thực hiện giao dịch ngân hàng hoặc đăng nhập tài khoản quan trọng.",
+                "Chỉ truy cập website có HTTPS (không bỏ qua cảnh báo chứng chỉ số) và bật xác thực đa yếu tố (2FA/MFA) cho email và ứng dụng ngân hàng.",
+                "Tắt chế độ tự động kết nối Wi-Fi (Auto-connect), tắt chia sẻ file/Bluetooth khi không cần thiết và luôn cập nhật hệ điều hành, ứng dụng."
+              ]
+            },
+            {
+              "heading": "3. Hai việc cần thực hiện NGAY khi nghi ngờ thiết bị bị truy cập trái phép",
+              "points": [
+                "Ngắt kết nối mạng ngay lập tức (tắt Wi-Fi hoặc bật Chế độ máy bay) để cắt đứt kênh liên lạc của kẻ tấn công và ngăn rò rỉ thêm dữ liệu.",
+                "Dùng một thiết bị/mạng sạch khác đổi ngay mật khẩu email, ngân hàng; chọn đăng xuất tất cả phiên đăng nhập (Revoke all sessions), khóa thẻ/báo ngân hàng nếu có giao dịch bất thường và quét mã độc."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "des-oop",
+      "code": "DES-OOP",
+      "name": "Thiết kế phần mềm hướng đối tượng",
+      "subtitle": "5 chương UML & Design Patterns · 145 câu đề cương + 46 câu vận dụng · Thi 40 câu / 60 phút",
+      "questionsDir": "questions/des-oop",
+      "chapters": [
+        {
+          "id": 1,
+          "code": "Chương 01",
+          "file": "chuong-01.md",
+          "title": "Tổng quan Phân tích, Thiết kế & UML",
+          "summary": [
+            "**Phân tích (What) vs Thiết kế (How):** Phân tích cho ra danh sách yêu cầu và Use Case; Thiết kế cho ra Class Diagram chi tiết, Sequence Diagram và kiến trúc phần mềm.",
+            "**Tránh Analysis Paralysis:** Thực hành thiết kế liên tục (Continuous Design), tránh phân tích quá đà phần chưa chắc chắn làm trì trệ dự án.",
+            "**Mẫu thiết kế (Design Patterns):** Giải pháp chuẩn hóa giúp tiết kiệm thời gian, tạo ngôn ngữ chung và dễ bảo trì (không tự sinh toàn bộ code); môn học đi sâu 4 mẫu: **Singleton, Builder, Strategy, Adapter**.",
+            "**Kiến trúc phần mềm:** Tầng thiết kế mức cao nhất quyết định phân chia services/modules và các lựa chọn công nghệ khó thay đổi.",
+            "**Waterfall:** Chia giai đoạn tuần tự (xong bước trước mới sang bước sau); khách chỉ thấy sản phẩm cuối dự án nên rủi ro lệch yêu cầu và chi phí sửa rất cao.",
+            "**Agile và Sprint:** Chia thành chu kỳ ngắn **1–4 tuần**, mỗi sprint tạo phần sản phẩm chạy được để nhận phản hồi và điều chỉnh kịp thời.",
+            "**OOAD trong Agile:** Phản đối **Big Design Up Front (BDUF)**, khuyến khích **Incremental / Just Enough Design** — chỉ thiết kế vừa đủ cho tính năng của sprint hiện tại.",
+            "**Bản chất UML:** Ngôn ngữ mô hình hóa (không phải quy trình hay ngôn ngữ lập trình) do **Booch, Jacobson, Rumbaugh** đặt nền móng.",
+            "**3 chế độ Fowler:** **Sketch** (phổ biến nhất, dùng xuyên suốt môn học), **Blueprint** (đặc tả chi tiết bàn giao cho hệ thống an toàn cao), **Programming Language** (Fowler hoài nghi hiệu quả sinh mã).",
+            "**Mô hình 4+1 View:** Logical (Class/Object), Process (Sequence/Activity), Development (Component/Package), Physical (Deployment) và **Scenarios (+1)** (Use Case) kiểm chứng sự nhất quán.",
+            "**9 biểu đồ UML:** 4 cấu trúc (Class, Object, Component, Deployment) và 5 hành vi (Use Case, Sequence, Communication, Statechart, Activity); 4 loại dùng nhiều nhất là **Use Case, Class, Sequence, Statechart**.",
+            "**SRP (Single Responsibility):** Mỗi lớp chỉ có 1 lý do thay đổi duy nhất; tránh tách siêu nhỏ khi chưa có từ 2 tác nhân thay đổi độc lập.",
+            "**OCP (Open/Closed):** Mở để mở rộng, đóng để sửa đổi; đạt được bằng **interface và đa hình** thay cho chuỗi if/else dài.",
+            "**GRASP cốt lõi:** **Information Expert** (giao cho lớp giữ dữ liệu), **Creator** (lớp chứa Composite khởi tạo thành phần), **Controller** (tách điều phối use case khỏi Boundary/Entity).",
+            "**4 tầng kiểm thử HĐT:** Unit → Class → Module → Integration; càng lên cao phạm vi càng rộng, số lượng test ít hơn nhưng thời gian chạy mỗi lần lâu hơn."
+          ],
+          "table": {
+            "headers": [
+              "Tiêu chí",
+              "Waterfall",
+              "Agile"
+            ],
+            "rows": [
+              [
+                "Cách tiếp cận",
+                "Tuần tự từng giai đoạn",
+                "Lặp và tăng trưởng qua sprint 1–4 tuần"
+              ],
+              [
+                "Xử lý thay đổi",
+                "Khó, tốn kém vì phải làm lại",
+                "Linh hoạt, đưa vào sprint kế tiếp"
+              ],
+              [
+                "Vai trò thiết kế",
+                "Big Design Up Front (Blueprint)",
+                "Just Enough Design (Sketch) tiến hóa dần"
+              ],
+              [
+                "Thấy sản phẩm",
+                "Cuối dự án (rủi ro phát hiện lỗi muộn)",
+                "Sau mỗi sprint (Working Software)"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Phân biệt Phân tích và Thiết kế, so sánh Waterfall với Agile, làm chủ UML (3 chế độ Fowler, 4+1 View, 9 biểu đồ) cùng các nguyên tắc SOLID và GRASP nền tảng.",
+            "blocks": [
+              {
+                "type": "objectives",
+                "items": [
+                  "Phân biệt rõ **Phân tích (What)** và **Thiết kế (How)**, tránh *Analysis Paralysis*.",
+                  "So sánh quy trình **Waterfall** và **Agile**, hiểu vì sao OOAD ưa *Just Enough Design*.",
+                  "Nắm bản chất **UML**, 3 chế độ Fowler và mô hình **4+1 View**.",
+                  "Vận dụng nguyên tắc **SOLID, GRASP** và 4 tầng kiểm thử hướng đối tượng."
+                ]
+              },
+              {
+                "type": "diagram",
+                "title": "Quy trình Phân tích - Thiết kế & Waterfall vs Agile",
+                "caption": "So sánh luồng tuần tự BDUF của Waterfall với chu kỳ thiết kế cuốn chiếu Just Enough Design trong Agile.",
+                "mermaid": "flowchart LR\n  REQ[\"Phân tích (What): Yêu cầu và Use Case\"] --> DES[\"Thiết kế (How): Class, Sequence, Kiến trúc\"]\n  DES --> WF[\"Waterfall: Tuần tự, Big Design Up Front\"]\n  DES --> AG[\"Agile: Sprint 1-4 tuần, Thiết kế cuốn chiếu\"]\n  AG --> FB[\"Phản hồi khách hàng và tiến hóa thiết kế\"]\n  FB --> REQ",
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q5",
+                  "Q6",
+                  "Q9",
+                  "Q12",
+                  "Q14",
+                  "Q17",
+                  "Q19",
+                  "Q21",
+                  "Q25",
+                  "Q33"
+                ]
+              },
+              {
+                "type": "topic",
+                "id": "ch1-t1",
+                "title": "Phân tích, Thiết kế & Mẫu thiết kế",
+                "tag": "Nền tảng OOAD",
+                "points": [
+                  "**Phân tích (What) vs Thiết kế (How):** Phân tích cho ra danh sách yêu cầu và Use Case; Thiết kế cho ra Class Diagram chi tiết, Sequence Diagram và kiến trúc phần mềm.",
+                  "**Tránh Analysis Paralysis:** Thực hành thiết kế liên tục (Continuous Design), tránh phân tích quá đà phần chưa chắc chắn làm trì trệ dự án.",
+                  "**Mẫu thiết kế (Design Patterns):** Giải pháp chuẩn hóa giúp tiết kiệm thời gian, tạo ngôn ngữ chung và dễ bảo trì (không tự sinh toàn bộ code); môn học đi sâu 4 mẫu: **Singleton, Builder, Strategy, Adapter**.",
+                  "**Kiến trúc phần mềm:** Tầng thiết kế mức cao nhất quyết định phân chia services/modules và các lựa chọn công nghệ khó thay đổi."
+                ],
+                "qRefs": [
+                  "Q3",
+                  "Q9",
+                  "Q20",
+                  "Q23",
+                  "Q25",
+                  "Q33"
+                ]
+              },
+              {
+                "type": "topic",
+                "id": "ch1-t2",
+                "title": "Quy trình Waterfall vs Agile",
+                "tag": "Quy trình phát triển",
+                "points": [
+                  "**Waterfall:** Chia giai đoạn tuần tự (xong bước trước mới sang bước sau); khách chỉ thấy sản phẩm cuối dự án nên rủi ro lệch yêu cầu và chi phí sửa rất cao.",
+                  "**Agile và Sprint:** Chia thành chu kỳ ngắn **1–4 tuần**, mỗi sprint tạo phần sản phẩm chạy được để nhận phản hồi và điều chỉnh kịp thời.",
+                  "**OOAD trong Agile:** Phản đối **Big Design Up Front (BDUF)**, khuyến khích **Incremental / Just Enough Design** — chỉ thiết kế vừa đủ cho tính năng của sprint hiện tại."
+                ],
+                "qRefs": [
+                  "Q2",
+                  "Q5",
+                  "Q6",
+                  "Q12",
+                  "Q14",
+                  "Q17",
+                  "Q19",
+                  "Q21"
+                ]
+              },
+              {
+                "type": "callout",
+                "variant": "warn",
+                "title": "Lưu ý dễ sai",
+                "body": [
+                  "**Big Design Up Front (BDUF)** là đặc trưng của Waterfall — Agile phản đối cách này.",
+                  "Đừng nhầm: *Analysis Paralysis* là phân tích quá đà gây trì trệ, khắc phục bằng **Continuous / Just Enough Design**, không phải bỏ phân tích."
+                ],
+                "qRefs": [
+                  "Q5",
+                  "Q6",
+                  "Q17"
+                ]
+              },
+              {
+                "type": "table",
+                "title": "Waterfall vs Agile",
+                "headers": [
+                  "Tiêu chí",
+                  "Waterfall",
+                  "Agile"
+                ],
+                "rows": [
+                  [
+                    "Cách tiếp cận",
+                    "Tuần tự từng giai đoạn",
+                    "Lặp và tăng trưởng qua sprint 1–4 tuần"
+                  ],
+                  [
+                    "Xử lý thay đổi",
+                    "Khó, tốn kém vì phải làm lại",
+                    "Linh hoạt, đưa vào sprint kế tiếp"
+                  ],
+                  [
+                    "Vai trò thiết kế",
+                    "Big Design Up Front (Blueprint)",
+                    "Just Enough Design (Sketch) tiến hóa dần"
+                  ],
+                  [
+                    "Thấy sản phẩm",
+                    "Cuối dự án (rủi ro phát hiện lỗi muộn)",
+                    "Sau mỗi sprint (Working Software)"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "title": "Kiến trúc 4+1 View & Kết hợp SOLID - GRASP",
+                "caption": "Năm góc nhìn UML xoay quanh Scenarios (+1) cùng luồng phân công trách nhiệm trong một chức năng đặt hàng.",
+                "mermaid": "flowchart TD\n  SC[\"Scenarios (+1): Use Case Diagram kiểm chứng 4 góc nhìn\"] --> LOG[\"Logical: Class, Object\"]\n  SC --> PROC[\"Process: Sequence, Activity\"]\n  SC --> DEV[\"Development: Component, Package\"]\n  SC --> PHY[\"Physical: Deployment\"]\n  CTRL[\"OrderController (GRASP Controller)\"] --> CR[\"Order tạo OrderDetail (Creator và Info Expert)\"]\n  CTRL --> OCP[\"PhuongThucThanhToan (SOLID OCP)\"]\n  CTRL --> SRP[\"NotificationService (SOLID SRP)\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q4",
+                  "Q7",
+                  "Q13",
+                  "Q15",
+                  "Q24",
+                  "Q26",
+                  "Q27",
+                  "Q28",
+                  "Q29",
+                  "Q30"
+                ]
+              },
+              {
+                "type": "topic",
+                "id": "ch1-t3",
+                "title": "UML, 3 chế độ Fowler & Mô hình 4+1 View",
+                "tag": "Mô hình hóa UML",
+                "points": [
+                  "**Bản chất UML:** Ngôn ngữ mô hình hóa (không phải quy trình hay ngôn ngữ lập trình) do **Booch, Jacobson, Rumbaugh** đặt nền móng.",
+                  "**3 chế độ Fowler:** **Sketch** (phổ biến nhất, dùng xuyên suốt môn học), **Blueprint** (đặc tả chi tiết bàn giao cho hệ thống an toàn cao), **Programming Language** (Fowler hoài nghi hiệu quả sinh mã).",
+                  "**Mô hình 4+1 View:** Logical (Class/Object), Process (Sequence/Activity), Development (Component/Package), Physical (Deployment) và **Scenarios (+1)** (Use Case) kiểm chứng sự nhất quán.",
+                  "**9 biểu đồ UML:** 4 cấu trúc (Class, Object, Component, Deployment) và 5 hành vi (Use Case, Sequence, Communication, Statechart, Activity); 4 loại dùng nhiều nhất là **Use Case, Class, Sequence, Statechart**."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q4",
+                  "Q7",
+                  "Q8",
+                  "Q10",
+                  "Q11",
+                  "Q13",
+                  "Q15",
+                  "Q16",
+                  "Q18",
+                  "Q22",
+                  "Q24"
+                ]
+              },
+              {
+                "type": "topic",
+                "id": "ch1-t4",
+                "title": "SOLID, GRASP & 4 tầng kiểm thử HĐT",
+                "tag": "Nguyên tắc thiết kế",
+                "points": [
+                  "**SRP (Single Responsibility):** Mỗi lớp chỉ có 1 lý do thay đổi duy nhất; tránh tách siêu nhỏ khi chưa có từ 2 tác nhân thay đổi độc lập.",
+                  "**OCP (Open/Closed):** Mở để mở rộng, đóng để sửa đổi; đạt được bằng **interface và đa hình** thay cho chuỗi if/else dài.",
+                  "**GRASP cốt lõi:** **Information Expert** (giao cho lớp giữ dữ liệu), **Creator** (lớp chứa Composite khởi tạo thành phần), **Controller** (tách điều phối use case khỏi Boundary/Entity).",
+                  "**4 tầng kiểm thử HĐT:** Unit → Class → Module → Integration; càng lên cao phạm vi càng rộng, số lượng test ít hơn nhưng thời gian chạy mỗi lần lâu hơn."
+                ],
+                "qRefs": [
+                  "Q26",
+                  "Q27",
+                  "Q28",
+                  "Q29",
+                  "Q30",
+                  "Q31",
+                  "Q32"
+                ]
+              },
+              {
+                "type": "callout",
+                "variant": "tip",
+                "title": "Mẹo nhớ nhanh",
+                "body": [
+                  "**4+1 View** = 4 góc nhìn (Logical · Process · Development · Physical) + **Scenarios** (Use Case) ở giữa để kiểm chứng.",
+                  "SOLID chỉ cần nhớ chắc 2 cái hay hỏi: **SRP** (1 lý do thay đổi) và **OCP** (mở rộng không sửa, dùng interface + đa hình)."
+                ],
+                "qRefs": [
+                  "Q13",
+                  "Q15",
+                  "Q27"
+                ]
+              },
+              {
+                "type": "callout",
+                "variant": "example",
+                "title": "Ví dụ GRASP Controller",
+                "body": "Trong chức năng đặt hàng: **OrderController** nhận yêu cầu (Controller), **Order** tự tạo **OrderDetail** vì nó chứa và hiểu dữ liệu (Creator + Information Expert), còn các cách thanh toán khác nhau cài qua interface **PhuongThucThanhToan** (OCP).",
+                "qRefs": [
+                  "Q28",
+                  "Q29",
+                  "Q30"
+                ]
+              },
+              {
+                "type": "terms",
+                "items": [
+                  {
+                    "term": "BDUF",
+                    "def": "*Big Design Up Front* — thiết kế toàn bộ trước khi code (đặc trưng Waterfall)."
+                  },
+                  {
+                    "term": "Sketch",
+                    "def": "Chế độ UML phổ biến nhất của Fowler: phác thảo nhanh để trao đổi ý tưởng."
+                  },
+                  {
+                    "term": "Blueprint",
+                    "def": "Chế độ UML đặc tả chi tiết để bàn giao, dùng cho hệ thống an toàn cao."
+                  },
+                  {
+                    "term": "4+1 View",
+                    "def": "Logical, Process, Development, Physical + Scenarios (Use Case) kiểm chứng."
+                  },
+                  {
+                    "term": "SRP",
+                    "def": "*Single Responsibility* — mỗi lớp chỉ có **1 lý do để thay đổi**."
+                  },
+                  {
+                    "term": "OCP",
+                    "def": "*Open/Closed* — mở để mở rộng, đóng để sửa đổi (interface + đa hình)."
+                  },
+                  {
+                    "term": "Information Expert",
+                    "def": "GRASP: giao trách nhiệm cho lớp **giữ dữ liệu** cần thiết."
+                  },
+                  {
+                    "term": "Creator",
+                    "def": "GRASP: lớp chứa (composite) chịu trách nhiệm **khởi tạo** thành phần."
+                  },
+                  {
+                    "term": "Analysis Paralysis",
+                    "def": "Phân tích quá mức làm dự án đình trệ."
+                  }
+                ]
+              },
+              {
+                "type": "steps",
+                "title": "4 tầng kiểm thử hướng đối tượng",
+                "items": [
+                  {
+                    "label": "Unit Test",
+                    "text": "Kiểm thử từng phương thức / đơn vị nhỏ nhất, chạy nhanh và nhiều nhất."
+                  },
+                  {
+                    "label": "Class Test",
+                    "text": "Kiểm thử toàn bộ hành vi và trạng thái của một lớp."
+                  },
+                  {
+                    "label": "Module / Integration Test",
+                    "text": "Ghép nhiều lớp/gói, kiểm tra tương tác giữa chúng."
+                  },
+                  {
+                    "label": "System Integration",
+                    "text": "Phạm vi rộng nhất; ít test hơn nhưng mỗi lần chạy lâu hơn."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 2,
+          "code": "Chương 02",
+          "file": "chuong-02.md",
+          "title": "Yêu cầu phần mềm & Use Case",
+          "summary": [
+            "**Yêu cầu phần mềm:** Chia thành **Chức năng** (mô tả bằng Use Case) và **Phi chức năng** (hiệu năng, bảo mật — ghi thành văn bản riêng); Agile thường dùng **User Story** (AS–I WANT–SO THAT).",
+            "**Actor là vai trò bên ngoài:** Đại diện cho con người, thiết bị hoặc hệ thống ngoài; một người thật có thể ứng với nhiều actor nếu đảm nhận nhiều vai trò.",
+            "**Ranh giới hệ thống (System Boundary):** Khung chữ nhật bao quanh các use case quyết định ai là actor (đảo ngược khi đổi góc nhìn giữa ShopVN và VNPay).",
+            "**Primary vs Secondary Actor:** Primary khởi động use case để đạt mục tiêu (đặt bên trái); Secondary được hệ thống gọi hỗ trợ (đặt bên phải); UML không có ký hiệu hình học khác nhau.",
+            "**Đặt tên và Granularity:** Dùng **Động từ + Tân ngữ** theo góc nhìn actor (không chứa chi tiết UI hay CSDL); viết ở mức **User goal** (tránh quá nhỏ như cú click hoặc phân rã theo màn hình).",
+            "**Quy ước Association:** Chỉ nối Actor với Use Case; không nối 2 actor bằng đường thường (chỉ dùng Generalization) và không nối 2 use case bằng đường liền.",
+            "**<<include>> vs <<extend>>:** `<<include>>` là bắt buộc (mũi tên nét đứt từ UC gọi → UC bị gọi); `<<extend>>` là tùy chọn có điều kiện (mũi tên nét đứt từ UC mở rộng → UC cơ sở).",
+            "**Generalization:** Mũi tên tam giác rỗng từ con → cha, áp dụng cho cả Actor (Quản lý → Nhân viên) và Use Case (Thanh toán QR → Thanh toán).",
+            "**UC Diagram vs UC Spec:** Diagram tổng quan trả lời “AI làm GÌ”; Spec là văn bản có cấu trúc (chuẩn Cockburn 12 trường) trả lời “làm GÌ và NHƯ THẾ NÀO”.",
+            "**Pre-condition, Trigger, Post-condition:** Pre/Post là **trạng thái** (Post phải là trạng thái lưu trữ bền vững); **Trigger** là hành động/sự kiện kích hoạt (User, Time, Event).",
+            "**Alternative vs Exception Flow:** **Alternative Flow** đi đường khác nhưng vẫn thành công đạt Post-condition (Positive test); **Exception Flow** gặp lỗi làm UC thất bại (Negative test).",
+            "**Extension Points:** Khi UC được `<<extend>>`, ghi vị trí và điều kiện kích hoạt vào mục **Extension Points** riêng biệt.",
+            "**Main Flow quá dài (>15 bước):** Phải tách các phần con thành use case riêng nối bằng `<<include>>` để Main Flow gọn trong khoảng 5–12 bước.",
+            "**Đưa chi tiết kỹ thuật và UI:** Tránh viết lệnh SQL (`INSERT INTO...`) hoặc mô tả màu nút/vị trí ô input trong đặc tả gửi stakeholder.",
+            "**Thiếu chủ ngữ hoặc bỏ qua luồng phụ:** Mọi bước phải ghi rõ chủ ngữ (Actor/System); bỏ qua Alternative/Exception Flow làm thiếu độ bao phủ kiểm thử và thiếu xử lý lỗi."
+          ],
+          "table": {
+            "headers": [
+              "Quan hệ / Thành phần",
+              "Ký hiệu / Bản chất",
+              "Ví dụ điển hình"
+            ],
+            "rows": [
+              [
+                "<<include>>",
+                "Mũi tên nét đứt: UC gọi → UC bị gọi (bắt buộc)",
+                "Đặt hàng <<include>> Kiểm tra tồn kho"
+              ],
+              [
+                "<<extend>>",
+                "Mũi tên nét đứt: UC mở rộng → UC cơ sở (tùy chọn)",
+                "Nhập mã giảm giá <<extend>> Đặt hàng"
+              ],
+              [
+                "Generalization",
+                "Mũi tên nét liền tam giác rỗng: Con → Cha",
+                "Khách hàng VIP ──▷ Khách hàng; TT QR ──▷ Thanh toán"
+              ],
+              [
+                "Pre / Trigger / Post",
+                "Trạng thái trước / Hành động khởi động / Trạng thái lưu trữ sau",
+                "Đã đăng nhập / Bấm Tạo đơn / Đơn lưu vào CSDL"
+              ],
+              [
+                "Alt Flow vs Exception",
+                "Alt: thành công đường khác (Positive); Exc: thất bại (Negative)",
+                "Trả bằng QR (Alt) vs Món hết hàng hủy đơn (Exc)"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Nắm vững phân loại yêu cầu, cách xác định Actor và Use Case, phân biệt quan hệ include/extend/generalization và viết Use Case Specification chuẩn 12 trường tránh 10 anti-patterns.",
+            "diagrams": [
+              {
+                "title": "Cấu trúc Use Case Diagram & 3 Quan hệ chuẩn",
+                "caption": "Phân biệt chiều mũi tên ngược nhau giữa <<include>> (bắt buộc) và <<extend>> (tùy chọn), cùng quan hệ kế thừa Generalization.",
+                "mermaid": "flowchart LR\n  PA[\"Primary Actor (Trái): Khách hàng\"] --> UC1[\"Đặt hàng\"]\n  UC1 --> SA[\"Secondary Actor (Phải): VNPay\"]\n  UC1 -. \"«include» (Bắt buộc)\" .-> UC2[\"Kiểm tra tồn kho\"]\n  UC3[\"Nhập mã giảm giá\"] -. \"«extend» (Có điều kiện)\" .-> UC1\n  VIP[\"Khách hàng VIP\"] -- \"Generalization (Kế thừa)\" --> PA",
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q13",
+                  "Q16",
+                  "Q19",
+                  "Q23",
+                  "Q24",
+                  "Q26",
+                  "Q27",
+                  "Q30",
+                  "Q31"
+                ]
+              },
+              {
+                "title": "Vòng đời thực thi trong Use Case Specification",
+                "caption": "Phân biệt Pre-condition (trạng thái trước), Trigger (hành động kích hoạt), Main/Alternative Flow (thành công) và Exception Flow (thất bại).",
+                "mermaid": "flowchart TD\n  PRE[\"Pre-condition: Trạng thái phải thỏa trước\"] --> TRG[\"Trigger: Hành động/Sự kiện kích hoạt\"]\n  TRG --> MAIN[\"Main Flow: Happy path (5-12 bước có chủ ngữ)\"]\n  MAIN --> ALT[\"Alternative Flow: Đường khác vẫn thành công (Positive test)\"]\n  MAIN --> EXC[\"Exception Flow: Lỗi không hoàn tất (Negative test)\"]\n  MAIN --> POST[\"Post-condition: Trạng thái lưu trữ bền vững\"]\n  ALT --> POST",
+                "qRefs": [
+                  "Q1",
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q20",
+                  "Q21",
+                  "Q22",
+                  "Q25",
+                  "Q28",
+                  "Q29",
+                  "Q32",
+                  "Q36",
+                  "Q37",
+                  "Q38",
+                  "Q39"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch2-t1",
+                "title": "Yêu cầu, Ranh giới hệ thống & Actor",
+                "tag": "Phân tích yêu cầu",
+                "points": [
+                  "**Yêu cầu phần mềm:** Chia thành **Chức năng** (mô tả bằng Use Case) và **Phi chức năng** (hiệu năng, bảo mật — ghi thành văn bản riêng); Agile thường dùng **User Story** (AS–I WANT–SO THAT).",
+                  "**Actor là vai trò bên ngoài:** Đại diện cho con người, thiết bị hoặc hệ thống ngoài; một người thật có thể ứng với nhiều actor nếu đảm nhận nhiều vai trò.",
+                  "**Ranh giới hệ thống (System Boundary):** Khung chữ nhật bao quanh các use case quyết định ai là actor (đảo ngược khi đổi góc nhìn giữa ShopVN và VNPay).",
+                  "**Primary vs Secondary Actor:** Primary khởi động use case để đạt mục tiêu (đặt bên trái); Secondary được hệ thống gọi hỗ trợ (đặt bên phải); UML không có ký hiệu hình học khác nhau."
+                ],
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q8",
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q15",
+                  "Q24",
+                  "Q30",
+                  "Q33",
+                  "Q34",
+                  "Q40"
+                ]
+              },
+              {
+                "id": "ch2-t2",
+                "title": "Đặt tên, Mức độ chi tiết & Quan hệ Use Case",
+                "tag": "Use Case Diagram",
+                "points": [
+                  "**Đặt tên và Granularity:** Dùng **Động từ + Tân ngữ** theo góc nhìn actor (không chứa chi tiết UI hay CSDL); viết ở mức **User goal** (tránh quá nhỏ như cú click hoặc phân rã theo màn hình).",
+                  "**Quy ước Association:** Chỉ nối Actor với Use Case; không nối 2 actor bằng đường thường (chỉ dùng Generalization) và không nối 2 use case bằng đường liền.",
+                  "**<<include>> vs <<extend>>:** `<<include>>` là bắt buộc (mũi tên nét đứt từ UC gọi → UC bị gọi); `<<extend>>` là tùy chọn có điều kiện (mũi tên nét đứt từ UC mở rộng → UC cơ sở).",
+                  "**Generalization:** Mũi tên tam giác rỗng từ con → cha, áp dụng cho cả Actor (Quản lý → Nhân viên) và Use Case (Thanh toán QR → Thanh toán)."
+                ],
+                "qRefs": [
+                  "Q4",
+                  "Q12",
+                  "Q13",
+                  "Q14",
+                  "Q16",
+                  "Q17",
+                  "Q18",
+                  "Q19",
+                  "Q23",
+                  "Q26",
+                  "Q27",
+                  "Q31",
+                  "Q35"
+                ]
+              },
+              {
+                "id": "ch2-t3",
+                "title": "Use Case Specification & Các luồng sự kiện",
+                "tag": "Đặc tả 12 trường",
+                "points": [
+                  "**UC Diagram vs UC Spec:** Diagram tổng quan trả lời “AI làm GÌ”; Spec là văn bản có cấu trúc (chuẩn Cockburn 12 trường) trả lời “làm GÌ và NHƯ THẾ NÀO”.",
+                  "**Pre-condition, Trigger, Post-condition:** Pre/Post là **trạng thái** (Post phải là trạng thái lưu trữ bền vững); **Trigger** là hành động/sự kiện kích hoạt (User, Time, Event).",
+                  "**Alternative vs Exception Flow:** **Alternative Flow** đi đường khác nhưng vẫn thành công đạt Post-condition (Positive test); **Exception Flow** gặp lỗi làm UC thất bại (Negative test).",
+                  "**Extension Points:** Khi UC được `<<extend>>`, ghi vị trí và điều kiện kích hoạt vào mục **Extension Points** riêng biệt."
+                ],
+                "qRefs": [
+                  "Q5",
+                  "Q6",
+                  "Q20",
+                  "Q22",
+                  "Q25",
+                  "Q28",
+                  "Q29",
+                  "Q32",
+                  "Q36",
+                  "Q38",
+                  "Q39"
+                ]
+              },
+              {
+                "id": "ch2-t4",
+                "title": "Anti-patterns cần tránh khi viết UC Spec",
+                "tag": "Chất lượng đặc tả",
+                "points": [
+                  "**Main Flow quá dài (>15 bước):** Phải tách các phần con thành use case riêng nối bằng `<<include>>` để Main Flow gọn trong khoảng 5–12 bước.",
+                  "**Đưa chi tiết kỹ thuật và UI:** Tránh viết lệnh SQL (`INSERT INTO...`) hoặc mô tả màu nút/vị trí ô input trong đặc tả gửi stakeholder.",
+                  "**Thiếu chủ ngữ hoặc bỏ qua luồng phụ:** Mọi bước phải ghi rõ chủ ngữ (Actor/System); bỏ qua Alternative/Exception Flow làm thiếu độ bao phủ kiểm thử và thiếu xử lý lỗi."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q7",
+                  "Q21",
+                  "Q37"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 3,
+          "code": "Chương 03",
+          "file": "chuong-03.md",
+          "title": "Lớp, Đối tượng & Class Diagram",
+          "summary": [
+            "**3 đặc trưng đối tượng:** Gồm **Identity** (định danh duy nhất — hai đối tượng giống hệt thuộc tính vẫn khác nhau), **State** (giá trị thuộc tính) và **Behavior** (tập operation).",
+            "**Operation vs Method:** **Operation** chỉ khai báo *làm cái gì* (tên, đầu vào, đầu ra); **Method** là mã nguồn cụ thể *làm như thế nào*.",
+            "**Đóng gói (Encapsulation):** Gom dữ liệu và hàm vào một chỗ, giấu dữ liệu bên trong và chỉ cho tương tác qua các hàm được phép.",
+            "**Ký hiệu Object & Object Diagram:** Hình chữ nhật 2 ngăn có tên **gạch chân** (`dh1 : DonHang`); Object Diagram là ảnh chụp nhanh giúp kiểm chứng tính hợp lệ của Class Diagram.",
+            "**Lớp phân tích tốt:** Trừu tượng rõ nét thuộc **miền bài toán** (loại bỏ lớp kỹ thuật/UI như `DatabaseConnection`, `ManHinhDangNhap`), có **3–5 trách nhiệm**, **High Cohesion** và **Low Coupling**.",
+            "**Tránh lớp xấu:** Cảnh giác **Functoid** (hàm thủ tục đội lốt lớp chỉ có `doIt()`) và **lớp toàn năng** (tên chứa `System`, `Controller`, hay liên từ `Va` ôm nhiều trách nhiệm).",
+            "**Noun/Verb & Lớp ẩn:** Danh từ gợi ý lớp/thuộc tính (lọc bỏ trùng lặp, Actor, UI, thuộc tính như `ngaySinh`, sự kiện, từ mơ hồ); động từ gợi ý trách nhiệm/operation; đừng quên **lớp ẩn** như `ChiTietDonHang`.",
+            "**Phân tích CRC 2 pha:** Tách riêng pha 1 **Brainstorm** (thu thập ý tưởng, không tranh luận) và pha 2 **Phân tích** (quyết định lớp hay thuộc tính).",
+            "**Visibility & khác biệt Java:** `+` public, `-` private, `#` protected, `~` package; riêng `#` trong **Java** mở rộng cho phép truy cập từ mọi lớp cùng package.",
+            "**Thuộc tính đặc biệt:** Dấu `/` trước tên là **thuộc tính dẫn xuất** (`/tuoi`); bản số `[0..1]` cho phép `null` (**chuỗi rỗng `\"\"`** = đã hỏi và không có, **`null`** = chưa hỏi/chưa biết).",
+            "**Bẫy chữ ký Operation:** UML tính **Return Type** vào signature, nhưng **Java/C++ bỏ qua Return Type** nên không thể overload chỉ khác kiểu trả về.",
+            "**Instance vs Class Scope (`static`):** Tên **gạch chân** là phạm vi lớp dùng chung (`static`); operation `static` chỉ truy cập trực tiếp được đặc tính `static`, không truy cập trực tiếp được đặc tính instance.",
+            "**4 thành phần Association:** Tên quan hệ, tên vai trò, bản số (multiplicity) và tính khả hướng (navigability); bỏ trống bản số nghĩa là **chưa quyết định (unspecified)**, không mặc định là 1.",
+            "**Navigability & Association vs Attribute:** Dùng **Association** cho lớp nghiệp vụ (Customer, Order), dùng **Attribute** cho kiểu nguyên thủy/String/Date; **navigability 1 chiều** giúp giảm coupling và tăng tái sử dụng.",
+            "**Association Class & Reification:** Thể hiện của Association Class định danh theo cặp `[ID_A + ID_B]` (tối đa 1 liên kết); khi cần nhiều dòng lặp cặp đối tượng (như `DonHang` – `SanPham`), phải dùng **Reification** tạo lớp trung gian có ID riêng.",
+            "**Dependency (`..>`):** Quan hệ yếu nhất, ngắn hạn (nhận làm tham số hoặc tạo tạm trong hàm), vẽ bằng đường nét đứt mũi tên hở trỏ về Supplier.",
+            "**Generalization (`<|--`) & LSP:** Lớp con kế thừa đủ **4 thứ** (thuộc tính, operation, association, constraint), phải thỏa **Nguyên tắc thay thế** và giữ **mức trừu tượng đồng nhất** trên cùng tầng.",
+            "**Abstract & Đa hình:** Tên lớp/operation **in nghiêng** là `abstract` (không khởi tạo trực tiếp); **đa hình** giúp mã gọi qua kiểu lớp cha mà tự động chạy cài đặt thực tế của lớp con.",
+            "**Aggregation (`o--`) vs Composition (`*--`):** Aggregation lỏng lẻo (bộ phận sống độc lập, dùng chung, truyền qua constructor/setter); Composition chặt (sở hữu độc quyền, toàn thể tự `new` và hủy/chuyển giao bộ phận khi bị hủy).",
+            "**Tính chất Whole-Part:** Cả Aggregation và Composition đều **bắc cầu** (Transitivity) và **phi đối xứng** (Asymmetry — cấm tuyệt đối mọi chu trình)."
+          ],
+          "table": {
+            "headers": [
+              "Quan hệ UML",
+              "Ký hiệu",
+              "Ngữ nghĩa & Vòng đời",
+              "Ánh xạ mã nguồn (Java/C#)"
+            ],
+            "rows": [
+              [
+                "Dependency",
+                "Nét đứt, mũi tên hở (..>)",
+                "Yếu nhất, ngắn hạn; Client dùng tạm Supplier, thay đổi ở Supplier ảnh hưởng Client",
+                "Tham số phương thức hoặc biến cục bộ tạm thời"
+              ],
+              [
+                "Association",
+                "Đường liền (--> hoặc --)",
+                "Liên hệ ngữ nghĩa lâu dài; có thể kèm tên, vai trò, bản số, khả hướng",
+                "Thuộc tính tham chiếu (đơn hoặc List<T>)"
+              ],
+              [
+                "Aggregation",
+                "Đường liền, thoi rỗng ở toàn thể (o--)",
+                "Toàn thể – bộ phận lỏng; bộ phận sống độc lập, có thể dùng chung nhiều toàn thể",
+                "Bộ phận truyền từ ngoài vào qua constructor/setter"
+              ],
+              [
+                "Composition",
+                "Đường liền, thoi đặc ở toàn thể (*--)",
+                "Toàn thể – bộ phận chặt; sở hữu độc quyền, toàn thể chịu trách nhiệm tạo và hủy bộ phận",
+                "Lớp toàn thể tự khởi tạo (new) bộ phận bên trong"
+              ],
+              [
+                "Generalization",
+                "Đường liền, tam giác rỗng trỏ về cha (<|--)",
+                "Quan hệ là-một (IS-A), kết nối mạnh nhất; con kế thừa thuộc tính, operation, quan hệ, ràng buộc",
+                "class Con extends Cha (Java) / class Con : Cha (C#)"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Làm chủ khái niệm Đối tượng – Lớp, quy trình xác định lớp phân tích (Noun/Verb & CRC), cú pháp UML chuẩn và toàn bộ các quan hệ trên Class Diagram.",
+            "diagrams": [
+              {
+                "title": "Bản đồ Ký hiệu Visibility & 5 Quan hệ Class Diagram (ShopVN)",
+                "caption": "Minh họa đầy đủ 4 mức truy cập (+ - # ~), thành viên static ($), lớp trừu tượng và 5 quan hệ cốt lõi: Generalization, Association, Composition, Aggregation và Dependency.",
+                "mermaid": "classDiagram\n  class KhachHang {\n    <<abstract>>\n    -String maKH\n    #double diemTichLuy\n    ~String ghiChu\n    +tinhGiamGia()* double\n  }\n  class KhachVIP {\n    +double mucUuDai\n    +tinhGiamGia() double\n  }\n  class DonHang {\n    -String maDH\n    +int tongSoDon$\n    +tinhTong() double\n  }\n  class ChiTietDonHang {\n    -int soLuong\n    -double donGia\n  }\n  class KhoHang {\n    -String maKho\n  }\n  class SanPham {\n    -String maSP\n    +String tenSP\n  }\n  class MayIn {\n    +inPhieu() void\n  }\n  KhachHang <|-- KhachVIP : Generalization\n  KhachHang \"1\" --> \"0..*\" DonHang : Association\n  DonHang \"1\" *-- \"1..*\" ChiTietDonHang : Composition\n  KhoHang \"1\" o-- \"0..*\" SanPham : Aggregation\n  DonHang ..> MayIn : Dependency",
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q4",
+                  "Q5",
+                  "Q11",
+                  "Q12",
+                  "Q15",
+                  "Q18",
+                  "Q27",
+                  "Q28",
+                  "Q33",
+                  "Q34",
+                  "Q39",
+                  "Q40",
+                  "Q42",
+                  "Q49"
+                ]
+              },
+              {
+                "title": "Quy trình Phân tích Danh từ / Động từ & Thiết kế Lớp Miền",
+                "caption": "Luồng rút trích lớp phân tích từ tài liệu nghiệp vụ, lọc ứng viên, chạy CRC 2 pha, phát hiện lớp ẩn và tinh chỉnh sang Class Diagram.",
+                "mermaid": "flowchart LR\n  DOC[\"Tài liệu UC Spec & Từ điển thuật ngữ\"] --> NV[\"Phân tích Danh từ / Động từ\"]\n  NV --> FILTER[\"Lọc bỏ: Trùng lặp, Actor, UI, Thuộc tính, Mơ hồ\"]\n  FILTER --> CRC[\"Phân tích CRC 2 pha (Brainstorm rồi Lọc)\"]\n  CRC --> HIDDEN[\"Bổ sung Lớp ẩn (vd: ChiTietDonHang)\"]\n  HIDDEN --> MODEL[\"Mô hình lớp phân tích (3–5 trách nhiệm/lớp)\"]\n  MODEL --> DESIGN[\"Tinh chỉnh Class Diagram & Ánh xạ mã nguồn\"]",
+                "qRefs": [
+                  "Q7",
+                  "Q10",
+                  "Q13",
+                  "Q24",
+                  "Q25",
+                  "Q30",
+                  "Q31",
+                  "Q37",
+                  "Q41",
+                  "Q44",
+                  "Q45"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch3-t1",
+                "title": "Đối tượng, Lớp & Đóng gói",
+                "tag": "Nền tảng OOP",
+                "points": [
+                  "**3 đặc trưng đối tượng:** Gồm **Identity** (định danh duy nhất — hai đối tượng giống hệt thuộc tính vẫn khác nhau), **State** (giá trị thuộc tính) và **Behavior** (tập operation).",
+                  "**Operation vs Method:** **Operation** chỉ khai báo *làm cái gì* (tên, đầu vào, đầu ra); **Method** là mã nguồn cụ thể *làm như thế nào*.",
+                  "**Đóng gói (Encapsulation):** Gom dữ liệu và hàm vào một chỗ, giấu dữ liệu bên trong và chỉ cho tương tác qua các hàm được phép.",
+                  "**Ký hiệu Object & Object Diagram:** Hình chữ nhật 2 ngăn có tên **gạch chân** (`dh1 : DonHang`); Object Diagram là ảnh chụp nhanh giúp kiểm chứng tính hợp lệ của Class Diagram."
+                ],
+                "qRefs": [
+                  "Q6",
+                  "Q19",
+                  "Q23",
+                  "Q29",
+                  "Q32",
+                  "Q36",
+                  "Q43"
+                ]
+              },
+              {
+                "id": "ch3-t2",
+                "title": "Lớp Phân tích, Noun/Verb & CRC",
+                "tag": "Phân tích lớp",
+                "points": [
+                  "**Lớp phân tích tốt:** Trừu tượng rõ nét thuộc **miền bài toán** (loại bỏ lớp kỹ thuật/UI như `DatabaseConnection`, `ManHinhDangNhap`), có **3–5 trách nhiệm**, **High Cohesion** và **Low Coupling**.",
+                  "**Tránh lớp xấu:** Cảnh giác **Functoid** (hàm thủ tục đội lốt lớp chỉ có `doIt()`) và **lớp toàn năng** (tên chứa `System`, `Controller`, hay liên từ `Va` ôm nhiều trách nhiệm).",
+                  "**Noun/Verb & Lớp ẩn:** Danh từ gợi ý lớp/thuộc tính (lọc bỏ trùng lặp, Actor, UI, thuộc tính như `ngaySinh`, sự kiện, từ mơ hồ); động từ gợi ý trách nhiệm/operation; đừng quên **lớp ẩn** như `ChiTietDonHang`.",
+                  "**Phân tích CRC 2 pha:** Tách riêng pha 1 **Brainstorm** (thu thập ý tưởng, không tranh luận) và pha 2 **Phân tích** (quyết định lớp hay thuộc tính)."
+                ],
+                "qRefs": [
+                  "Q7",
+                  "Q13",
+                  "Q24",
+                  "Q25",
+                  "Q30",
+                  "Q31",
+                  "Q37",
+                  "Q41",
+                  "Q44",
+                  "Q45"
+                ]
+              },
+              {
+                "id": "ch3-t3",
+                "title": "Ký hiệu Lớp UML, Thuộc tính, Operation & Phạm vi",
+                "tag": "Cú pháp UML",
+                "points": [
+                  "**Visibility & khác biệt Java:** `+` public, `-` private, `#` protected, `~` package; riêng `#` trong **Java** mở rộng cho phép truy cập từ mọi lớp cùng package.",
+                  "**Thuộc tính đặc biệt:** Dấu `/` trước tên là **thuộc tính dẫn xuất** (`/tuoi`); bản số `[0..1]` cho phép `null` (**chuỗi rỗng `\"\"`** = đã hỏi và không có, **`null`** = chưa hỏi/chưa biết).",
+                  "**Bẫy chữ ký Operation:** UML tính **Return Type** vào signature, nhưng **Java/C++ bỏ qua Return Type** nên không thể overload chỉ khác kiểu trả về.",
+                  "**Instance vs Class Scope (`static`):** Tên **gạch chân** là phạm vi lớp dùng chung (`static`); operation `static` chỉ truy cập trực tiếp được đặc tính `static`, không truy cập trực tiếp được đặc tính instance."
+                ],
+                "qRefs": [
+                  "Q3",
+                  "Q11",
+                  "Q14",
+                  "Q15",
+                  "Q21",
+                  "Q22",
+                  "Q33",
+                  "Q34",
+                  "Q46"
+                ]
+              },
+              {
+                "id": "ch3-t4",
+                "title": "Association, Navigability, Association Class & Dependency",
+                "tag": "Quan hệ liên kết",
+                "points": [
+                  "**4 thành phần Association:** Tên quan hệ, tên vai trò, bản số (multiplicity) và tính khả hướng (navigability); bỏ trống bản số nghĩa là **chưa quyết định (unspecified)**, không mặc định là 1.",
+                  "**Navigability & Association vs Attribute:** Dùng **Association** cho lớp nghiệp vụ (Customer, Order), dùng **Attribute** cho kiểu nguyên thủy/String/Date; **navigability 1 chiều** giúp giảm coupling và tăng tái sử dụng.",
+                  "**Association Class & Reification:** Thể hiện của Association Class định danh theo cặp `[ID_A + ID_B]` (tối đa 1 liên kết); khi cần nhiều dòng lặp cặp đối tượng (như `DonHang` – `SanPham`), phải dùng **Reification** tạo lớp trung gian có ID riêng.",
+                  "**Dependency (`..>`):** Quan hệ yếu nhất, ngắn hạn (nhận làm tham số hoặc tạo tạm trong hàm), vẽ bằng đường nét đứt mũi tên hở trỏ về Supplier."
+                ],
+                "qRefs": [
+                  "Q4",
+                  "Q10",
+                  "Q16",
+                  "Q27",
+                  "Q35",
+                  "Q47",
+                  "Q48",
+                  "Q49"
+                ]
+              },
+              {
+                "id": "ch3-t5",
+                "title": "Kế thừa, Đa hình, Aggregation & Composition",
+                "tag": "Phân cấp & Toàn thể",
+                "points": [
+                  "**Generalization (`<|--`) & LSP:** Lớp con kế thừa đủ **4 thứ** (thuộc tính, operation, association, constraint), phải thỏa **Nguyên tắc thay thế** và giữ **mức trừu tượng đồng nhất** trên cùng tầng.",
+                  "**Abstract & Đa hình:** Tên lớp/operation **in nghiêng** là `abstract` (không khởi tạo trực tiếp); **đa hình** giúp mã gọi qua kiểu lớp cha mà tự động chạy cài đặt thực tế của lớp con.",
+                  "**Aggregation (`o--`) vs Composition (`*--`):** Aggregation lỏng lẻo (bộ phận sống độc lập, dùng chung, truyền qua constructor/setter); Composition chặt (sở hữu độc quyền, toàn thể tự `new` và hủy/chuyển giao bộ phận khi bị hủy).",
+                  "**Tính chất Whole-Part:** Cả Aggregation và Composition đều **bắc cầu** (Transitivity) và **phi đối xứng** (Asymmetry — cấm tuyệt đối mọi chu trình)."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q5",
+                  "Q8",
+                  "Q9",
+                  "Q12",
+                  "Q17",
+                  "Q18",
+                  "Q20",
+                  "Q26",
+                  "Q28",
+                  "Q38",
+                  "Q39",
+                  "Q40",
+                  "Q42",
+                  "Q50"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 4,
+          "code": "Chương 04",
+          "file": "chuong-04.md",
+          "title": "Sequence Diagram",
+          "summary": [
+            "**Khía cạnh động:** Lược đồ tương tác mô tả hành vi theo thời gian giữa các đối tượng; **Sequence Diagram** nhấn mạnh thứ tự thời gian, **Communication** nhấn mạnh cấu trúc, **Timing** dành cho real-time.",
+            "**Frame (`sd`):** Hình chữ nhật bao quanh toàn bộ sơ đồ với nhãn góc trên trái `sd TênDiagram` (VD: `sd DangNhap`) để xác định phạm vi kịch bản.",
+            "**3 câu hỏi cốt lõi:** Ai tham gia (Lifeline), làm gì (Message), và theo thứ tự nào (từ trên xuống dưới + nhánh điều kiện).",
+            "**Cú pháp Lifeline:** `objectName:ClassName` cho đối tượng cụ thể, `:ClassName` cho đối tượng ẩn danh, hình người cho **Actor**; mỗi thực thể riêng biệt bắt buộc có một lifeline riêng.",
+            "**Activation Bar:** Thanh hẹp nằm trên đường nét đứt biểu diễn khoảng thời gian đối tượng đang xử lý thông điệp hoặc chờ lời gọi đồng bộ.",
+            "**Lồng nhau:** Khi đối tượng A gọi đồng bộ đối tượng B, activation bar của A kéo dài bao ngoài activation bar của B cho đến khi B trả kết quả.",
+            "**Synchronous vs Asynchronous:** Đồng bộ dùng mũi tên **đặc** (sender dừng chờ); bất đồng bộ dùng mũi tên **mở** (sender chạy tiếp ngay, dùng cho message queue/tác vụ nền).",
+            "**Return & Self-message:** Return dùng mũi tên **nét đứt mở** kết thúc activation bar của receiver; Self-message là đối tượng tự gọi phương thức nội bộ.",
+            "**Create & Destroy:** Create trỏ thẳng vào **hộp tên lifeline** (tạo mới đối tượng), còn Destroy kết thúc lifeline bằng dấu **`X`** lớn.",
+            "**Đặt tên chuẩn:** Dùng tên phương thức thực tế `camelCase` kèm tham số (VD: `placeOrder(cart, userId)`), tránh tên mơ hồ như 'xử lý'.",
+            "**alt vs opt:** `alt` rẽ nhánh loại trừ nhau (`if-else`, có `[else]` phân cách nét đứt ngang); `opt` chỉ có 1 nhánh duy nhất (`if` không `else`).",
+            "**loop, par & critical:** `loop` lặp theo điều kiện/`[min, max]`; `par` chạy song song không định thứ tự; `critical` khóa nguyên tử tránh Race Condition.",
+            "**break & neg:** `break` thoát sớm khi gặp ngoại lệ (`throw`/`return` sớm); `neg` đánh dấu chuỗi thông điệp cấm xảy ra trong hệ thống đúng.",
+            "**Interaction Use (`ref`):** Mô-đun hóa và tái sử dụng lược đồ con (như gọi hàm) khi sơ đồ vượt quá 15–20 thông điệp.",
+            "**Quy trình 5 bước:** Chọn luồng chính & Lifeline -> chuyển hành động thành Message -> bọc `alt`/`opt` -> bọc `loop` -> đối chiếu Class Diagram.",
+            "**Nhất quán tĩnh – động:** Mọi Message gọi operation trên Sequence Diagram phải khớp với operation trên Class Diagram; nếu thiếu phải bổ sung vào Class Diagram.",
+            "**Lỗi cần tránh:** Thiếu nhánh lỗi (chỉ vẽ happy path), thiếu Activation Bar/Return, nhầm `opt` với `alt`, hoặc nhồi quá dài không tách `ref`."
+          ],
+          "table": {
+            "headers": [
+              "Thành phần / Operator",
+              "Ký hiệu UML",
+              "Tương đương trong Code / Vai trò"
+            ],
+            "rows": [
+              [
+                "Synchronous Message",
+                "Nét liền, đầu mũi tên đặc",
+                "Lời gọi hàm thông thường (sender dừng chờ)"
+              ],
+              [
+                "Asynchronous Message",
+                "Nét liền, đầu mũi tên mở",
+                "Event / Message Queue (sender không chờ)"
+              ],
+              [
+                "Return Message",
+                "Nét đứt, đầu mũi tên mở",
+                "Giá trị trả về, kết thúc Activation Bar receiver"
+              ],
+              [
+                "Create / Destroy",
+                "Trỏ vào hộp Lifeline / Dấu X",
+                "Khởi tạo `new Object()` / Giải phóng đối tượng"
+              ],
+              [
+                "alt / opt",
+                "Khung nhiều nhánh [else] / 1 nhánh",
+                "`if-else`, `switch` / `if` không `else`"
+              ],
+              [
+                "loop / par / critical",
+                "Khung lặp / song song / nguyên tử",
+                "`for`, `while` / đa luồng / `synchronized` (chống Race Condition)"
+              ],
+              [
+                "break / neg / ref",
+                "Ngắt sớm / Cấm / Tham chiếu sơ đồ con",
+                "`throw`+`return` sớm / Hành vi cấm / Gọi hàm mô-đun hóa"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Làm chủ cú pháp Sequence Diagram (Lifeline, Activation Bar, Message, Combined Fragments, ref) và quy trình chuyển đổi từ Use Case sang lược đồ tuần tự khớp Class Diagram.",
+            "diagrams": [
+              {
+                "title": "Sequence Diagram mẫu: Kịch bản Đăng nhập (sd DangNhap)",
+                "caption": "Minh họa đầy đủ Lifeline, Activation Bar, lời gọi đồng bộ, Return message, Self-message và Combined Fragments alt / opt / loop.",
+                "mermaid": "sequenceDiagram\n  actor User\n  participant Form as loginForm:LoginForm\n  participant Auth as :AuthService\n  participant Repo as :UserRepository\n  User->>+Form: submitLogin(username, pwd)\n  Form->>+Auth: authenticate(username, pwd)\n  Auth->>+Repo: findByUsername(username)\n  Repo-->>-Auth: user\n  Auth->>Auth: checkPassword(pwd, storedHash)\n  alt user hop le va khop mat khau\n    Auth->>Auth: generateToken(user)\n    Auth-->>Form: AuthResult(true, token)\n    Form->>Form: redirectToHome()\n  else sai thong tin dang nhap\n    Auth-->>-Form: AuthResult(false, msg)\n    opt failCount >= 3\n      Form->>Form: lockLoginButton(5m)\n    end\n  end\n  deactivate Form",
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q8",
+                  "Q9",
+                  "Q14"
+                ]
+              },
+              {
+                "title": "Quy trình 5 bước chuyển Use Case sang Sequence Diagram",
+                "caption": "Ánh xạ từng thành phần từ đặc tả ca sử dụng (Use Case Specification) sang lược đồ tuần tự và đối chiếu ngược về Class Diagram.",
+                "mermaid": "flowchart LR\n  UC[\"1. Chon luong chinh & Actor/Lifeline\"] --> MSG[\"2. Doi hanh dong thanh Message camelCase\"]\n  MSG --> BRANCH[\"3. Boc re nhanh bang alt / opt\"]\n  BRANCH --> LOOP[\"4. Boc buoc lap bang loop (hoac ref neu dai)\"]\n  LOOP --> SYNC[\"5. Doi chieu & bo sung operation vao Class Diagram\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q7",
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q15"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch4-t1",
+                "title": "Tổng quan Interaction Diagrams & Frame",
+                "tag": "Nền tảng UML",
+                "points": [
+                  "**Khía cạnh động:** Lược đồ tương tác mô tả hành vi theo thời gian giữa các đối tượng; **Sequence Diagram** nhấn mạnh thứ tự thời gian, **Communication** nhấn mạnh cấu trúc, **Timing** dành cho real-time.",
+                  "**Frame (`sd`):** Hình chữ nhật bao quanh toàn bộ sơ đồ với nhãn góc trên trái `sd TênDiagram` (VD: `sd DangNhap`) để xác định phạm vi kịch bản.",
+                  "**3 câu hỏi cốt lõi:** Ai tham gia (Lifeline), làm gì (Message), và theo thứ tự nào (từ trên xuống dưới + nhánh điều kiện)."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q14"
+                ]
+              },
+              {
+                "id": "ch4-t2",
+                "title": "Lifeline & Activation Bar",
+                "tag": "Cấu trúc đường sống",
+                "points": [
+                  "**Cú pháp Lifeline:** `objectName:ClassName` cho đối tượng cụ thể, `:ClassName` cho đối tượng ẩn danh, hình người cho **Actor**; mỗi thực thể riêng biệt bắt buộc có một lifeline riêng.",
+                  "**Activation Bar:** Thanh hẹp nằm trên đường nét đứt biểu diễn khoảng thời gian đối tượng đang xử lý thông điệp hoặc chờ lời gọi đồng bộ.",
+                  "**Lồng nhau:** Khi đối tượng A gọi đồng bộ đối tượng B, activation bar của A kéo dài bao ngoài activation bar của B cho đến khi B trả kết quả."
+                ],
+                "qRefs": [
+                  "Q3",
+                  "Q4"
+                ]
+              },
+              {
+                "id": "ch4-t3",
+                "title": "Các loại Message & Quy tắc đặt tên",
+                "tag": "Thông điệp",
+                "points": [
+                  "**Synchronous vs Asynchronous:** Đồng bộ dùng mũi tên **đặc** (sender dừng chờ); bất đồng bộ dùng mũi tên **mở** (sender chạy tiếp ngay, dùng cho message queue/tác vụ nền).",
+                  "**Return & Self-message:** Return dùng mũi tên **nét đứt mở** kết thúc activation bar của receiver; Self-message là đối tượng tự gọi phương thức nội bộ.",
+                  "**Create & Destroy:** Create trỏ thẳng vào **hộp tên lifeline** (tạo mới đối tượng), còn Destroy kết thúc lifeline bằng dấu **`X`** lớn.",
+                  "**Đặt tên chuẩn:** Dùng tên phương thức thực tế `camelCase` kèm tham số (VD: `placeOrder(cart, userId)`), tránh tên mơ hồ như 'xử lý'."
+                ],
+                "qRefs": [
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8"
+                ]
+              },
+              {
+                "id": "ch4-t4",
+                "title": "Combined Fragments & Interaction Use (ref)",
+                "tag": "Điều khiển luồng",
+                "points": [
+                  "**alt vs opt:** `alt` rẽ nhánh loại trừ nhau (`if-else`, có `[else]` phân cách nét đứt ngang); `opt` chỉ có 1 nhánh duy nhất (`if` không `else`).",
+                  "**loop, par & critical:** `loop` lặp theo điều kiện/`[min, max]`; `par` chạy song song không định thứ tự; `critical` khóa nguyên tử tránh Race Condition.",
+                  "**break & neg:** `break` thoát sớm khi gặp ngoại lệ (`throw`/`return` sớm); `neg` đánh dấu chuỗi thông điệp cấm xảy ra trong hệ thống đúng.",
+                  "**Interaction Use (`ref`):** Mô-đun hóa và tái sử dụng lược đồ con (như gọi hàm) khi sơ đồ vượt quá 15–20 thông điệp."
+                ],
+                "qRefs": [
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13"
+                ]
+              },
+              {
+                "id": "ch4-t5",
+                "title": "Chuyển đổi Use Case -> Sequence & Đối chiếu Class Diagram",
+                "tag": "Thực hành thiết kế",
+                "points": [
+                  "**Quy trình 5 bước:** Chọn luồng chính & Lifeline -> chuyển hành động thành Message -> bọc `alt`/`opt` -> bọc `loop` -> đối chiếu Class Diagram.",
+                  "**Nhất quán tĩnh – động:** Mọi Message gọi operation trên Sequence Diagram phải khớp với operation trên Class Diagram; nếu thiếu phải bổ sung vào Class Diagram.",
+                  "**Lỗi cần tránh:** Thiếu nhánh lỗi (chỉ vẽ happy path), thiếu Activation Bar/Return, nhầm `opt` với `alt`, hoặc nhồi quá dài không tách `ref`."
+                ],
+                "qRefs": [
+                  "Q14",
+                  "Q15"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 5,
+          "code": "Chương 05",
+          "file": "chuong-05.md",
+          "title": "Mẫu thiết kế (Design Patterns)",
+          "summary": [
+            "**Bản chất:** Giải pháp tổng quát đã kiểm chứng (Rule of Three) cho vấn đề thiết kế lặp lại — tái sử dụng **kinh nghiệm**, không phải thư viện code; mô tả bằng 4 yếu tố: Tên, Vấn đề, Giải pháp, Được & mất.",
+            "**3 nhóm theo mục đích (Purpose):** **Creational** (khởi tạo: Singleton, Builder), **Structural** (ghép cấu trúc: Adapter), **Behavioral** (phối hợp hành vi: Strategy).",
+            "**Scope (Class vs Object):** Class pattern dùng kế thừa (cố định lúc biên dịch); Object pattern dùng kết hợp HAS-A (linh hoạt lúc chạy).",
+            "**Tránh over-engineering:** Bắt đầu từ KISS; dùng sai pattern quen tay cho mọi bài toán là anti-pattern **Golden Hammer**.",
+            "**Cấu trúc cốt lõi:** Constructor `private` (chặn `new`), biến `static` giữ thể hiện duy nhất, và phương thức `static getInstance()` làm điểm truy cập toàn cục (VD: `LogHeThong`, `CauHinh`).",
+            "**Lazy vs Eager:** Lazy tạo ở lần `getInstance()` đầu tiên nhưng gặp **race condition** khi đa luồng nếu không đồng bộ; Eager tạo sẵn khi nạp lớp (an toàn đa luồng, tốn tài nguyên nếu không dùng).",
+            "**Đồng bộ đa luồng:** `synchronized getInstance()` đơn giản nhưng khóa mọi lần gọi; Double-Checked Locking bắt buộc có **`volatile`** tránh đối tượng dở dang; **`enum`** chống luôn Reflection & Serialization.",
+            "**Phê phán & DI:** Singleton tạo global state, phụ thuộc ẩn làm khó unit test; giải pháp hiện đại là **Dependency Injection** (truyền interface qua constructor, để DI container giữ 1 thể hiện).",
+            "**Fluent Builder (Effective Java):** Chữa bệnh telescoping constructor nhiều tham số tùy chọn và đối tượng dở dang của JavaBeans; `Builder` lồng tĩnh trả về `this`, kiểm tra tập trung ở `build()` và tạo đối tượng bất biến (`final`, `List.copyOf`).",
+            "**Builder GoF (4 vai trò):** `Director` điều khiển trình tự các bước qua interface `Builder`, `ConcreteBuilder` tự lắp và giữ `Product`; thêm biểu diễn mới (VD: PDF) chỉ viết thêm `ConcreteBuilder`, không sửa `Director`.",
+            "**Lấy kết quả:** Sản phẩm có thể khác kiểu hoàn toàn nên `getResult()` nằm riêng ở từng `ConcreteBuilder` (không đặt trong interface `Builder`), và **Client lấy sản phẩm từ ConcreteBuilder**, không phải từ Director.",
+            "**Khi nào không dùng:** Lớp chỉ có 2–3 thuộc tính thì dùng constructor thường để tránh thừa code.",
+            "**Mục đích & Cấu trúc:** Đóng gói họ thuật toán vào các lớp `ConcreteStrategy` cùng hiện thực interface `Strategy`; `Context` giữ tham chiếu kiểu interface và ủy quyền thực thi.",
+            "**Ưu điểm:** Loại bỏ chuỗi `if-else`/`switch` trong Context, thêm thuật toán mới không sửa Context, và **hoán đổi được lúc chạy** (vượt trội hơn tạo lớp con kế thừa Context).",
+            "**Thực tiễn Java:** Dùng đối tượng mặc định (`KhongKhuyenMai`) tránh `null`, dùng **lambda** cho chiến lược ngắn (interface 1 hàm), và nhận diện `Comparator` trong `List.sort()`.",
+            "**Đánh đổi:** Client phải hiểu các strategy để chọn đúng; nếu chỉ có 2 nhánh cố định không mở rộng thì dùng `if-else` là đủ.",
+            "**4 vai trò:** `Client` gọi `Target` (interface mong đợi), `Adaptee` là lớp có sẵn/thư viện ngoài không khớp, `Adapter` hiện thực `Target` và bọc `Adaptee` để đổi tham số/kết quả (như cục chuyển đổi phích cắm).",
+            "**Object vs Class Adapter:** **Object Adapter** (kết hợp, phổ biến nhất trong Java) dùng được với cả lớp con của Adaptee; **Class Adapter** (`extends Adaptee implements Target`) cho phép override hành vi Adaptee nhưng không dùng được với lớp `final`.",
+            "**Cô lập thay đổi:** Khi thư viện ngoài (VD: `GhnClient`) đổi tên hàm, chỉ sửa duy nhất lớp `GhnAdapter`, giữ nguyên Client và `Target`.",
+            "**Phân biệt với Strategy & Lỗi cần tránh:** Adapter để **khớp interface** thư viện không sửa được, Strategy để **chọn thuật toán**; không để lộ kiểu Adaptee ra Client, không nhét nghiệp vụ vào Adapter, và sửa trực tiếp nếu là code của mình."
+          ],
+          "table": {
+            "headers": [
+              "Mẫu thiết kế",
+              "Nhóm GoF",
+              "Bài toán giải quyết",
+              "Dấu hiệu nhận diện & Ví dụ ShopVN"
+            ],
+            "rows": [
+              [
+                "Singleton",
+                "Creational (Object)",
+                "Bảo đảm đúng 1 thể hiện và điểm truy cập toàn cục",
+                "Constructor `private`, `static getInstance()` / `enum` (`CauHinhHeThong`, `LogHeThong`)"
+              ],
+              [
+                "Builder",
+                "Creational (Object)",
+                "Lắp đối tượng nhiều phần/tham số hoặc nhiều biểu diễn từ 1 quy trình",
+                "`X.Builder().a().b().build()` (Fluent) hoặc `Director` + `ConcreteBuilder` (`XuatHoaDon`)"
+              ],
+              [
+                "Strategy",
+                "Behavioral (Object)",
+                "Một việc có nhiều cách làm, bỏ `if-else`, đổi thuật toán lúc chạy",
+                "`Context` giữ interface `Strategy`, nhiều lớp hiện thực (`KhuyenMai`, `Comparator`)"
+              ],
+              [
+                "Adapter",
+                "Structural (Class/Object)",
+                "Làm 2 lớp không khớp interface làm việc được với nhau",
+                "Hiện thực `Target` và bọc/kế thừa `Adaptee` (`GhnAdapter`, `InputStreamReader`)"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Nắm vững bản chất, phân loại GoF (Creational, Structural, Behavioral) và cách cài đặt, đánh đổi của 4 mẫu trọng tâm: Singleton, Builder, Strategy và Adapter.",
+            "diagrams": [
+              {
+                "title": "Cây quyết định chọn mẫu thiết kế (Singleton / Builder / Strategy / Adapter)",
+                "caption": "Xác định đúng mẫu dựa trên bài toán cốt lõi: số lượng thể hiện, lắp ráp phức tạp, hoán đổi thuật toán hay chuyển đổi interface.",
+                "mermaid": "flowchart TD\n  START[\"Xac dinh van de thiet ke\"] --> Q1{\"Can dung 1 instance dung chung?\"}\n  Q1 -- \"Co (khong co DI container)\" --> SING[\"Singleton (Creational): private ctor + getInstance / enum\"]\n  Q1 -- \"Co (co DI container)\" --> DI[\"Dung DI Container quan ly 1 bean (de unit test)\"]\n  Q1 -- \"Khong\" --> Q2{\"Tao doi tuong nhieu buoc / nhieu tham so?\"}\n  Q2 -- \"Nhieu tham so tuy chon\" --> FB[\"Fluent Builder (Effective Java): immutable + validate o build()\"]\n  Q2 -- \"Cung quy trinh, nhieu bieu dien\" --> GB[\"Builder GoF: Director + ConcreteBuilder\"]\n  Q2 -- \"Khong\" --> Q3{\"Chon thuat toan luc chay hay boc lop cu?\"}\n  Q3 -- \"Nhieu cach lam, doi luc chay\" --> STRAT[\"Strategy (Behavioral): Context giu interface Strategy\"]\n  Q3 -- \"Lop co san khong khop interface\" --> ADAP[\"Adapter (Structural): boc Adaptee khop Target\"]",
+                "qRefs": [
+                  "Q6",
+                  "Q11",
+                  "Q13",
+                  "Q19",
+                  "Q20",
+                  "Q21",
+                  "Q26",
+                  "Q38",
+                  "Q40",
+                  "Q44",
+                  "Q45",
+                  "Q46",
+                  "Q48",
+                  "Q52"
+                ]
+              },
+              {
+                "title": "So sánh cấu trúc UML: Strategy vs Object Adapter",
+                "caption": "Cả hai đều có một interface và lớp hiện thực, nhưng Strategy tách họ thuật toán hoán đổi cho Context, còn Object Adapter bọc Adaptee không khớp interface cho Client.",
+                "mermaid": "classDiagram\n  class DonHang {\n    -KhuyenMai km\n    +setKhuyenMai(km)\n    +tinhTongTien()\n  }\n  class KhuyenMai {\n    <<interface>>\n    +tinhGiam(tamTinh)\n  }\n  class GiamPhanTram {\n    +tinhGiam(tamTinh)\n  }\n  class GiamTienMat {\n    +tinhGiam(tamTinh)\n  }\n  DonHang o--> KhuyenMai : Strategy\n  KhuyenMai <|.. GiamPhanTram\n  KhuyenMai <|.. GiamTienMat\n  class ClientDonHang {\n    -DonViVanChuyen dv\n    +tinhPhiVanChuyen()\n  }\n  class DonViVanChuyen {\n    <<interface>>\n    +tinhPhi(kg, tinh)\n  }\n  class GhnAdapter {\n    -GhnClient ghn\n    +tinhPhi(kg, tinh)\n  }\n  class GhnClient {\n    +calculateFee(gram, maTinh)\n  }\n  ClientDonHang --> DonViVanChuyen : Target\n  DonViVanChuyen <|.. GhnAdapter\n  GhnAdapter --> GhnClient : Adaptee",
+                "qRefs": [
+                  "Q2",
+                  "Q3",
+                  "Q12",
+                  "Q14",
+                  "Q17",
+                  "Q18",
+                  "Q22",
+                  "Q27",
+                  "Q32",
+                  "Q34",
+                  "Q37",
+                  "Q45",
+                  "Q53"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch5-t1",
+                "title": "Tổng quan Design Pattern & Phân loại GoF",
+                "tag": "Nền tảng GoF",
+                "points": [
+                  "**Bản chất:** Giải pháp tổng quát đã kiểm chứng (Rule of Three) cho vấn đề thiết kế lặp lại — tái sử dụng **kinh nghiệm**, không phải thư viện code; mô tả bằng 4 yếu tố: Tên, Vấn đề, Giải pháp, Được & mất.",
+                  "**3 nhóm theo mục đích (Purpose):** **Creational** (khởi tạo: Singleton, Builder), **Structural** (ghép cấu trúc: Adapter), **Behavioral** (phối hợp hành vi: Strategy).",
+                  "**Scope (Class vs Object):** Class pattern dùng kế thừa (cố định lúc biên dịch); Object pattern dùng kết hợp HAS-A (linh hoạt lúc chạy).",
+                  "**Tránh over-engineering:** Bắt đầu từ KISS; dùng sai pattern quen tay cho mọi bài toán là anti-pattern **Golden Hammer**."
+                ],
+                "qRefs": [
+                  "Q16",
+                  "Q19",
+                  "Q20",
+                  "Q33",
+                  "Q40",
+                  "Q44",
+                  "Q48"
+                ]
+              },
+              {
+                "id": "ch5-t2",
+                "title": "Singleton Pattern, Đa luồng & Dependency Injection",
+                "tag": "Creational",
+                "points": [
+                  "**Cấu trúc cốt lõi:** Constructor `private` (chặn `new`), biến `static` giữ thể hiện duy nhất, và phương thức `static getInstance()` làm điểm truy cập toàn cục (VD: `LogHeThong`, `CauHinh`).",
+                  "**Lazy vs Eager:** Lazy tạo ở lần `getInstance()` đầu tiên nhưng gặp **race condition** khi đa luồng nếu không đồng bộ; Eager tạo sẵn khi nạp lớp (an toàn đa luồng, tốn tài nguyên nếu không dùng).",
+                  "**Đồng bộ đa luồng:** `synchronized getInstance()` đơn giản nhưng khóa mọi lần gọi; Double-Checked Locking bắt buộc có **`volatile`** tránh đối tượng dở dang; **`enum`** chống luôn Reflection & Serialization.",
+                  "**Phê phán & DI:** Singleton tạo global state, phụ thuộc ẩn làm khó unit test; giải pháp hiện đại là **Dependency Injection** (truyền interface qua constructor, để DI container giữ 1 thể hiện)."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q5",
+                  "Q7",
+                  "Q8",
+                  "Q9",
+                  "Q10",
+                  "Q21",
+                  "Q27",
+                  "Q31",
+                  "Q36",
+                  "Q43",
+                  "Q46",
+                  "Q47"
+                ]
+              },
+              {
+                "id": "ch5-t3",
+                "title": "Builder Pattern (Fluent Builder & GoF Builder)",
+                "tag": "Creational",
+                "points": [
+                  "**Fluent Builder (Effective Java):** Chữa bệnh telescoping constructor nhiều tham số tùy chọn và đối tượng dở dang của JavaBeans; `Builder` lồng tĩnh trả về `this`, kiểm tra tập trung ở `build()` và tạo đối tượng bất biến (`final`, `List.copyOf`).",
+                  "**Builder GoF (4 vai trò):** `Director` điều khiển trình tự các bước qua interface `Builder`, `ConcreteBuilder` tự lắp và giữ `Product`; thêm biểu diễn mới (VD: PDF) chỉ viết thêm `ConcreteBuilder`, không sửa `Director`.",
+                  "**Lấy kết quả:** Sản phẩm có thể khác kiểu hoàn toàn nên `getResult()` nằm riêng ở từng `ConcreteBuilder` (không đặt trong interface `Builder`), và **Client lấy sản phẩm từ ConcreteBuilder**, không phải từ Director.",
+                  "**Khi nào không dùng:** Lớp chỉ có 2–3 thuộc tính thì dùng constructor thường để tránh thừa code."
+                ],
+                "qRefs": [
+                  "Q13",
+                  "Q18",
+                  "Q24",
+                  "Q25",
+                  "Q29",
+                  "Q30",
+                  "Q41",
+                  "Q48",
+                  "Q49",
+                  "Q50"
+                ]
+              },
+              {
+                "id": "ch5-t4",
+                "title": "Strategy Pattern",
+                "tag": "Behavioral",
+                "points": [
+                  "**Mục đích & Cấu trúc:** Đóng gói họ thuật toán vào các lớp `ConcreteStrategy` cùng hiện thực interface `Strategy`; `Context` giữ tham chiếu kiểu interface và ủy quyền thực thi.",
+                  "**Ưu điểm:** Loại bỏ chuỗi `if-else`/`switch` trong Context, thêm thuật toán mới không sửa Context, và **hoán đổi được lúc chạy** (vượt trội hơn tạo lớp con kế thừa Context).",
+                  "**Thực tiễn Java:** Dùng đối tượng mặc định (`KhongKhuyenMai`) tránh `null`, dùng **lambda** cho chiến lược ngắn (interface 1 hàm), và nhận diện `Comparator` trong `List.sort()`.",
+                  "**Đánh đổi:** Client phải hiểu các strategy để chọn đúng; nếu chỉ có 2 nhánh cố định không mở rộng thì dùng `if-else` là đủ."
+                ],
+                "qRefs": [
+                  "Q2",
+                  "Q4",
+                  "Q23",
+                  "Q26",
+                  "Q34",
+                  "Q37",
+                  "Q39",
+                  "Q42",
+                  "Q45",
+                  "Q51",
+                  "Q52"
+                ]
+              },
+              {
+                "id": "ch5-t5",
+                "title": "Adapter Pattern (Object vs Class Adapter)",
+                "tag": "Structural",
+                "points": [
+                  "**4 vai trò:** `Client` gọi `Target` (interface mong đợi), `Adaptee` là lớp có sẵn/thư viện ngoài không khớp, `Adapter` hiện thực `Target` và bọc `Adaptee` để đổi tham số/kết quả (như cục chuyển đổi phích cắm).",
+                  "**Object vs Class Adapter:** **Object Adapter** (kết hợp, phổ biến nhất trong Java) dùng được với cả lớp con của Adaptee; **Class Adapter** (`extends Adaptee implements Target`) cho phép override hành vi Adaptee nhưng không dùng được với lớp `final`.",
+                  "**Cô lập thay đổi:** Khi thư viện ngoài (VD: `GhnClient`) đổi tên hàm, chỉ sửa duy nhất lớp `GhnAdapter`, giữ nguyên Client và `Target`.",
+                  "**Phân biệt với Strategy & Lỗi cần tránh:** Adapter để **khớp interface** thư viện không sửa được, Strategy để **chọn thuật toán**; không để lộ kiểu Adaptee ra Client, không nhét nghiệp vụ vào Adapter, và sửa trực tiếp nếu là code của mình."
+                ],
+                "qRefs": [
+                  "Q3",
+                  "Q6",
+                  "Q11",
+                  "Q12",
+                  "Q14",
+                  "Q15",
+                  "Q17",
+                  "Q22",
+                  "Q28",
+                  "Q32",
+                  "Q35",
+                  "Q38",
+                  "Q45",
+                  "Q52",
+                  "Q53"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "essays": []
+    }
+  ]
+}

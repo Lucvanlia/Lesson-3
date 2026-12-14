@@ -1,0 +1,20 @@
+[
+  {
+    "id": "attt-koday",
+    "code": "ATTT-KODAY",
+    "name": "Mạng không dây & Bảo mật không dây",
+    "subtitle": "8 chương giáo trình PDF · 14 câu gốc đề thi · 4 bài tự luận",
+    "chapterCount": 9,
+    "totalQuestions": 193,
+    "totalGoc": 14
+  },
+  {
+    "id": "des-oop",
+    "code": "DES-OOP",
+    "name": "Thiết kế phần mềm hướng đối tượng",
+    "subtitle": "5 chương UML & Design Patterns · 145 câu đề cương + 46 câu vận dụng · Thi 40 câu / 60 phút",
+    "chapterCount": 5,
+    "totalQuestions": 191,
+    "totalGoc": 145
+  }
+]

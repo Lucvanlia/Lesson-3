@@ -1,0 +1,9 @@
+.taste-skill/
+_site/
+.DS_Store
+Thumbs.db
+
+# Local tooling & heavy source material (not needed for the deployed site)
+.agents/
+docs/
+node_modules/
