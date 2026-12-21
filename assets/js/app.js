@@ -765,7 +765,9 @@
             </div>
             <h3 class="card-title">${esc(ch.title)}</h3>
             ${
-              ch.quizOnly
+              ch.simpleDrill
+                ? `<div style="font-size:13px;color:var(--muted);line-height:1.48;">Làm liên tục ${ch.questionCount} câu không ràng buộc — bấm chọn đáp án, xem đúng/sai rồi ấn Next.</div>`
+                : ch.quizOnly
                 ? `<div style="font-size:13px;color:var(--muted);line-height:1.48;">Chỉ gồm ${ch.questionCount} câu hỏi và đáp án gốc để ôn tập trực tiếp.</div>`
                 : ch.lesson && ch.lesson.overview
                 ? `<div style="font-size:13px;color:var(--muted);line-height:1.48;">${esc(ch.lesson.overview)}</div>`
@@ -1207,7 +1209,7 @@
         <div class="course-main">
           <div class="chapter-banner">
             <h1>${esc(ch.code)}: ${esc(ch.title)}</h1>
-            <p>${esc(ch.quizOnly ? `Chỉ gồm ${ch.questionCount} câu hỏi & đáp án gốc để làm và tra cứu trực tiếp.` : (ch.lesson && ch.lesson.overview) || `${ch.questionCount} câu hỏi ôn tập bám sát giáo trình`)}</p>
+            <p>${esc(ch.simpleDrill ? `Làm liên tục ${ch.questionCount} câu không ràng buộc — chọn đáp án xem đúng/sai rồi bấm Sau.` : ch.quizOnly ? `Chỉ gồm ${ch.questionCount} câu hỏi & đáp án gốc để làm và tra cứu trực tiếp.` : (ch.lesson && ch.lesson.overview) || `${ch.questionCount} câu hỏi ôn tập bám sát giáo trình`)}</p>
           </div>
 
           <div id="chapter-toolbar-mount"></div>
@@ -1227,10 +1229,14 @@
 
   function updateChapterWorkspace(subj, ch, forceLesson) {
     const st = getChapterStats(subj.id, ch);
+    const isSimple = !!ch.simpleDrill;
     const isQuizOnly = !!ch.quizOnly;
     const topics = isQuizOnly ? [] : lessonTopics(ch);
     const hasMicro = !isQuizOnly && topics.length > 0;
-    if (isQuizOnly) {
+    if (isSimple) {
+      quizState.splitView = false;
+      quizState.viewTab = "quiz";
+    } else if (isQuizOnly) {
       quizState.splitView = false;
       if (!["quiz", "qa", "flashcard"].includes(quizState.viewTab)) quizState.viewTab = "quiz";
     } else if (!hasMicro && quizState.viewTab === "micro") {
@@ -1241,7 +1247,9 @@
     const tb = document.getElementById("chapter-toolbar-mount");
     if (!tb) return;
 
-    const tabsHtml = isQuizOnly
+    const tabsHtml = isSimple
+      ? `<span class="seg-btn active" style="cursor:default;">${ICONS.quiz} Đã làm <span class="seg-count">${st.done}/${st.total}</span> · Đúng <span class="seg-count">${st.right}</span></span>`
+      : isQuizOnly
       ? `
           <button type="button" class="seg-btn ${quizState.viewTab === "quiz" ? "active" : ""}" data-tab="quiz">
             ${ICONS.quiz} Làm ${ch.questionCount} câu <span class="seg-count">${st.done}/${st.total}</span>
@@ -1274,7 +1282,7 @@
 
     tb.innerHTML = `
       <div class="chapter-toolbar">
-        <div class="seg-group" role="tablist" aria-label="Chế độ học trong chương">
+        <div class="seg-group" role="tablist" aria-label="Chế độ học trong chương" ${isSimple ? 'style="grid-template-columns:1fr;"' : ""}>
           ${tabsHtml}
         </div>
 
@@ -2186,7 +2194,7 @@
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
 
         ${
-          ch.quizOnly
+          ch.quizOnly && !ch.simpleDrill
             ? `<div class="q-chip-row" style="margin:12px 0 6px;">${quizState.queue
                 .map((item, idx) => {
                   const r = sp[item.id];
@@ -2726,6 +2734,18 @@
       } else if (quizState.fcFlipped && e.key === "ArrowRight") {
         e.preventDefault();
         handleFlashcardAction(activeChapterCtx.subj, activeChapterCtx.ch, true);
+      }
+    } else if (activeChapterCtx.ch.simpleDrill && quizState.viewTab === "quiz" && !quizState.showResult) {
+      if (e.key === "ArrowRight" && quizState.index < quizState.queue.length - 1) {
+        e.preventDefault();
+        quizState.index++;
+        quizState.pendingMulti = new Set();
+        renderQuizPane(activeChapterCtx.subj, activeChapterCtx.ch);
+      } else if (e.key === "ArrowLeft" && quizState.index > 0) {
+        e.preventDefault();
+        quizState.index--;
+        quizState.pendingMulti = new Set();
+        renderQuizPane(activeChapterCtx.subj, activeChapterCtx.ch);
       }
     }
   });

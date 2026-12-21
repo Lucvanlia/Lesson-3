@@ -2647,6 +2647,15 @@
               }
             ]
           }
+        },
+        {
+          "id": 6,
+          "code": "Luyện 145 câu",
+          "file": "tong-hop-145-cau.md",
+          "excludeFromExam": true,
+          "quizOnly": true,
+          "simpleDrill": true,
+          "title": "Làm liền 145 câu đề cương (OOSD330879)"
         }
       ],
       "essays": [],
