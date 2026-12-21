@@ -1247,119 +1247,8 @@
           "code": "Đề ôn cuối kỳ",
           "file": "de-on-cuoi-ky.md",
           "excludeFromExam": true,
-          "title": "Tổng hợp 14 câu gốc (DE-ON-CUOI-KY.docx)",
-          "summary": [
-            "Chương tổng hợp riêng toàn bộ 14 câu trắc nghiệm trong file DE-ON-CUOI-KY.docx — đây là 14 câu CHẮC CHẮN xuất hiện trong đề thi cuối kỳ 40 câu.",
-            "Toàn bộ Q1–Q8 (bản gốc tiếng Anh) đã được Việt hóa 100% kèm giữ nguyên thuật ngữ kỹ thuật chuẩn.",
-            "Nhóm Chương 04 (4 câu): Q3 (mang smartphone vào công ty -> chụp ảnh khu vực hạn chế), Q4 (laptop đi công tác -> OS hardening), Q5 (captive portal thiếu CA -> certificate chaining), Q6 (ngân hàng chắn sóng -> Faraday cage).",
-            "Nhóm Chương 06 (4 câu): Q1 (PAP & EAP-PEAP — chọn 2 đáp án A, F), Q7 (AAA tích hợp directory -> RADIUS), Q8 (PEAP/EAP-TLS/EAP-TTLS -> Mutual authentication), Câu 13 (Cisco EAP-FAST -> giảm chi phí chứng chỉ số).",
-            "Nhóm Chương 07 (3 câu): Q2 (không cấp mật khẩu/cert -> WPS), Câu 12 (xác thực 4 bước -> 4-way handshake), Câu 14 (bảo vệ WPA2-PSK -> mật khẩu dài + WPA3).",
-            "Nhóm Chương 02 & 08 (3 câu): Câu 9 (giữa 2 ESS -> ESS transition), Câu 10 (đa truy cập 2G -> TDMA/FDD và CDMA/FDD), Câu 11 (tên khác 802.11a -> Wi-Fi).",
-            "Lưu ý 2 câu dễ nhầm: Q1 chọn đúng 2 đáp án (A. PAP và F. EAP-PEAP); Câu 10 chọn B (TDMA/FDD và CDMA/FDD — không nhầm sang A)."
-          ],
-          "lesson": {
-            "overview": "Tổng duyệt 14 câu trắc nghiệm gốc từ DE-ON-CUOI-KY.docx chắc chắn xuất hiện trong đề thi cuối kỳ, gom theo 4 mảng kiến thức trọng tâm.",
-            "diagrams": [
-              {
-                "title": "Bản đồ phân nhóm 14 câu gốc đề thi cuối kỳ",
-                "caption": "Gom toàn bộ Q1..Q14 vào 4 miền kiến thức để tra cứu nhanh từ khóa chốt đáp án.",
-                "mermaid": "flowchart TD\n  EXAM[\"14 câu gốc DE-ON-CUOI-KY.docx\"] --> D1[\"An ninh vật lý & Thiết bị (Q3, Q4, Q6)\"]\n  EXAM --> D2[\"PKI & Xác thực EAP / RADIUS (Q1, Q5, Q7, Q8, Q13)\"]\n  EXAM --> D3[\"Bảo mật Wi-Fi WPA / WPS (Q2, Q12, Q14)\"]\n  EXAM --> D4[\"Kiến trúc 802.11 & 2G (Q9, Q10, Q11)\"]\n  D1 --> D1A[\"Q3: Chụp ảnh khu vực hạn chế · Q4: OS hardening · Q6: Faraday cage\"]\n  D2 --> D2A[\"Q1: PAP + EAP-PEAP · Q5: Certificate chaining · Q7: RADIUS · Q8: Mutual auth · Q13: EAP-FAST\"]\n  D3 --> D3A[\"Q2: WPS · Q12: 4-way handshake · Q14: Mật khẩu dài + WPA3\"]\n  D4 --> D4A[\"Q9: ESS transition · Q10: TDMA/FDD & CDMA/FDD · Q11: 802.11a = Wi-Fi\"]",
-                "qRefs": [
-                  "Q1",
-                  "Q2",
-                  "Q3",
-                  "Q4",
-                  "Q5",
-                  "Q6",
-                  "Q7",
-                  "Q8",
-                  "Q9",
-                  "Q10",
-                  "Q11",
-                  "Q12",
-                  "Q13",
-                  "Q14"
-                ]
-              },
-              {
-                "title": "Sơ đồ gỡ bẫy 6 câu dễ nhầm nhất trong đề gốc",
-                "caption": "Kiểm tra điều kiện đề bài từ trái sang phải để tránh chọn nhầm phương án nhiễu.",
-                "mermaid": "flowchart LR\n  T1[\"Q1 (Chọn 2 đáp án): IAS + PAP + PEAP/EAP\"] -->|\"Gộp EAP-PEAP, không tách lẻ\"| A1[\"Chọn A (PAP) và F (EAP-PEAP)\"]\n  T2[\"Q5: Thiếu Geotrust Global CA trên Captive Portal\"] -->|\"Đứt đường dẫn tin cậy\"| A2[\"Chọn B (Certificate chaining)\"]\n  T3[\"Q9 & Q11: Roaming khác ESS vs Tên 802.11a\"] -->|\"Khác ESS / Chuẩn đầu\"| A3[\"Q9: ESS transition · Q11: Wi-Fi (không số)\"]\n  T4[\"Q10: Đa truy cập thế hệ 2G\"] -->|\"Loại FDMA/FDD của 1G\"| A4[\"Chọn B (TDMA/FDD và CDMA/FDD)\"]",
-                "qRefs": [
-                  "Q1",
-                  "Q5",
-                  "Q9",
-                  "Q10",
-                  "Q11"
-                ]
-              }
-            ],
-            "topics": [
-              {
-                "id": "ch9-t1",
-                "title": "An ninh vật lý, Chắn sóng RF & Bảo vệ Laptop từ xa",
-                "tag": "Vật lý & Thiết bị",
-                "points": [
-                  "**Q3 (Mang smartphone vào công ty):** Rủi ro vật lý lớn nhất là **chụp ảnh thông tin độc quyền/thiết bị** ở khu vực hạn chế.",
-                  "**Q4 (Laptop kinh doanh đi công tác):** Kết nối Wi-Fi lạ thường xuyên → ưu tiên **OS hardening** (tăng cường bảo mật HĐH).",
-                  "**Q6 (Ngân hàng truyền thẻ tín dụng):** Dùng **Lồng Faraday (Faraday cage)** chắn sóng RF không lọt ra ngoài tòa nhà."
-                ],
-                "qRefs": [
-                  "Q3",
-                  "Q4",
-                  "Q6"
-                ]
-              },
-              {
-                "id": "ch9-t2",
-                "title": "Chuỗi chứng chỉ PKI & Xác thực tập trung EAP / RADIUS",
-                "tag": "PKI & EAP/RADIUS",
-                "points": [
-                  "**Q1 (IAS + PAP + PEAP 2 yếu tố):** Câu duy nhất chọn **2 đáp án**: **A. PAP** và **F. EAP-PEAP**.",
-                  "**Q5 (Captive Portal lỗi trust error):** Đường dẫn thiếu CA trung gian → khắc phục bằng **chuỗi chứng chỉ (certificate chaining)**.",
-                  "**Q7 (AAA tích hợp directory back end):** Chọn máy chủ **RADIUS** để xác thực không dây tập trung (không chọn TACACS+/LDAP).",
-                  "**Q8 & Q13 (Đặc trưng các họ EAP):** PEAP/EAP-TLS/EAP-TTLS đều có **xác thực hai chiều**; Cisco tạo **EAP-FAST** để **giảm chi phí chứng chỉ số**."
-                ],
-                "qRefs": [
-                  "Q1",
-                  "Q5",
-                  "Q7",
-                  "Q8",
-                  "Q13"
-                ]
-              },
-              {
-                "id": "ch9-t3",
-                "title": "Cấu hình nhanh WPS, Bắt tay 4 bước & Gia cố WPA2-PSK",
-                "tag": "WPA & WPS",
-                "points": [
-                  "**Q2 (Văn phòng nhỏ không cấp pass/cert):** Dùng **WPS (Wi-Fi Protected Setup)** để kết nối thiết bị di động đơn giản.",
-                  "**Q12 (Xác thực 4 bước client - AP):** Gọi chính xác là **quá trình bắt tay 4 bước (4-way handshake)**.",
-                  "**Q14 (Bảo vệ mạng WPA2-PSK tốt hơn):** Dùng **mật khẩu dài, khó đoán và nâng cấp WPA3** nếu có thể."
-                ],
-                "qRefs": [
-                  "Q2",
-                  "Q12",
-                  "Q14"
-                ]
-              },
-              {
-                "id": "ch9-t4",
-                "title": "Chuyển vùng IEEE 802.11, Tên gọi Wi-Fi & Đa truy cập 2G",
-                "tag": "802.11 & 2G",
-                "points": [
-                  "**Q9 (Di chuyển trạm sang ESS khác):** Từ BSS thuộc ESS này sang BSS thuộc ESS khác là **ESS transition**.",
-                  "**Q10 (Đa truy cập di động 2G):** Chọn **TDMA/FDD và CDMA/FDD** (nhớ loại FDMA/FDD vì thuộc thế hệ 1G).",
-                  "**Q11 (Tên gọi khác của 802.11a):** Là **Wi-Fi** (phân biệt rõ: Wi-Fi 4 = 802.11n, Wi-Fi 5 = 11ac, Wi-Fi 6 = 11ax)."
-                ],
-                "qRefs": [
-                  "Q9",
-                  "Q10",
-                  "Q11"
-                ]
-              }
-            ]
-          }
+          "quizOnly": true,
+          "title": "Tổng hợp 14 câu gốc (DE-ON-CUOI-KY.docx)"
         }
       ],
       "essays": [
@@ -2847,6 +2736,1099 @@
         "mã nguồn",
         "ngoại lệ"
       ]
+    },
+    {
+      "id": "iot",
+      "code": "IOT",
+      "name": "Internet of Things (IoT)",
+      "subtitle": "6 chương bám sát slide PDF · 121 câu trắc nghiệm tiếng Việt · 12 sơ đồ Mermaid",
+      "questionsDir": "questions/iot",
+      "chapters": [
+        {
+          "id": 1,
+          "code": "Chương 01",
+          "file": "chuong-01.md",
+          "title": "Giới thiệu về IoT (Introduction to IoT)",
+          "summary": [
+            "**Định nghĩa & Phạm vi Things:** Mạng thiết bị vật lý nhúng sensors, actuators, phần mềm trao đổi dữ liệu qua Internet; **Things** là mọi thứ (gia dụng, tòa nhà, ô tô, con người, động vật, cây cối).",
+            "**Tầm nhìn kết nối liền mạch:** Kết nối con người và sự vật **Anytime, Anyplace, Anything, Anyone**, lý tưởng sử dụng **Any path/network** và **Any service**.",
+            "**Sensors, Actuators & Connectivity:** Sensors thu thập thông số (nhiệt độ, độ ẩm, chuyển động), Actuators thực hiện hành động; **Connectivity** (Wi-Fi, Bluetooth, Zigbee, LoRaWAN, cellular) khác nhau về phạm vi, tốc độ dữ liệu và mức tiêu thụ điện.",
+            "**Cloud & Analysis và User Interface:** Hệ thống cloud-based hoặc edge-based xử lý và phân tích dữ liệu; **User Interface** (mobile app, web dashboard, trợ lý giọng nói) giúp theo dõi, điều khiển và trực quan hóa.",
+            "**Tiến hóa kết nối IoT:** Dịch chuyển từ giai đoạn **Human connecting with Things** sang **Things connecting with Things**.",
+            "**3 Kiến trúc hệ thống:** **Simple** (thiết bị nối trực tiếp server/cloud), **Hierarchical** (qua lớp trung gian Fog node/Gateway) và **Future** (Things kết nối trực tiếp Things).",
+            "**4 Trụ cột cơ bản:** **Connections** (tạo kiểu kết nối mới), **Collection** (thu thập lượng dữ liệu lớn), **Computation** (chuyển dữ liệu thành chức năng mới) và **Creation** (tạo tương tác, mô hình kinh doanh và giải pháp sáng tạo).",
+            "**5 Lợi ích chính:** Tự động hóa (**Automation**), cải thiện gắn kết khách hàng (**Improved customer engagement**), hiệu quả (**Efficient**), rút ra phân tích & dự đoán có ý nghĩa và ứng dụng đa lĩnh vực.",
+            "**Thách thức chuẩn & quản trị:** Sự đa dạng chuẩn công nghệ; thiếu cơ quan điều tiết thống nhất; thách thức của chính phủ trong quản lý đổi mới công nghệ nhanh (ví dụ **Uber, Grab**).",
+            "**Thách thức bảo mật & riêng tư:** Vấn đề quyền riêng tư và bảo mật (ví dụ **Facebook**) cùng nguy cơ dễ bị tấn công trên Internet (ví dụ **IP Cameras**).",
+            "**Nút thắt Cloud & Edge Computing:** Gửi lượng lớn dữ liệu lên cloud làm chậm xử lý và tốn băng thông; **Edge Computing** làm sạch, xử lý, phân tích cục bộ trên thiết bị biên và chỉ gửi dữ liệu đã tiền xử lý lên cloud.",
+            "**4 Nền tảng IoT Cloud & Google Cloud IoT:** IBM Watson IoT, AWS IoT, Google Cloud IoT, Microsoft Azure IoT; kiến trúc Google Cloud IoT gồm **Data gathering → Data ingest → Data processing → Data analysis**.",
+            "**Cloud IoT Edge & ML:** Dùng **Android Things OS** hoặc **Linux-based OS**, gồm **Edge IoT Core** và **Edge ML**; phân tích dữ liệu và ML có thể thực hiện trên **Edge** hoặc **Cloud**.",
+            "**4 Nhóm công nghệ hỗ trợ:** Cảm biến và thiết bị; chuẩn truyền thông cho IoT; giao thức ứng dụng IoT; và nền tảng đám mây IoT."
+          ],
+          "table": {
+            "headers": [
+              "Mô hình / Khái niệm",
+              "Đặc trưng cốt lõi",
+              "Ví dụ / Thành phần trong bài giảng"
+            ],
+            "rows": [
+              [
+                "3 Kiến trúc IoT",
+                "Simple (trực tiếp Cloud), Hierarchical (qua trung gian), Future (Things–Things)",
+                "Server/Cloud; Fog node, Gateway; kết nối trực tiếp Things–Things"
+              ],
+              [
+                "4 Trụ cột IoT",
+                "Connections → Collection → Computation → Creation",
+                "Kết nối mới → Thu thập lớn → Chức năng mới → Mô hình kinh doanh mới"
+              ],
+              [
+                "Thách thức IoT",
+                "Quản trị đổi mới, Riêng tư/Bảo mật, Tấn công mạng, Đa chuẩn",
+                "Uber/Grab (quản lý); Facebook (riêng tư); IP Cameras (bị tấn công)"
+              ],
+              [
+                "Google Cloud IoT",
+                "Data gathering → Data ingest → Data processing → Data analysis",
+                "Cloud IoT Edge (Android Things/Linux): Edge IoT Core + Edge ML"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Nắm vững khái niệm IoT, 4 thành phần cốt lõi, tiến hóa kiến trúc, 4 trụ cột, lợi ích/thách thức và mô hình IoT kết hợp Cloud–Edge.",
+            "diagrams": [
+              {
+                "title": "4 Thành phần & 3 Mô hình Kiến trúc Hệ thống IoT",
+                "caption": "Luồng tương tác từ cảm biến/bộ truyền động qua truyền thông, xử lý Cloud/Edge tới giao diện người dùng và các cấp kiến trúc kết nối.",
+                "mermaid": "flowchart LR\n  SA[\"Sensors & Actuators (Thu thập & Tác động)\"] --> CON[\"Connectivity (Wi-Fi / Bluetooth / Zigbee / LoRaWAN / Cellular)\"]\n  CON --> CLD[\"Cloud & Analysis (Xử lý & Phân tích Cloud/Edge)\"]\n  CLD --> UI[\"User Interface (Mobile App / Web Dashboard / Voice Assistant)\"]\n  CON --> HIER[\"Hierarchical Architecture (Qua Fog node / Gateway)\"]\n  SA --> FUT[\"Future Architecture (Things nối trực tiếp Things)\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q7"
+                ]
+              },
+              {
+                "title": "Kiến trúc Google Cloud IoT & Xử lý Cận biên (Edge Computing)",
+                "caption": "Tiền xử lý cục bộ trên thiết bị biên (Cloud IoT Edge: Edge IoT Core + Edge ML) trước khi tiếp nhận, xử lý và phân tích trên Cloud.",
+                "mermaid": "flowchart LR\n  DG[\"Data Gathering (Sensors & Devices: làm sạch, tiền xử lý, ML)\"] --> EDGE[\"Cloud IoT Edge (Android Things / Linux: Edge IoT Core + Edge ML)\"]\n  EDGE --> DI[\"Data Ingest (Tiếp nhận dữ liệu trên Cloud)\"]\n  DI --> DP[\"Data Processing (Xử lý dữ liệu)\"]\n  DP --> DA[\"Data Analysis & ML (Phân tích trên Edge hoặc Cloud)\"]",
+                "qRefs": [
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14",
+                  "Q15"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch1-t1",
+                "title": "Khái niệm & 4 Thành phần cốt lõi của IoT",
+                "tag": "Tổng quan IoT",
+                "points": [
+                  "**Định nghĩa & Phạm vi Things:** Mạng thiết bị vật lý nhúng sensors, actuators, phần mềm trao đổi dữ liệu qua Internet; **Things** là mọi thứ (gia dụng, tòa nhà, ô tô, con người, động vật, cây cối).",
+                  "**Tầm nhìn kết nối liền mạch:** Kết nối con người và sự vật **Anytime, Anyplace, Anything, Anyone**, lý tưởng sử dụng **Any path/network** và **Any service**.",
+                  "**Sensors, Actuators & Connectivity:** Sensors thu thập thông số (nhiệt độ, độ ẩm, chuyển động), Actuators thực hiện hành động; **Connectivity** (Wi-Fi, Bluetooth, Zigbee, LoRaWAN, cellular) khác nhau về phạm vi, tốc độ dữ liệu và mức tiêu thụ điện.",
+                  "**Cloud & Analysis và User Interface:** Hệ thống cloud-based hoặc edge-based xử lý và phân tích dữ liệu; **User Interface** (mobile app, web dashboard, trợ lý giọng nói) giúp theo dõi, điều khiển và trực quan hóa."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5"
+                ]
+              },
+              {
+                "id": "ch1-t2",
+                "title": "Tiến hóa, 3 Kiến trúc & 4 Trụ cột của IoT",
+                "tag": "Tiến hóa & Trụ cột",
+                "points": [
+                  "**Tiến hóa kết nối IoT:** Dịch chuyển từ giai đoạn **Human connecting with Things** sang **Things connecting with Things**.",
+                  "**3 Kiến trúc hệ thống:** **Simple** (thiết bị nối trực tiếp server/cloud), **Hierarchical** (qua lớp trung gian Fog node/Gateway) và **Future** (Things kết nối trực tiếp Things).",
+                  "**4 Trụ cột cơ bản:** **Connections** (tạo kiểu kết nối mới), **Collection** (thu thập lượng dữ liệu lớn), **Computation** (chuyển dữ liệu thành chức năng mới) và **Creation** (tạo tương tác, mô hình kinh doanh và giải pháp sáng tạo)."
+                ],
+                "qRefs": [
+                  "Q6",
+                  "Q7",
+                  "Q8"
+                ]
+              },
+              {
+                "id": "ch1-t3",
+                "title": "Lợi ích & Thách thức triển khai IoT",
+                "tag": "Ứng dụng & Thách thức",
+                "points": [
+                  "**5 Lợi ích chính:** Tự động hóa (**Automation**), cải thiện gắn kết khách hàng (**Improved customer engagement**), hiệu quả (**Efficient**), rút ra phân tích & dự đoán có ý nghĩa và ứng dụng đa lĩnh vực.",
+                  "**Thách thức chuẩn & quản trị:** Sự đa dạng chuẩn công nghệ; thiếu cơ quan điều tiết thống nhất; thách thức của chính phủ trong quản lý đổi mới công nghệ nhanh (ví dụ **Uber, Grab**).",
+                  "**Thách thức bảo mật & riêng tư:** Vấn đề quyền riêng tư và bảo mật (ví dụ **Facebook**) cùng nguy cơ dễ bị tấn công trên Internet (ví dụ **IP Cameras**)."
+                ],
+                "qRefs": [
+                  "Q9",
+                  "Q10"
+                ]
+              },
+              {
+                "id": "ch1-t4",
+                "title": "IoT với Cloud, Edge Computing & Công nghệ hỗ trợ",
+                "tag": "Cloud & Edge",
+                "points": [
+                  "**Nút thắt Cloud & Edge Computing:** Gửi lượng lớn dữ liệu lên cloud làm chậm xử lý và tốn băng thông; **Edge Computing** làm sạch, xử lý, phân tích cục bộ trên thiết bị biên và chỉ gửi dữ liệu đã tiền xử lý lên cloud.",
+                  "**4 Nền tảng IoT Cloud & Google Cloud IoT:** IBM Watson IoT, AWS IoT, Google Cloud IoT, Microsoft Azure IoT; kiến trúc Google Cloud IoT gồm **Data gathering → Data ingest → Data processing → Data analysis**.",
+                  "**Cloud IoT Edge & ML:** Dùng **Android Things OS** hoặc **Linux-based OS**, gồm **Edge IoT Core** và **Edge ML**; phân tích dữ liệu và ML có thể thực hiện trên **Edge** hoặc **Cloud**.",
+                  "**4 Nhóm công nghệ hỗ trợ:** Cảm biến và thiết bị; chuẩn truyền thông cho IoT; giao thức ứng dụng IoT; và nền tảng đám mây IoT."
+                ],
+                "qRefs": [
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14",
+                  "Q15"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 2,
+          "code": "Chương 02",
+          "file": "chuong-02.md",
+          "title": "Kiến trúc IoT (IoT Architecture)",
+          "summary": [
+            "**Chuỗi hoạt động & 4 nhóm thành phần:** Cảm biến → truyền thông → xử lý → bộ truyền động → vận hành → lưu trữ → định vị → nhận diện quản lý; 4 nhóm gồm **Things**, **Connectivity**, **Platform** (API chuẩn, lưu trữ, xử lý) và **Analytics** (insights, UI).",
+            "**IoT Devices:** Có **danh tính duy nhất (unique identities)**, thực hiện cảm nhận/tác động/giám sát từ xa, vừa xử lý cục bộ vừa gửi dữ liệu về máy chủ tập trung hoặc cloud back-end.",
+            "**3 Cách phân loại Cảm biến:** **Passive** (không độc lập: Accelerometer, Soil Moisture, Water-level, Temperature) vs **Active** (Radar, Sounder, Laser Altimeter); **Analog** (liên tục: LDR, Temperature) vs **Digital** (nhị phân kèm mạch chuyển bit: PIR, DS1620); **Scalar** (chỉ độ lớn: Temperature, Gas, Color, Smoke) vs **Vector** (độ lớn, hướng & định hướng: Accelerometer, Gyroscope, Magnetic Field, Motion Detector).",
+            "**Actuators (Bộ truyền động):** Thiết bị cơ khí/điện cơ cần **tín hiệu điều khiển** và **nguồn năng lượng**, có cả quy mô **micro & macro** (Electric Motor, Solenoid, Stepper Motor, Comb Drive, Hydraulic Cylinder, Piezoelectric, Pneumatic).",
+            "**Sensors & Gateways:** **Sensors** là mặt trước (front end) có IP duy nhất, hoạt động tự động hoặc theo người dùng; **Gateways** định tuyến và truyền thông hai chiều cung cấp kết nối mạng (**LAN, WAN, PAN**).",
+            "**Processors & Applications:** **Processors** là “bộ não” xử lý thời gian thực, trích xuất thông tin giá trị và thực hiện **mã hóa/giải mã (encryption/decryption)**; **Applications** đám mây mang lại ý nghĩa cho dữ liệu và phân phối dịch vụ.",
+            "**Bức tranh kiến trúc (Architectural Landscape):** Hàng ngàn ứng dụng đa lĩnh vực với yêu cầu riêng tạo hệ thống phức tạp, độc quyền (**proprietary**); quá nhiều chuẩn gây khó khăn về kiến trúc thống nhất, **interoperability** và tài liệu phân tán.",
+            "**Kiến trúc 3 lớp:** **Perception** (mắt/tai/mũi thu thập qua RFID, 2-D barcode, sensors), **Network** (cầu nối truyền dẫn có dây/không dây) và **Application** (cung cấp dịch vụ thay đổi theo dữ liệu cảm biến).",
+            "**Ví dụ Tưới cây thông minh (3 lớp):** Cảm nhận (cảm biến độ ẩm đất, van điện từ); Mạng (**LoRa** từ cảm biến đến gateway và **4G/Wi-Fi** lên cloud); Ứng dụng (phần mềm cloud so sánh ngưỡng, quyết định tưới, vẽ biểu đồ, thông báo app di động).",
+            "**Kiến trúc 4 lớp (Support / Data Processing Layer):** Nhận dữ liệu từ Perception Layer, xác nhận nguồn từ người dùng xác thực và chống mối đe dọa trước khi chuyển sang Network Layer.",
+            "**Kiến trúc 5 lớp (Processing & Business Layer):** **Processing (middleware)** nhận từ Transport Layer để bỏ dữ liệu thừa và xử lý bài toán **big data**; **Business Layer** quản lý toàn hệ thống, mô hình lợi nhuận, quyền riêng tư và cách tạo/lưu/thay đổi dữ liệu.",
+            "**3 Hướng tiếp cận kiến trúc:** **SENSEI** hướng tới tích hợp thế giới thực vào Internet tương lai; **Ngành Viễn thông** định nghĩa lõi dịch vụ chung M2M; **IoT-A** xây kiến trúc tham chiếu **ARM** thay vì kiến trúc đơn lẻ.",
+            "**9 Nguyên tắc & 4 giai đoạn vòng đời:** Tái sử dụng tài nguyên, đa mức trừu tượng, bảo mật/riêng tư, mở rộng, dễ quản trị và hỗ trợ vòng đời gồm **planning, development, deployment, execution**.",
+            "**Chuẩn oneM2M (3 lớp):** **Application** là thực thể dọc (vertical) chuẩn hóa **northbound API** với BI; **Services** là khung ngang (horizontal) kèm **common services layer** (API & middleware); **Network** là miền truyền thông thiết bị/endpoint (ví dụ mesh **IEEE 802.15.4**).",
+            "**Kiến trúc đơn giản hóa (2 ngăn xếp song song):** Tách **Core IoT Functional Stack** và **IoT Data Management and Compute Stack** để nhìn rõ chức năng từng tầng, trước dự báo của **Cisco** về hơn **50 tỷ** thiết bị kết nối mạng IP vào năm 2020.",
+            "**Fog Computing:** Do **Flavio Bonomi và Rodolfo Milito (Cisco Systems)** phát triển; đưa quản lý dữ liệu gần thiết bị IoT nhất (sương mù sát mặt đất); mọi thiết bị có **computing, storage và network connectivity** đều có thể làm fog node.",
+            "**Edge / Mist Computing:** Còn gọi là **mist computing** — mở rộng fog vào thẳng thiết bị đầu cuối IoT (“mist sits on the ground”).",
+            "**Giới hạn mở rộng của thuần Cloud:** Tập trung toàn bộ trí tuệ trên Cloud không mở rộng được khi thiết bị tăng mạnh do **chi phí định tuyến & lưu trữ**, **signalling overheads** và **độ trễ** không phù hợp ứng dụng thời gian thực.",
+            "**Mô hình ABCD & Sai sót cần tránh:** **A** (Applications), **B** (Big data analytics), **C** (Connectivity), **D** (Devices, smart & platforms); sai sót phổ biến là chỉ tập trung vào phần cứng (**D**) mà quên đầu tư phân tích dữ liệu (**B**)."
+          ],
+          "table": {
+            "headers": [
+              "Chủ đề / Mô hình",
+              "Phân loại / Lớp thành phần",
+              "Đặc trưng & Ví dụ cốt lõi"
+            ],
+            "rows": [
+              [
+                "Phân loại Cảm biến",
+                "Passive/Active · Analog/Digital · Scalar/Vector",
+                "Active: Radar, Sounder; Digital: PIR, DS1620; Vector: Accelerometer, Gyroscope"
+              ],
+              [
+                "Kiến trúc 3–4–5 lớp",
+                "3 lớp + Support (4 lớp) + Processing & Business (5 lớp)",
+                "Support xác thực/chống đe dọa; Processing xử lý big data; Business quản lý lợi nhuận & riêng tư"
+              ],
+              [
+                "Chuẩn oneM2M",
+                "Application (dọc) · Services (ngang) · Network",
+                "Application chuẩn northbound API–BI; Services có common services layer; Network có IEEE 802.15.4"
+              ],
+              [
+                "Cloud vs Fog vs Edge",
+                "Cloud (trên trời) · Fog (gần đất) · Edge/Mist (trên đất)",
+                "Fog do Bonomi & Milito (Cisco) phát triển; Mist đưa tính toán vào thẳng IoT endpoint"
+              ],
+              [
+                "Mô hình ABCD",
+                "A (Apps) · B (Big Data) · C (Connectivity) · D (Devices)",
+                "Tránh sai sót chỉ đầu tư phần cứng (D) mà bỏ quên phân tích dữ liệu (B)"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Hiểu rõ phân loại cảm biến, bộ truyền động, 4 khối xây dựng IoT, các kiến trúc phân lớp (3–4–5 lớp, oneM2M, 2 ngăn xếp), Fog/Edge–Mist Computing và mô hình ABCD.",
+            "diagrams": [
+              {
+                "title": "Tiến hóa Kiến trúc Phân lớp IoT (3 lớp, 4 lớp & 5 lớp)",
+                "caption": "Đối chiếu vị trí bổ sung Support Layer (kiến trúc 4 lớp) cùng Processing Layer và Business Layer (kiến trúc 5 lớp).",
+                "mermaid": "flowchart TD\n  P[\"Perception Layer (Cảm biến, RFID, 2-D barcode)\"] --> S[\"Support Layer - 4 lớp (Xác thực người dùng & chống mối đe dọa)\"]\n  P --> N[\"Network / Transport Layer (Truyền dẫn có dây & không dây)\"]\n  S --> N\n  N --> PR[\"Processing / Middleware Layer - 5 lớp (Loại bỏ dữ liệu thừa & xử lý Big Data)\"]\n  N --> AP[\"Application Layer (Cung cấp dịch vụ theo ứng dụng)\"]\n  PR --> AP\n  AP --> B[\"Business Layer - 5 lớp (Quản lý toàn hệ thống, lợi nhuận & riêng tư)\"]",
+                "qRefs": [
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14",
+                  "Q15"
+                ]
+              },
+              {
+                "title": "Phân tầng Tính toán Cloud – Fog – Edge (Mist) & Mô hình ABCD",
+                "caption": "Mở rộng tính toán từ Cloud (trên trời) xuống Fog (gần mặt đất) và Edge/Mist (ngay thiết bị đầu cuối), liên kết 4 thành phần ABCD.",
+                "mermaid": "flowchart LR\n  MIST[\"Edge / Mist Computing (Ngay thiết bị đầu cuối - on the ground)\"] --> FOG[\"Fog Computing (Gần thiết bị IoT - near ground)\"]\n  FOG --> CLOUD[\"Cloud Computing (Trung tâm tập trung - in sky)\"]\n  A[\"A: Applications (Mục tiêu ứng dụng)\"] --> B[\"B: Big Data Analytics (Phân tích & tối ưu)\"]\n  B --> C[\"C: Connectivity (LoRa & 4G/Wi-Fi)\"]\n  C --> D[\"D: Devices, Smart & Platforms (Phần cứng & nền tảng)\"]",
+                "qRefs": [
+                  "Q19",
+                  "Q20",
+                  "Q21",
+                  "Q22"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch2-t1",
+                "title": "Thành phần IoT, Phân loại Cảm biến & Bộ truyền động",
+                "tag": "Phần cứng & Cảm biến",
+                "points": [
+                  "**Chuỗi hoạt động & 4 nhóm thành phần:** Cảm biến → truyền thông → xử lý → bộ truyền động → vận hành → lưu trữ → định vị → nhận diện quản lý; 4 nhóm gồm **Things**, **Connectivity**, **Platform** (API chuẩn, lưu trữ, xử lý) và **Analytics** (insights, UI).",
+                  "**IoT Devices:** Có **danh tính duy nhất (unique identities)**, thực hiện cảm nhận/tác động/giám sát từ xa, vừa xử lý cục bộ vừa gửi dữ liệu về máy chủ tập trung hoặc cloud back-end.",
+                  "**3 Cách phân loại Cảm biến:** **Passive** (không độc lập: Accelerometer, Soil Moisture, Water-level, Temperature) vs **Active** (Radar, Sounder, Laser Altimeter); **Analog** (liên tục: LDR, Temperature) vs **Digital** (nhị phân kèm mạch chuyển bit: PIR, DS1620); **Scalar** (chỉ độ lớn: Temperature, Gas, Color, Smoke) vs **Vector** (độ lớn, hướng & định hướng: Accelerometer, Gyroscope, Magnetic Field, Motion Detector).",
+                  "**Actuators (Bộ truyền động):** Thiết bị cơ khí/điện cơ cần **tín hiệu điều khiển** và **nguồn năng lượng**, có cả quy mô **micro & macro** (Electric Motor, Solenoid, Stepper Motor, Comb Drive, Hydraulic Cylinder, Piezoelectric, Pneumatic)."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q7"
+                ]
+              },
+              {
+                "id": "ch2-t2",
+                "title": "4 Khối xây dựng cơ bản & Bức tranh Kiến trúc IoT",
+                "tag": "Building Blocks",
+                "points": [
+                  "**Sensors & Gateways:** **Sensors** là mặt trước (front end) có IP duy nhất, hoạt động tự động hoặc theo người dùng; **Gateways** định tuyến và truyền thông hai chiều cung cấp kết nối mạng (**LAN, WAN, PAN**).",
+                  "**Processors & Applications:** **Processors** là “bộ não” xử lý thời gian thực, trích xuất thông tin giá trị và thực hiện **mã hóa/giải mã (encryption/decryption)**; **Applications** đám mây mang lại ý nghĩa cho dữ liệu và phân phối dịch vụ.",
+                  "**Bức tranh kiến trúc (Architectural Landscape):** Hàng ngàn ứng dụng đa lĩnh vực với yêu cầu riêng tạo hệ thống phức tạp, độc quyền (**proprietary**); quá nhiều chuẩn gây khó khăn về kiến trúc thống nhất, **interoperability** và tài liệu phân tán."
+                ],
+                "qRefs": [
+                  "Q8",
+                  "Q9",
+                  "Q10"
+                ]
+              },
+              {
+                "id": "ch2-t3",
+                "title": "Kiến trúc Phân lớp IoT (3 lớp, 4 lớp & 5 lớp)",
+                "tag": "Layered Architecture",
+                "points": [
+                  "**Kiến trúc 3 lớp:** **Perception** (mắt/tai/mũi thu thập qua RFID, 2-D barcode, sensors), **Network** (cầu nối truyền dẫn có dây/không dây) và **Application** (cung cấp dịch vụ thay đổi theo dữ liệu cảm biến).",
+                  "**Ví dụ Tưới cây thông minh (3 lớp):** Cảm nhận (cảm biến độ ẩm đất, van điện từ); Mạng (**LoRa** từ cảm biến đến gateway và **4G/Wi-Fi** lên cloud); Ứng dụng (phần mềm cloud so sánh ngưỡng, quyết định tưới, vẽ biểu đồ, thông báo app di động).",
+                  "**Kiến trúc 4 lớp (Support / Data Processing Layer):** Nhận dữ liệu từ Perception Layer, xác nhận nguồn từ người dùng xác thực và chống mối đe dọa trước khi chuyển sang Network Layer.",
+                  "**Kiến trúc 5 lớp (Processing & Business Layer):** **Processing (middleware)** nhận từ Transport Layer để bỏ dữ liệu thừa và xử lý bài toán **big data**; **Business Layer** quản lý toàn hệ thống, mô hình lợi nhuận, quyền riêng tư và cách tạo/lưu/thay đổi dữ liệu."
+                ],
+                "qRefs": [
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14",
+                  "Q15"
+                ]
+              },
+              {
+                "id": "ch2-t4",
+                "title": "Nguyên tắc Thiết kế, Chuẩn oneM2M & Kiến trúc 2 Ngăn xếp",
+                "tag": "Chuẩn & Nguyên tắc",
+                "points": [
+                  "**3 Hướng tiếp cận kiến trúc:** **SENSEI** hướng tới tích hợp thế giới thực vào Internet tương lai; **Ngành Viễn thông** định nghĩa lõi dịch vụ chung M2M; **IoT-A** xây kiến trúc tham chiếu **ARM** thay vì kiến trúc đơn lẻ.",
+                  "**9 Nguyên tắc & 4 giai đoạn vòng đời:** Tái sử dụng tài nguyên, đa mức trừu tượng, bảo mật/riêng tư, mở rộng, dễ quản trị và hỗ trợ vòng đời gồm **planning, development, deployment, execution**.",
+                  "**Chuẩn oneM2M (3 lớp):** **Application** là thực thể dọc (vertical) chuẩn hóa **northbound API** với BI; **Services** là khung ngang (horizontal) kèm **common services layer** (API & middleware); **Network** là miền truyền thông thiết bị/endpoint (ví dụ mesh **IEEE 802.15.4**).",
+                  "**Kiến trúc đơn giản hóa (2 ngăn xếp song song):** Tách **Core IoT Functional Stack** và **IoT Data Management and Compute Stack** để nhìn rõ chức năng từng tầng, trước dự báo của **Cisco** về hơn **50 tỷ** thiết bị kết nối mạng IP vào năm 2020."
+                ],
+                "qRefs": [
+                  "Q16",
+                  "Q17",
+                  "Q18",
+                  "Q19"
+                ]
+              },
+              {
+                "id": "ch2-t5",
+                "title": "Fog Computing, Edge/Mist Computing & Mô hình ABCD",
+                "tag": "Fog, Edge & ABCD",
+                "points": [
+                  "**Fog Computing:** Do **Flavio Bonomi và Rodolfo Milito (Cisco Systems)** phát triển; đưa quản lý dữ liệu gần thiết bị IoT nhất (sương mù sát mặt đất); mọi thiết bị có **computing, storage và network connectivity** đều có thể làm fog node.",
+                  "**Edge / Mist Computing:** Còn gọi là **mist computing** — mở rộng fog vào thẳng thiết bị đầu cuối IoT (“mist sits on the ground”).",
+                  "**Giới hạn mở rộng của thuần Cloud:** Tập trung toàn bộ trí tuệ trên Cloud không mở rộng được khi thiết bị tăng mạnh do **chi phí định tuyến & lưu trữ**, **signalling overheads** và **độ trễ** không phù hợp ứng dụng thời gian thực.",
+                  "**Mô hình ABCD & Sai sót cần tránh:** **A** (Applications), **B** (Big data analytics), **C** (Connectivity), **D** (Devices, smart & platforms); sai sót phổ biến là chỉ tập trung vào phần cứng (**D**) mà quên đầu tư phân tích dữ liệu (**B**)."
+                ],
+                "qRefs": [
+                  "Q20",
+                  "Q21",
+                  "Q22"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 3,
+          "code": "Chương 03",
+          "file": "chuong-03.md",
+          "title": "Cơ sở về mạng IoT & Giao thức",
+          "summary": [
+            "**5 tầng IoT Networking:** `Things` (cảm biến/thiết bị) → `Network` (phối hợp phân tán) → `Gateway` (nối mạng nội bộ ra Internet) → `Internet` (TCP/IP, 4G, Ethernet) → `Servers` (lưu trữ, phân tích, cảnh báo — ví dụ kho lạnh truyền ZigBee).",
+            "**Fixed & Short Range:** **NFC** (`13.56 MHz`, `< 0.2 m`, thẻ/ví thông minh), **Bluetooth** (`2.4 GHz`, `1–100 m`), **ZigBee 3.0** (`IEEE 802.15.4`, `2.4 GHz`, `10–100 m`, `250 kbps`), **Wi-Fi** (`2.4/3.6/4.9–5.0 GHz`, tới `100 m` mở rộng được), **RFID** (`10 cm – 200 m`).",
+            "**Long Range Technologies:** Chia hai nhánh gồm **Non-3GPP (LPWAN)**: `LoRaWAN, Sigfox, Weightless, RPMA` và **3GPP**: `LTE-M (Cat-M1), NB-IoT, EC-GSM-IoT, 5G`.",
+            "**IoT Protocol Stack & 5 tiêu chí:** Điều chỉnh từ OSI/TCP-IP cho thiết bị bộ nhớ nhỏ, pin hạn chế, băng thông thấp; các giao thức không dây khác nhau ở **tầm phủ, năng lượng, băng thông, bảo mật và chi phí**.",
+            "**Gateway vs Proxy:** **IoT Gateway** là router chuyển tiếp gói tin giữa IoT LAN và WAN ở **tầng IP**; **IoT Proxy** thực hiện chức năng chủ động ở **tầng ứng dụng**; `IoT LAN` tầm ngắn (có thể không nối Internet) còn `IoT WAN` diện rộng nối Internet.",
+            "**Prefix Allotment & Di động:** Router gán prefix cho Gateway, node giữ địa chỉ cục bộ duy nhất; nhờ **ULA**, đổi địa chỉ WAN không làm đổi địa chỉ IoT LAN; hỗ trợ **Mobile IPv6** (anchor point) và **tunnelling (IKEv2)** cho kết nối trực tiếp tới Internet.",
+            "**3 dạng Multihoming:** **Host multihoming** (1 host nối nhiều mạng), **Classical multihoming** (dải địa chỉ **PI** riêng + định tuyến động **BGP** chuyển đường trong suốt khi lỗi link) và **Multihoming with multiple addresses** (gán nhiều địa chỉ theo từng nhà cung cấp).",
+            "**Push vs Pull:** **Push** do gateway/cảm biến chủ động gửi lên server khi có giá trị mới; **Pull** do server yêu cầu gửi (hoặc actuator hỏi cấu hình mới từ server).",
+            "**Request/Response vs Publish/Subscribe:** **Request/Response** giao tiếp trực tiếp, chỉ trao đổi khi client khởi tạo (dùng cả push/pull: `REST/HTTP, CoAP`); **Publish/Subscribe** thường chỉ push (`MQTT, AMQP, DDS`).",
+            "**REST (REpresentational State Transfer):** Là **phong cách kiến trúc** (không phải giao thức thực sự), client/server **stateless**, tận dụng caching & code-on-demand; dùng **URI** định danh bền vững và truyền **representations** qua HTTP.",
+            "**Mục tiêu & Giao vận:** Dành cho nút hạn chế (vi điều khiển **8-bit, 16 KB RAM**, chạy pin) và mạng WSN; chạy trên **UDP** (hỗ trợ **multicast**) thay vì TCP, chi phí thấp, hỗ trợ khám phá tài nguyên và tương thích REST/HTTP.",
+            "**2 lớp con (Sub-layers):** **Messaging** (phát hiện trùng lặp và độ tin cậy tùy chọn) và **Request/response**.",
+            "**4 chế độ bản tin:** **Confirmable** (tin cậy), **Non-confirmable** (không tin cậy), **Piggyback** (server gộp phản hồi ngay trong gói ACK) và **Separate** (ACK gửi trước, phản hồi gửi ở bản tin tách biệt sau khi xử lý).",
+            "**MQTT & MQTT-SN:** Tiến hóa từ **IBM WebSphere MQ**, chạy trên **TCP/IP**, minimal header chỉ **2 bytes**, 4 lệnh (`connect, subscribe, publish, disconnect`), hỗ trợ **Retained messages**; biến thể **MQTT-SN** dành cho mạng cảm biến phi-TCP/IP như ZigBee.",
+            "**Độ tin cậy & Thành phần MQTT:** Gồm **3 mức QoS** (`at most once, at least once, exactly once`), **Durable connection** (giữ subscription & lưu tin QoS cao khi mất mạng) và **Wills** (bản tin gửi khi ngắt kết nối đột ngột); **Publishers – Broker – Subscribers** tách rời qua **Topic**.",
+            "**Ứng dụng thực tế MQTT:** Facebook Messenger, AWS IoT, Microsoft Azure IoT Hub (telemetry), EVRYTHNG và Adafruit IO.",
+            "**XMPP:** Chuẩn mở dựa trên **XML**, kiến trúc **client-server phi tập trung** (không cần máy chủ trung tâm), mạnh về **service discovery & presence** (phù hợp cloud/firewall); ứng dụng trong pub/sub, VoIP signaling, video, file transfer, gaming, **Smart grid** và mạng xã hội."
+          ],
+          "table": {
+            "headers": [
+              "Giao thức / Kiến trúc",
+              "Mô hình & Giao vận",
+              "Đặc điểm & Ứng dụng nổi bật"
+            ],
+            "rows": [
+              [
+                "REST / HTTP",
+                "Request/Response (Push/Pull), TCP/HTTP",
+                "Phong cách kiến trúc stateless, định danh bằng URI, truyền representations; overhead cao với cảm biến"
+              ],
+              [
+                "CoAP",
+                "Request/Response (hỗ trợ Pub/Sub), UDP + Multicast",
+                "Cho MCU 8-bit/16 KB RAM; 2 sub-layers (Messaging, Req/Res); 4 chế độ Confirmable, Non-confirmable, Piggyback, Separate"
+              ],
+              [
+                "MQTT / MQTT-SN",
+                "Publish/Subscribe (Push), TCP/IP (MQTT-SN cho ZigBee)",
+                "Header tối thiểu 2 bytes, 4 lệnh, Broker định tuyến qua Topic; 3 QoS, Retained, Durable, Wills; AWS/Azure IoT Hub"
+              ],
+              [
+                "XMPP",
+                "Client-Server phi tập trung, dựa trên XML",
+                "Không cần central server; mạnh về service discovery & presence cho cloud/firewall; Smart grid, VoIP, pub/sub"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Nắm vững kiến trúc mạng IoT 5 tầng, các công nghệ kết nối tầm ngắn/tầm xa, cơ chế định địa chỉ/di động/multihoming và các giao thức trao đổi dữ liệu REST, CoAP, MQTT, XMPP.",
+            "diagrams": [
+              {
+                "title": "Kiến trúc mạng IoT 5 tầng & Phân loại Công nghệ kết nối",
+                "caption": "Luồng dữ liệu từ Things đến Servers (ví dụ kho lạnh dùng ZigBee) kết hợp phân loại công nghệ Short Range và Long Range (Non-3GPP LPWAN vs 3GPP).",
+                "mermaid": "flowchart LR\n  T[\"Things: Thiết bị và cảm biến IoT\"] --> N[\"Network: Hệ thống phân tán phối hợp\"]\n  N --> G[\"Gateway: Nối mạng nội bộ với Internet\"]\n  G --> I[\"Internet: Hạ tầng TCP/IP, 4G, Ethernet\"]\n  I --> S[\"Servers: Lưu trữ, xử lý & cảnh báo\"]\n  N --> SR[\"Short Range: RFID, NFC, Bluetooth, ZigBee, Wi-Fi\"]\n  N --> LR1[\"Long Range Non-3GPP (LPWAN): LoRaWAN, Sigfox, Weightless, RPMA\"]\n  N --> LR2[\"Long Range 3GPP: LTE-M, NB-IoT, EC-GSM-IoT, 5G\"]",
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6"
+                ]
+              },
+              {
+                "title": "So sánh Request/Response (CoAP/UDP) và Publish/Subscribe (MQTT/TCP)",
+                "caption": "Đối chiếu giao tiếp trực tiếp Client-Server của CoAP (chế độ Piggyback và Separate trên UDP) với mô hình Pub/Sub tách rời qua Broker theo Topic của MQTT.",
+                "mermaid": "sequenceDiagram\n  participant C as CoAP Client\n  participant S as CoAP Server\n  participant P as MQTT Publisher\n  participant B as MQTT Broker\n  participant Sub as MQTT Subscriber\n  Note over C,S: Request/Response trên UDP (CoAP)\n  C->>S: Confirmable Request (Piggyback)\n  S-->>C: ACK kèm Response trực tiếp\n  C->>S: Confirmable Request (Separate)\n  S-->>C: ACK xác nhận trước\n  S-->>C: Response gửi riêng sau khi xử lý\n  Note over P,Sub: Publish/Subscribe trên TCP/IP (MQTT)\n  Sub->>B: SUBSCRIBE (topic)\n  P->>B: PUBLISH (topic, payload)\n  B-->>Sub: Đẩy bản tin khớp topic (Decoupling)",
+                "qRefs": [
+                  "Q13",
+                  "Q14",
+                  "Q16",
+                  "Q17",
+                  "Q18",
+                  "Q19",
+                  "Q20",
+                  "Q21",
+                  "Q22"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch3-t1",
+                "title": "Kiến trúc mạng IoT 5 tầng & Công nghệ kết nối",
+                "tag": "Mạng & Kết nối IoT",
+                "points": [
+                  "**5 tầng IoT Networking:** `Things` (cảm biến/thiết bị) → `Network` (phối hợp phân tán) → `Gateway` (nối mạng nội bộ ra Internet) → `Internet` (TCP/IP, 4G, Ethernet) → `Servers` (lưu trữ, phân tích, cảnh báo — ví dụ kho lạnh truyền ZigBee).",
+                  "**Fixed & Short Range:** **NFC** (`13.56 MHz`, `< 0.2 m`, thẻ/ví thông minh), **Bluetooth** (`2.4 GHz`, `1–100 m`), **ZigBee 3.0** (`IEEE 802.15.4`, `2.4 GHz`, `10–100 m`, `250 kbps`), **Wi-Fi** (`2.4/3.6/4.9–5.0 GHz`, tới `100 m` mở rộng được), **RFID** (`10 cm – 200 m`).",
+                  "**Long Range Technologies:** Chia hai nhánh gồm **Non-3GPP (LPWAN)**: `LoRaWAN, Sigfox, Weightless, RPMA` và **3GPP**: `LTE-M (Cat-M1), NB-IoT, EC-GSM-IoT, 5G`."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6"
+                ]
+              },
+              {
+                "id": "ch3-t2",
+                "title": "Chồng giao thức, Thuật ngữ kết nối, Di động & Multihoming",
+                "tag": "Hạ tầng & Định địa chỉ",
+                "points": [
+                  "**IoT Protocol Stack & 5 tiêu chí:** Điều chỉnh từ OSI/TCP-IP cho thiết bị bộ nhớ nhỏ, pin hạn chế, băng thông thấp; các giao thức không dây khác nhau ở **tầm phủ, năng lượng, băng thông, bảo mật và chi phí**.",
+                  "**Gateway vs Proxy:** **IoT Gateway** là router chuyển tiếp gói tin giữa IoT LAN và WAN ở **tầng IP**; **IoT Proxy** thực hiện chức năng chủ động ở **tầng ứng dụng**; `IoT LAN` tầm ngắn (có thể không nối Internet) còn `IoT WAN` diện rộng nối Internet.",
+                  "**Prefix Allotment & Di động:** Router gán prefix cho Gateway, node giữ địa chỉ cục bộ duy nhất; nhờ **ULA**, đổi địa chỉ WAN không làm đổi địa chỉ IoT LAN; hỗ trợ **Mobile IPv6** (anchor point) và **tunnelling (IKEv2)** cho kết nối trực tiếp tới Internet.",
+                  "**3 dạng Multihoming:** **Host multihoming** (1 host nối nhiều mạng), **Classical multihoming** (dải địa chỉ **PI** riêng + định tuyến động **BGP** chuyển đường trong suốt khi lỗi link) và **Multihoming with multiple addresses** (gán nhiều địa chỉ theo từng nhà cung cấp)."
+                ],
+                "qRefs": [
+                  "Q7",
+                  "Q8",
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12"
+                ]
+              },
+              {
+                "id": "ch3-t3",
+                "title": "Mô hình trao đổi dữ liệu & Phong cách kiến trúc REST",
+                "tag": "Trao đổi dữ liệu",
+                "points": [
+                  "**Push vs Pull:** **Push** do gateway/cảm biến chủ động gửi lên server khi có giá trị mới; **Pull** do server yêu cầu gửi (hoặc actuator hỏi cấu hình mới từ server).",
+                  "**Request/Response vs Publish/Subscribe:** **Request/Response** giao tiếp trực tiếp, chỉ trao đổi khi client khởi tạo (dùng cả push/pull: `REST/HTTP, CoAP`); **Publish/Subscribe** thường chỉ push (`MQTT, AMQP, DDS`).",
+                  "**REST (REpresentational State Transfer):** Là **phong cách kiến trúc** (không phải giao thức thực sự), client/server **stateless**, tận dụng caching & code-on-demand; dùng **URI** định danh bền vững và truyền **representations** qua HTTP."
+                ],
+                "qRefs": [
+                  "Q13",
+                  "Q14",
+                  "Q15"
+                ]
+              },
+              {
+                "id": "ch3-t4",
+                "title": "Giao thức CoAP cho thiết bị tài nguyên hạn chế",
+                "tag": "Giao thức CoAP",
+                "points": [
+                  "**Mục tiêu & Giao vận:** Dành cho nút hạn chế (vi điều khiển **8-bit, 16 KB RAM**, chạy pin) và mạng WSN; chạy trên **UDP** (hỗ trợ **multicast**) thay vì TCP, chi phí thấp, hỗ trợ khám phá tài nguyên và tương thích REST/HTTP.",
+                  "**2 lớp con (Sub-layers):** **Messaging** (phát hiện trùng lặp và độ tin cậy tùy chọn) và **Request/response**.",
+                  "**4 chế độ bản tin:** **Confirmable** (tin cậy), **Non-confirmable** (không tin cậy), **Piggyback** (server gộp phản hồi ngay trong gói ACK) và **Separate** (ACK gửi trước, phản hồi gửi ở bản tin tách biệt sau khi xử lý)."
+                ],
+                "qRefs": [
+                  "Q16",
+                  "Q17",
+                  "Q18"
+                ]
+              },
+              {
+                "id": "ch3-t5",
+                "title": "Giao thức MQTT, MQTT-SN & XMPP",
+                "tag": "MQTT & XMPP",
+                "points": [
+                  "**MQTT & MQTT-SN:** Tiến hóa từ **IBM WebSphere MQ**, chạy trên **TCP/IP**, minimal header chỉ **2 bytes**, 4 lệnh (`connect, subscribe, publish, disconnect`), hỗ trợ **Retained messages**; biến thể **MQTT-SN** dành cho mạng cảm biến phi-TCP/IP như ZigBee.",
+                  "**Độ tin cậy & Thành phần MQTT:** Gồm **3 mức QoS** (`at most once, at least once, exactly once`), **Durable connection** (giữ subscription & lưu tin QoS cao khi mất mạng) và **Wills** (bản tin gửi khi ngắt kết nối đột ngột); **Publishers – Broker – Subscribers** tách rời qua **Topic**.",
+                  "**Ứng dụng thực tế MQTT:** Facebook Messenger, AWS IoT, Microsoft Azure IoT Hub (telemetry), EVRYTHNG và Adafruit IO.",
+                  "**XMPP:** Chuẩn mở dựa trên **XML**, kiến trúc **client-server phi tập trung** (không cần máy chủ trung tâm), mạnh về **service discovery & presence** (phù hợp cloud/firewall); ứng dụng trong pub/sub, VoIP signaling, video, file transfer, gaming, **Smart grid** và mạng xã hội."
+                ],
+                "qRefs": [
+                  "Q19",
+                  "Q20",
+                  "Q21",
+                  "Q22",
+                  "Q23",
+                  "Q24"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 4,
+          "code": "Chương 04",
+          "file": "chuong-04.md",
+          "title": "Công nghệ RFID (RFID Technology)",
+          "summary": [
+            "**Bản chất RFID:** Truyền dữ liệu bằng sóng vô tuyến giữa đầu đọc và vật di động, **không cần tầm nhìn thẳng hay tiếp xúc vật lý** (nhúng/giấu được trong vật thể).",
+            "**4 thành phần:** **Reader** (trái tim hệ thống: RF module, microprocessor, host interface), **Antenna** (tích hợp hoặc gắn rời), **Tag** (microchip + ăng-ten riêng của thẻ) và **Host System** (máy tính/server/cloud quản lý & thu thập dữ liệu).",
+            "**RFID vs Barcode:** RFID chịu môi trường khắc nghiệt, đọc **40+ thẻ/s** (Barcode ≥ `0.5 s`/mã), tầm đọc tới **300 feet** (Barcode ≤ `15 feet`) và hỗ trợ **read/write**.",
+            "**Mốc lịch sử:** `1940–50` (**Harry Stockman**), `1960–70` (**EAS / Sensormatic** thương mại phổ biến đầu tiên), `1990–2000` (xuất hiện **Standards** và thu phí đường cao tốc điện tử).",
+            "**Passive vs Active Tags:** **Passive** lấy nguồn từ reader, tầm `4 in–15 ft`, bộ nhớ vài bit–`1 KB`, dễ nhiễu, giá `25 cents–vài USD`, không tự cảm nhận kênh/phát hiện va chạm; **Active** dùng pin, tầm `300 ft`, bộ nhớ `512 KB`, chống nhiễu tốt, giá `50–250 USD`, có thể cảm nhận kênh.",
+            "**Semi-Active (Battery Assisted Passive):** Có pin tích hợp nuôi microchip nhưng dùng công nghệ thụ động (**không có bộ phát sóng – no transmitter**), giảm công suất yêu cầu từ reader, tầm xa hơn Passive, rẻ hơn Active, tuổi thọ hữu hạn và dùng được pin mỏng.",
+            "**3 loại bộ nhớ thẻ:** **Read-only** (ID cố định tại nhà máy, không sửa/thêm), **WORM** (ghi 1 lần rồi khóa giống CD/DVD) và **Read/Write** (thay đổi theo thời gian, khóa được một phần hoặc toàn bộ).",
+            "**Băng tần ISM & Đầu đọc:** RFID hoạt động trong băng **ISM (`100 KHz – 5.8 GHz`)**; **Reader** cấp nguồn từ xa, tạo liên kết hai chiều, kiểm kê/lọc kết quả, nối server, đọc **100–300 thẻ/s** (dạng cố định ở cổng/POS hoặc cầm tay).",
+            "**LF & HF:** **LF (`125–134 kHz`, ≤ `200 cm`)** ít bị kim loại/nước ảnh hưởng, tốc độ chậm (chip thú cưng, chìa khóa xe); **HF (`13.56 MHz`, vài cm–vài m)** là nền tảng **NFC** (thẻ sinh viên, thanh toán, vé xe buýt).",
+            "**UHF & Microwave:** **UHF (`860–960 MHz`, > `750 cm`)** đọc nhanh nhiều thẻ cho kho/logistics nhưng **dễ bị ảnh hưởng bởi kim loại/chất lỏng**; **Microwave (`2.45/5.8 GHz`, > `900 cm` ở 2.45 GHz)** tốc độ cao, dùng **Active Tag** cho **ETC** và theo dõi container.",
+            "**Inductive Coupling:** Dùng để đọc dữ liệu từ thẻ cận tiếp/thẻ thụ động (proximity card – passive tags) ở **khoảng cách ngắn**.",
+            "**Propagation Coupling:** Dùng để đọc các thẻ hoạt động ở **khoảng cách xa hơn**.",
+            "**3 kỹ thuật điều chế số:** **ASK** (đổi biên độ sóng theo bit nhị phân), **FSK** (chuyển qua lại giữa 2 tần số) và **PSK** (đổi pha tại chuyển tiếp `0 → 1` hoặc `1 → 0`).",
+            "**An ninh & Theo dõi vị trí:** Kiểm soát truy cập, chống hàng giả/trộm cắp; điều tiết giao thông, quản lý bãi đỗ xe, theo dõi động vật hoang dã và gia súc.",
+            "**Smart Groceries & Smart Cabinet:** Xe đẩy siêu thị qua RFID transceiver tính tổng tiền trong vài giây; tủ thông minh định kỳ truy vấn kiểm kê, cập nhật Server/DB và báo vị trí tủ/kệ cùng hành động cần xử lý.",
+            "**Smart Fridge, Smart Paper & Smart Currency:** Tủ lạnh thông minh nhận diện đồ vào/ra, tự lập danh sách mua sắm, báo hết hạn và gợi ý công thức; **Smart Paper** (vé máy bay định vị tại sân bay); **Smart Currency** (chống tiền giả & theo dõi)."
+          ],
+          "table": {
+            "headers": [
+              "Dải tần",
+              "Tần số chuẩn",
+              "Tầm đọc",
+              "Đặc điểm & Ứng dụng"
+            ],
+            "rows": [
+              [
+                "LF (Low Frequency)",
+                "125 – 134 kHz",
+                "Vài cm – 200 cm",
+                "Ít bị kim loại/nước ảnh hưởng, tốc độ chậm; chip thú cưng, chìa khóa ô tô"
+              ],
+              [
+                "HF (High Frequency)",
+                "13.56 MHz",
+                "Vài cm – vài mét",
+                "Nền tảng NFC; thẻ sinh viên, thẻ thanh toán, vé xe buýt"
+              ],
+              [
+                "UHF (Ultra-High Frequency)",
+                "860 – 960 MHz",
+                "Thường > 750 cm",
+                "Đọc nhanh nhiều thẻ nhưng nhạy cảm kim loại/chất lỏng; kho bãi, logistics, chuỗi cung ứng"
+              ],
+              [
+                "Microwave",
+                "2.45 GHz / 5.8 GHz",
+                "> 900 cm (ở 2.45 GHz)",
+                "Tốc độ dữ liệu cao, dùng với Active Tag; thu phí không dừng (ETC), theo dõi container"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Hiểu rõ cấu trúc 4 thành phần hệ thống RFID, so sánh với mã vạch, phân loại thẻ/bộ nhớ/dải tần ISM, cơ chế ghép nối, điều chế dữ liệu và các ứng dụng thực tế.",
+            "diagrams": [
+              {
+                "title": "4 Thành phần Hệ thống RFID, Cơ chế Ghép nối & Điều chế",
+                "caption": "Luồng tương tác từ Host System đến Reader (trái tim), Antenna và Tag thông qua Inductive Coupling (ngắn) hoặc Propagation Coupling (xa) cùng điều chế ASK/FSK/PSK.",
+                "mermaid": "flowchart LR\n  HOST[\"Host System: Máy tính, Server, Cloud quản lý\"] -->|\"Điều khiển & thu thập\"| RDR[\"Reader (Trái tim): RF Module, Microprocessor, Interface\"]\n  RDR -->|\"Phát năng lượng RF & giải mã\"| ANT[\"Antenna: Tích hợp hoặc gắn rời\"]\n  ANT -->|\"Inductive Coupling (khoảng cách ngắn)\"| TAG1[\"Tag thụ động / Proximity Card\"]\n  ANT -->|\"Propagation Coupling (khoảng cách xa)\"| TAG2[\"Tag tầm xa (Microchip + Ăng-ten riêng)\"]\n  TAG1 -->|\"Phản hồi ASK / FSK / PSK\"| ANT\n  TAG2 -->|\"Phản hồi ASK / FSK / PSK\"| ANT",
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q11",
+                  "Q15",
+                  "Q16"
+                ]
+              },
+              {
+                "title": "Phân loại Thẻ RFID & 4 Dải tần trong băng ISM",
+                "caption": "Tổng hợp 3 nhóm thẻ (Passive, Semi-Active, Active) và 4 dải tần hoạt động (LF, HF, UHF, Microwave) trong dải ISM 100 KHz – 5.8 GHz.",
+                "mermaid": "flowchart TD\n  ISM[\"Hệ thống RFID trong băng ISM (100 KHz - 5.8 GHz)\"] --> TAGS[\"3 Loại Thẻ RFID\"]\n  ISM --> FREQ[\"4 Dải Tần Hoạt Động\"]\n  TAGS --> PAS[\"Passive: Nguồn từ Reader, 4 in-15 ft, <=1 KB, 25c-vài USD\"]\n  TAGS --> SEMI[\"Semi-Active (BAP): Có pin nuôi chip, không bộ phát\"]\n  TAGS --> ACT[\"Active: Dùng pin, tới 300 ft, 512 KB, 50-250 USD\"]\n  FREQ --> LF[\"LF (125-134 kHz): <=200 cm, ít bị kim loại/nước ảnh hưởng\"]\n  FREQ --> HF[\"HF (13.56 MHz): Nền tảng NFC, thẻ sinh viên/thanh toán\"]\n  FREQ --> UHF[\"UHF (860-960 MHz): >750 cm, nhanh, kỵ kim loại/chất lỏng\"]\n  FREQ --> MW[\"Microwave (2.45/5.8 GHz): >900 cm, Active Tag, ETC/Container\"]",
+                "qRefs": [
+                  "Q6",
+                  "Q7",
+                  "Q8",
+                  "Q9",
+                  "Q10",
+                  "Q12",
+                  "Q13",
+                  "Q14"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch4-t1",
+                "title": "Tổng quan RFID, 4 Thành phần, So sánh Barcode & Lịch sử",
+                "tag": "Nền tảng RFID",
+                "points": [
+                  "**Bản chất RFID:** Truyền dữ liệu bằng sóng vô tuyến giữa đầu đọc và vật di động, **không cần tầm nhìn thẳng hay tiếp xúc vật lý** (nhúng/giấu được trong vật thể).",
+                  "**4 thành phần:** **Reader** (trái tim hệ thống: RF module, microprocessor, host interface), **Antenna** (tích hợp hoặc gắn rời), **Tag** (microchip + ăng-ten riêng của thẻ) và **Host System** (máy tính/server/cloud quản lý & thu thập dữ liệu).",
+                  "**RFID vs Barcode:** RFID chịu môi trường khắc nghiệt, đọc **40+ thẻ/s** (Barcode ≥ `0.5 s`/mã), tầm đọc tới **300 feet** (Barcode ≤ `15 feet`) và hỗ trợ **read/write**.",
+                  "**Mốc lịch sử:** `1940–50` (**Harry Stockman**), `1960–70` (**EAS / Sensormatic** thương mại phổ biến đầu tiên), `1990–2000` (xuất hiện **Standards** và thu phí đường cao tốc điện tử)."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5"
+                ]
+              },
+              {
+                "id": "ch4-t2",
+                "title": "Phân loại Thẻ RFID & 3 Loại Bộ nhớ",
+                "tag": "Thẻ & Bộ nhớ",
+                "points": [
+                  "**Passive vs Active Tags:** **Passive** lấy nguồn từ reader, tầm `4 in–15 ft`, bộ nhớ vài bit–`1 KB`, dễ nhiễu, giá `25 cents–vài USD`, không tự cảm nhận kênh/phát hiện va chạm; **Active** dùng pin, tầm `300 ft`, bộ nhớ `512 KB`, chống nhiễu tốt, giá `50–250 USD`, có thể cảm nhận kênh.",
+                  "**Semi-Active (Battery Assisted Passive):** Có pin tích hợp nuôi microchip nhưng dùng công nghệ thụ động (**không có bộ phát sóng – no transmitter**), giảm công suất yêu cầu từ reader, tầm xa hơn Passive, rẻ hơn Active, tuổi thọ hữu hạn và dùng được pin mỏng.",
+                  "**3 loại bộ nhớ thẻ:** **Read-only** (ID cố định tại nhà máy, không sửa/thêm), **WORM** (ghi 1 lần rồi khóa giống CD/DVD) và **Read/Write** (thay đổi theo thời gian, khóa được một phần hoặc toàn bộ)."
+                ],
+                "qRefs": [
+                  "Q6",
+                  "Q8",
+                  "Q9",
+                  "Q10"
+                ]
+              },
+              {
+                "id": "ch4-t3",
+                "title": "Đầu đọc RFID & 4 Dải tần trong băng ISM",
+                "tag": "Đầu đọc & Dải tần",
+                "points": [
+                  "**Băng tần ISM & Đầu đọc:** RFID hoạt động trong băng **ISM (`100 KHz – 5.8 GHz`)**; **Reader** cấp nguồn từ xa, tạo liên kết hai chiều, kiểm kê/lọc kết quả, nối server, đọc **100–300 thẻ/s** (dạng cố định ở cổng/POS hoặc cầm tay).",
+                  "**LF & HF:** **LF (`125–134 kHz`, ≤ `200 cm`)** ít bị kim loại/nước ảnh hưởng, tốc độ chậm (chip thú cưng, chìa khóa xe); **HF (`13.56 MHz`, vài cm–vài m)** là nền tảng **NFC** (thẻ sinh viên, thanh toán, vé xe buýt).",
+                  "**UHF & Microwave:** **UHF (`860–960 MHz`, > `750 cm`)** đọc nhanh nhiều thẻ cho kho/logistics nhưng **dễ bị ảnh hưởng bởi kim loại/chất lỏng**; **Microwave (`2.45/5.8 GHz`, > `900 cm` ở 2.45 GHz)** tốc độ cao, dùng **Active Tag** cho **ETC** và theo dõi container."
+                ],
+                "qRefs": [
+                  "Q7",
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14"
+                ]
+              },
+              {
+                "id": "ch4-t4",
+                "title": "Cơ chế Ghép nối & Kỹ thuật Điều chế Dữ liệu",
+                "tag": "Kỹ thuật truyền dẫn",
+                "points": [
+                  "**Inductive Coupling:** Dùng để đọc dữ liệu từ thẻ cận tiếp/thẻ thụ động (proximity card – passive tags) ở **khoảng cách ngắn**.",
+                  "**Propagation Coupling:** Dùng để đọc các thẻ hoạt động ở **khoảng cách xa hơn**.",
+                  "**3 kỹ thuật điều chế số:** **ASK** (đổi biên độ sóng theo bit nhị phân), **FSK** (chuyển qua lại giữa 2 tần số) và **PSK** (đổi pha tại chuyển tiếp `0 → 1` hoặc `1 → 0`)."
+                ],
+                "qRefs": [
+                  "Q15",
+                  "Q16"
+                ]
+              },
+              {
+                "id": "ch4-t5",
+                "title": "Các Ứng dụng thực tế của RFID",
+                "tag": "Ứng dụng RFID",
+                "points": [
+                  "**An ninh & Theo dõi vị trí:** Kiểm soát truy cập, chống hàng giả/trộm cắp; điều tiết giao thông, quản lý bãi đỗ xe, theo dõi động vật hoang dã và gia súc.",
+                  "**Smart Groceries & Smart Cabinet:** Xe đẩy siêu thị qua RFID transceiver tính tổng tiền trong vài giây; tủ thông minh định kỳ truy vấn kiểm kê, cập nhật Server/DB và báo vị trí tủ/kệ cùng hành động cần xử lý.",
+                  "**Smart Fridge, Smart Paper & Smart Currency:** Tủ lạnh thông minh nhận diện đồ vào/ra, tự lập danh sách mua sắm, báo hết hạn và gợi ý công thức; **Smart Paper** (vé máy bay định vị tại sân bay); **Smart Currency** (chống tiền giả & theo dõi)."
+                ],
+                "qRefs": [
+                  "Q17",
+                  "Q18"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 5,
+          "code": "Chương 05",
+          "file": "chuong-05.md",
+          "title": "Cảm biến & Mạng cảm biến không dây (WSN)",
+          "summary": [
+            "**Đặc trưng phân biệt WSN:** Tự chủ năng lượng chủ yếu bằng pin, mở rộng cao (hàng trăm–hàng nghìn nút), vận hành **ad-hoc** không cần hạ tầng cố định (như GSM, router Wi-Fi), dễ triển khai, chi phí thấp và tốc độ dữ liệu thấp (**tối đa 1Mbps**).",
+            "**Lý do tồn tại (Cyber-to-Physical):** Thu thập dữ liệu môi trường vật lý dù khó tiếp cận, gắn trực tiếp người dùng cuối với số đo cảm biến, định vị chính xác theo không gian–thời gian (**spatio-temporal**) và thiết lập liên kết hai chiều để điều khiển từ xa.",
+            "**Vòng đời & thích ứng mạng:** Nút dùng pin khó sạc/thay nên kéo dài **network lifetime** là sống còn (cần giao thức MAC tiết kiệm năng lượng); mạng phải thích ứng khi nút chết, gia nhập mới hoặc di động.",
+            "**Ứng dụng & Case Study:** Điều khiển công nghiệp, nông nghiệp chính xác, giám sát công trình (cầu), y tế, Smart Grid; tiêu biểu dự án **Great Duck Island** dùng **150 nút cảm biến** truyền nhiệt độ, áp suất, độ ẩm về thiết bị trung tâm rồi đưa lên Internet qua **liên kết vệ tinh**.",
+            "**Sensor vs Actuator:** **Sensor (Transducer)** chuyển năng lượng vật lý thành tín hiệu điện để đo; **Actuator** điều khiển cơ cấu hoặc tạo đầu ra vật lý (motor, LED, buzzer, speaker) — cùng làm cầu nối thế giới thực và thế giới số.",
+            "**Chuỗi Data Acquisition:** `Sensor` → **Signal Conditioning** (khuếch đại, suy giảm, lọc tần số không mong muốn) → **ADC** → Xử lý tín hiệu số (và mô hình đổi giá trị thô sang đơn vị đo) → **DAC + Signal Conditioner** → `Actuator`.",
+            "**Phân loại cảm biến:** **Analog** (xuất điện áp/dòng liên tục, cần ADC: LDR, MQ series) vs **Digital** (xuất 0/1 hoặc I2C/1-Wire, không cần ADC: DHT11/22, DS18B20, MPU6050); **Active** (tự phát năng lượng đo phản xạ: HC-SR04, radar) vs **Passive** (hấp thụ năng lượng sẵn có: LDR, PIR).",
+            "**Thông số nổi bật bảng 9 cảm biến:** **DHT22** (-40–80°C, ±0.5°C/±2%) vượt trội **DHT11** (0–50°C, ±2°C/±5%); **DS18B20** dùng Dallas 1-Wire (-55–125°C); **HC-SR04** (2–400cm, Active, 5V); **PIR HC-SR501** (out 0/1, Passive, 5V); **MPU6050** (I2C 0x68/0x69, 3.3V); **BME280** (nhiệt+ẩm+áp suất, I2C/SPI, 3.3V).",
+            "**4 khối chính của Mote:** **Sensing unit** (cảm biến, ADC tùy chọn), **Processing unit** (MCU + Memory), **Communication unit** (module radio WiFi/BLE/LoRa/Zigbee) và **Power unit**.",
+            "**Xử lý & lập trình:** Dịch chuyển từ 16-bit truyền thống sang **32-bit ARM**; lập trình trực tiếp mức thấp bằng **C/Assembly** hoặc dùng **RTOS**; **MCU** làm \"bộ não\" đọc, xử lý, quyết định gửi dữ liệu và quản lý chế độ ngủ.",
+            "**Transceiver & Radio Duty Cycling:** Bộ thu phát vô tuyến tiêu thụ điện cao nhất (xu hướng tích hợp **System-on-Chip**); giảm hao pin bằng **Radio Duty Cycling** qua 3 trạng thái: **Transmit/Receive**, **Idle** và **Sleep**.",
+            "**Phân cấp & giới hạn phần cứng:** `Sensor Node` gửi dữ liệu thô → **Cluster Head** (gom cục bộ tiết kiệm công suất phát) → **Base Station** (xử lý, lọc nhiễu) → **Internet Gateway**; ví dụ thực tế gồm **TI MSP430** (16-bit RISC, 10kB RAM, **TinyOS**, 1.8 mA active / 5.1 µA sleep) và thiết kế tham chiếu **STM32L412KBT6 ARM**.",
+            "**Nguồn lãng phí năng lượng:** Gồm **Idle listening** (lắng nghe rỗi, chiếm ưu thế 50–100% năng lượng thu), va chạm (collisions), nghe lén (overhearing), control overhead và **Overmitting** (truyền khi bên nhận chưa sẵn sàng).",
+            "**4 mẫu giao tiếp WSN:** **Broadcast** (BS tới mọi nút), **Multicast** (tới tập con như Cluster Head tới cụm), **Convergecast** (nhóm nút hội tụ về 1 nút đích như BS/Cluster Head) và **Local Gossip** (nút gửi tin tới các nút lân cận).",
+            "**Kiến trúc 3 tầng & chuẩn vô tuyến:** Gồm **Physical** (radio/hồng ngoại/Bluetooth), **Network/MAC** (định tuyến, tránh xung đột kênh) và **Application** (định dạng dữ liệu, VD: ZigBee); **IEEE 802.15.4** thiết kế chuyên cho WSN tầm ngắn tốc độ thấp–tiết kiệm pin (khác 802.11 ở mạng ít ràng buộc năng lượng).",
+            "**4 tô-pô mạng:** **Star** (single-hop, mạng nhỏ gần tâm), **Bus** (chung đường truyền, ít nút), **Mesh** (multi-hop qua nút chuyển tiếp cho mạng lớn, phát sinh bài toán định tuyến) và **Tree/Cluster-tree** (kết hợp Star và Mesh theo phân cấp).",
+            "**Năng lượng xuyên tầng:** Physical (rò rỉ/đóng cắt CMOS), MAC (va chạm, idle listening), Network (tìm tuyến tiết kiệm pin), OS (dấu chân bộ nhớ nhỏ, chuyển tác vụ hiệu quả), Security (thuật toán nhanh–đơn giản) và Middleware (**in-network processing** loại bỏ dữ liệu dư thừa/tổng hợp số đo).",
+            "**Tự quản trị (Self-Management):** Triển khai ad-hoc không giám sát đòi hỏi 4 năng lực: **Self-organization** (thích nghi tham số cấu hình), **Self-optimization** (tối ưu tài nguyên hạn chế), **Self-protection** (chống xâm nhập/tấn công) và **Self-healing** (phát hiện và xử lý gián đoạn mạng).",
+            "**Thách thức truyền thông không dây:** Suy hao (**Attenuation**) giới hạn tầm phủ sóng; truyền **Multi-hop** làm tăng độ trễ, tăng xác suất lỗi/hỏng và phức tạp hơn khi kết hợp **duty cycles**.",
+            "**Tập trung vs Phi tập trung:** Định tuyến **Centralized** (tại BS) cho tuyến \"tối ưu\" nhưng rất tốn kém khi topology đổi liên tục; định tuyến **Decentralized** dựa trên thông tin cục bộ nên tuyến có thể không tối ưu nhưng chi phí thiết lập và quản lý rẻ hơn nhiều."
+          ],
+          "table": {
+            "headers": [
+              "Cảm biến",
+              "Đại lượng & Dải đo",
+              "Độ chính xác",
+              "Giao tiếp & Điện áp",
+              "Phân loại"
+            ],
+            "rows": [
+              [
+                "DHT11",
+                "Nhiệt độ + độ ẩm (0–50°C, 20–90%RH)",
+                "±2°C, ±5%",
+                "1-wire riêng · 3.3–5V",
+                "Digital, Passive"
+              ],
+              [
+                "DHT22 / AM2302",
+                "Nhiệt độ + độ ẩm (-40–80°C, 0–100%RH)",
+                "±0.5°C, ±2%",
+                "1-wire riêng · 3.3–5V",
+                "Digital, Passive"
+              ],
+              [
+                "DS18B20",
+                "Nhiệt độ (-55–125°C)",
+                "±0.5°C",
+                "Dallas 1-Wire · 3–5.5V",
+                "Digital, Passive"
+              ],
+              [
+                "HC-SR04",
+                "Khoảng cách (2–400cm)",
+                "±3mm",
+                "TRIG/ECHO digital · 5V",
+                "Digital, Active"
+              ],
+              [
+                "LDR",
+                "Ánh sáng (tùy loại)",
+                "Thấp",
+                "Analog · 3.3–5V",
+                "Analog, Passive"
+              ],
+              [
+                "PIR (HC-SR501)",
+                "Chuyển động hồng ngoại cơ thể (vài mét)",
+                "Nhị phân",
+                "Digital (out 0/1) · 5V",
+                "Digital, Passive"
+              ],
+              [
+                "MQ series (MQ-2, MQ-135...)",
+                "Nồng độ khí (gas, khói, CO2...)",
+                "Thấp–trung bình",
+                "Analog (+digital ngưỡng) · 5V",
+                "Analog, Active"
+              ],
+              [
+                "MPU6050",
+                "Gia tốc + con quay 3 trục (±2–16g, ±250–2000°/s)",
+                "16-bit",
+                "I2C (0x68/0x69) · 3.3V",
+                "Digital, Passive"
+              ],
+              [
+                "BME280",
+                "Nhiệt độ + ẩm + áp suất (-40–85°C)",
+                "±1°C, ±3%, ±1hPa",
+                "I2C/SPI · 3.3V",
+                "Digital, Passive"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Nắm vững phân loại cảm biến, chuỗi thu thập dữ liệu, kiến trúc nút cảm biến (Sensor Node), mô hình truyền thông, tô-pô mạng và 4 thách thức cốt lõi của mạng cảm biến không dây (WSN).",
+            "diagrams": [
+              {
+                "title": "Chuỗi Thu thập Dữ liệu & Luồng Phân cấp Sensor Node trong WSN",
+                "caption": "Đường đi tín hiệu từ môi trường vật lý qua ADC/MCU/DAC tới Actuator và luồng gom dữ liệu từ Sensor Node qua Cluster Head, Base Station ra Internet Gateway.",
+                "mermaid": "flowchart LR\n  ENV[\"Thế giới vật lý\"] --> SEN[\"Sensor (Transducer)\"]\n  SEN --> SC[\"Signal Conditioning (Khuếch đại, lọc tần số)\"]\n  SC --> ADC[\"ADC (Tương tự sang Số)\"]\n  ADC --> MCU[\"Processing Unit (MCU + Memory)\"]\n  MCU --> DAC[\"DAC + Signal Conditioner\"]\n  DAC --> ACT[\"Actuator (Motor, LED, Buzzer, Speaker)\"]\n  MCU -->|\"Dữ liệu thô (Radio)\"| CH[\"Cluster Head (Gom cục bộ tiết kiệm pin)\"]\n  CH -->|\"Dữ liệu tổng hợp\"| BS[\"Base Station (Xử lý & lọc nhiễu)\"]\n  BS --> GW[\"Internet Gateway\"]",
+                "qRefs": [
+                  "Q4",
+                  "Q5",
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13"
+                ]
+              },
+              {
+                "title": "Tô-pô Mạng WSN & 4 Mẫu Giao tiếp Truyền tin",
+                "caption": "Đối chiếu 4 cấu trúc tô-pô mạng (Star, Bus, Mesh, Cluster-tree) và 4 mẫu giao tiếp đặc trưng của WSN.",
+                "mermaid": "flowchart TD\n  WSN[\"Mạng Cảm biến Không dây (WSN - IEEE 802.15.4)\"] --> TOPO[\"4 Mô hình Tô-pô\"]\n  WSN --> PAT[\"4 Mẫu Giao tiếp\"]\n  TOPO --> STAR[\"Star: Single-hop tới nút trung tâm (Mạng nhỏ)\"]\n  TOPO --> BUS[\"Bus: Dùng chung đường truyền (Đơn giản, ít nút)\"]\n  TOPO --> MESH[\"Mesh: Multi-hop qua nút chuyển tiếp (Mạng lớn, cần định tuyến)\"]\n  TOPO --> TREE[\"Tree / Cluster-tree: Kết hợp Star và Mesh theo phân cấp\"]\n  PAT --> BC[\"Broadcast: Base Station gửi tới mọi nút\"]\n  PAT --> MC[\"Multicast: Gửi tới tập con nút (VD: Cluster Head tới cụm)\"]\n  PAT --> CC[\"Convergecast: Nhóm nút gửi hội tụ về 1 nút (BS / Cluster Head)\"]\n  PAT --> LG[\"Local Gossip: Nút gửi tin tới các nút lân cận\"]",
+                "qRefs": [
+                  "Q16",
+                  "Q17",
+                  "Q18",
+                  "Q21",
+                  "Q22"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch5-t1",
+                "title": "Tổng quan WSN, Lý do Tồn tại & Ứng dụng Thực tế",
+                "tag": "Tổng quan WSN",
+                "points": [
+                  "**Đặc trưng phân biệt WSN:** Tự chủ năng lượng chủ yếu bằng pin, mở rộng cao (hàng trăm–hàng nghìn nút), vận hành **ad-hoc** không cần hạ tầng cố định (như GSM, router Wi-Fi), dễ triển khai, chi phí thấp và tốc độ dữ liệu thấp (**tối đa 1Mbps**).",
+                  "**Lý do tồn tại (Cyber-to-Physical):** Thu thập dữ liệu môi trường vật lý dù khó tiếp cận, gắn trực tiếp người dùng cuối với số đo cảm biến, định vị chính xác theo không gian–thời gian (**spatio-temporal**) và thiết lập liên kết hai chiều để điều khiển từ xa.",
+                  "**Vòng đời & thích ứng mạng:** Nút dùng pin khó sạc/thay nên kéo dài **network lifetime** là sống còn (cần giao thức MAC tiết kiệm năng lượng); mạng phải thích ứng khi nút chết, gia nhập mới hoặc di động.",
+                  "**Ứng dụng & Case Study:** Điều khiển công nghiệp, nông nghiệp chính xác, giám sát công trình (cầu), y tế, Smart Grid; tiêu biểu dự án **Great Duck Island** dùng **150 nút cảm biến** truyền nhiệt độ, áp suất, độ ẩm về thiết bị trung tâm rồi đưa lên Internet qua **liên kết vệ tinh**."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q14"
+                ]
+              },
+              {
+                "id": "ch5-t2",
+                "title": "Cảm biến, Actuator, Thu thập Dữ liệu & 9 Cảm biến Thông dụng",
+                "tag": "Cảm biến",
+                "points": [
+                  "**Sensor vs Actuator:** **Sensor (Transducer)** chuyển năng lượng vật lý thành tín hiệu điện để đo; **Actuator** điều khiển cơ cấu hoặc tạo đầu ra vật lý (motor, LED, buzzer, speaker) — cùng làm cầu nối thế giới thực và thế giới số.",
+                  "**Chuỗi Data Acquisition:** `Sensor` → **Signal Conditioning** (khuếch đại, suy giảm, lọc tần số không mong muốn) → **ADC** → Xử lý tín hiệu số (và mô hình đổi giá trị thô sang đơn vị đo) → **DAC + Signal Conditioner** → `Actuator`.",
+                  "**Phân loại cảm biến:** **Analog** (xuất điện áp/dòng liên tục, cần ADC: LDR, MQ series) vs **Digital** (xuất 0/1 hoặc I2C/1-Wire, không cần ADC: DHT11/22, DS18B20, MPU6050); **Active** (tự phát năng lượng đo phản xạ: HC-SR04, radar) vs **Passive** (hấp thụ năng lượng sẵn có: LDR, PIR).",
+                  "**Thông số nổi bật bảng 9 cảm biến:** **DHT22** (-40–80°C, ±0.5°C/±2%) vượt trội **DHT11** (0–50°C, ±2°C/±5%); **DS18B20** dùng Dallas 1-Wire (-55–125°C); **HC-SR04** (2–400cm, Active, 5V); **PIR HC-SR501** (out 0/1, Passive, 5V); **MPU6050** (I2C 0x68/0x69, 3.3V); **BME280** (nhiệt+ẩm+áp suất, I2C/SPI, 3.3V)."
+                ],
+                "qRefs": [
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8"
+                ]
+              },
+              {
+                "id": "ch5-t3",
+                "title": "Kiến trúc Sensor Node (Mote) & Phân cấp Thu thập",
+                "tag": "Phần cứng nút",
+                "points": [
+                  "**4 khối chính của Mote:** **Sensing unit** (cảm biến, ADC tùy chọn), **Processing unit** (MCU + Memory), **Communication unit** (module radio WiFi/BLE/LoRa/Zigbee) và **Power unit**.",
+                  "**Xử lý & lập trình:** Dịch chuyển từ 16-bit truyền thống sang **32-bit ARM**; lập trình trực tiếp mức thấp bằng **C/Assembly** hoặc dùng **RTOS**; **MCU** làm \"bộ não\" đọc, xử lý, quyết định gửi dữ liệu và quản lý chế độ ngủ.",
+                  "**Transceiver & Radio Duty Cycling:** Bộ thu phát vô tuyến tiêu thụ điện cao nhất (xu hướng tích hợp **System-on-Chip**); giảm hao pin bằng **Radio Duty Cycling** qua 3 trạng thái: **Transmit/Receive**, **Idle** và **Sleep**.",
+                  "**Phân cấp & giới hạn phần cứng:** `Sensor Node` gửi dữ liệu thô → **Cluster Head** (gom cục bộ tiết kiệm công suất phát) → **Base Station** (xử lý, lọc nhiễu) → **Internet Gateway**; ví dụ thực tế gồm **TI MSP430** (16-bit RISC, 10kB RAM, **TinyOS**, 1.8 mA active / 5.1 µA sleep) và thiết kế tham chiếu **STM32L412KBT6 ARM**."
+                ],
+                "qRefs": [
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13"
+                ]
+              },
+              {
+                "id": "ch5-t4",
+                "title": "Lãng phí Năng lượng, 4 Mẫu Giao tiếp, Chuẩn & Tô-pô WSN",
+                "tag": "Mạng & Tô-pô",
+                "points": [
+                  "**Nguồn lãng phí năng lượng:** Gồm **Idle listening** (lắng nghe rỗi, chiếm ưu thế 50–100% năng lượng thu), va chạm (collisions), nghe lén (overhearing), control overhead và **Overmitting** (truyền khi bên nhận chưa sẵn sàng).",
+                  "**4 mẫu giao tiếp WSN:** **Broadcast** (BS tới mọi nút), **Multicast** (tới tập con như Cluster Head tới cụm), **Convergecast** (nhóm nút hội tụ về 1 nút đích như BS/Cluster Head) và **Local Gossip** (nút gửi tin tới các nút lân cận).",
+                  "**Kiến trúc 3 tầng & chuẩn vô tuyến:** Gồm **Physical** (radio/hồng ngoại/Bluetooth), **Network/MAC** (định tuyến, tránh xung đột kênh) và **Application** (định dạng dữ liệu, VD: ZigBee); **IEEE 802.15.4** thiết kế chuyên cho WSN tầm ngắn tốc độ thấp–tiết kiệm pin (khác 802.11 ở mạng ít ràng buộc năng lượng).",
+                  "**4 tô-pô mạng:** **Star** (single-hop, mạng nhỏ gần tâm), **Bus** (chung đường truyền, ít nút), **Mesh** (multi-hop qua nút chuyển tiếp cho mạng lớn, phát sinh bài toán định tuyến) và **Tree/Cluster-tree** (kết hợp Star và Mesh theo phân cấp)."
+                ],
+                "qRefs": [
+                  "Q15",
+                  "Q16",
+                  "Q17",
+                  "Q18"
+                ]
+              },
+              {
+                "id": "ch5-t5",
+                "title": "4 Thách thức Cốt lõi: Năng lượng, Tự quản, Không dây & Phi tập trung",
+                "tag": "Thách thức WSN",
+                "points": [
+                  "**Năng lượng xuyên tầng:** Physical (rò rỉ/đóng cắt CMOS), MAC (va chạm, idle listening), Network (tìm tuyến tiết kiệm pin), OS (dấu chân bộ nhớ nhỏ, chuyển tác vụ hiệu quả), Security (thuật toán nhanh–đơn giản) và Middleware (**in-network processing** loại bỏ dữ liệu dư thừa/tổng hợp số đo).",
+                  "**Tự quản trị (Self-Management):** Triển khai ad-hoc không giám sát đòi hỏi 4 năng lực: **Self-organization** (thích nghi tham số cấu hình), **Self-optimization** (tối ưu tài nguyên hạn chế), **Self-protection** (chống xâm nhập/tấn công) và **Self-healing** (phát hiện và xử lý gián đoạn mạng).",
+                  "**Thách thức truyền thông không dây:** Suy hao (**Attenuation**) giới hạn tầm phủ sóng; truyền **Multi-hop** làm tăng độ trễ, tăng xác suất lỗi/hỏng và phức tạp hơn khi kết hợp **duty cycles**.",
+                  "**Tập trung vs Phi tập trung:** Định tuyến **Centralized** (tại BS) cho tuyến \"tối ưu\" nhưng rất tốn kém khi topology đổi liên tục; định tuyến **Decentralized** dựa trên thông tin cục bộ nên tuyến có thể không tối ưu nhưng chi phí thiết lập và quản lý rẻ hơn nhiều."
+                ],
+                "qRefs": [
+                  "Q19",
+                  "Q20",
+                  "Q21",
+                  "Q22"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": 6,
+          "code": "Chương 06",
+          "file": "chuong-06.md",
+          "title": "Nền tảng IoT — Phần 1 (IoT Platform)",
+          "summary": [
+            "**Device Software & Device Stack:** Device Software là \"chất kết dính\" (**glue**) giữa phần cứng và Cloud; Device Stack có 4 đặc trưng: **IoT OS**, **Hardware Abstraction** (flash, GPIO, serial), **Communication Support** (Bluetooth, Z-Wave, Thread, CAN bus, MQTT, CoAP) và **Remote Management** (cập nhật firmware, giám sát pin).",
+            "**Gateway Stack (xử lý biên):** Là điểm gom (**aggregation point**) giải quyết **interoperability** giữa thiết bị không tương thích; gồm 5 thành phần: OS đa dụng (**Linux**), Runtime (**Java, Python, Node.js**), Connectivity đa giao thức/mạng, **Local Persistence** (offline mode, phân tích biên) và Remote Management.",
+            "**Cloud Stack mở rộng 2 chiều:** Mở rộng **ngang (horizontally)** cho lượng lớn thiết bị kết nối và mở rộng **dọc (vertically)** cho sự đa dạng giải pháp IoT (VD: OpenShift, AWS, Azure, Cloud Foundry).",
+            "**5 chức năng Cloud Platform:** **Connectivity & Message Routing** (chuẩn hóa/normalize đa giao thức), **Device Management & Device Registry**, **Data Management & Storage**, **Event Management/Analytics/UI** và **Application Enablement** (API, dashboard, báo cáo).",
+            "**3 chức năng xuyên tầng (Cross-Stack):** **Security** (xác thực, mã hóa, phân quyền từ thiết bị đến Cloud), **Ontologies** (định nghĩa định dạng dữ liệu và **metadata** giữa các miền không đồng nhất) và **Development Tools & SDKs**.",
+            "**5 đặc trưng IoT Stack:** **Loosely coupled** (3 tầng dùng độc lập từ các hãng khác nhau), **Modular** (tính năng trong 1 tầng lấy từ nhiều hãng), **Platform-independent** (chạy nhiều MCU/Cloud PaaS), **Based on open standards** và **Defined APIs**.",
+            "**Khái niệm IoT Platform:** Là \"mọi thứ nằm giữa thiết bị và ứng dụng\" (**everything in between devices and applications**), cung cấp chuẩn kết nối thiết bị không đồng nhất, API chuẩn, hạ tầng mở rộng hàng tỷ thiết bị, cơ chế **pay what you use** và công cụ phân tích/AI/dashboard tích hợp sẵn.",
+            "**Distributed System:** Tập hợp máy tính độc lập hiển thị như một hệ thống thống nhất duy nhất (**single coherent system**); **Goals** gồm Making Resources Available, Distribution Transparency, Openness, Scalability, Security; **Challenges** gồm Naming & Access control, Mutual exclusion, replication/migration, failure modes, concurrency và heterogeneity.",
+            "**4 xu hướng điện toán phân tán:** **Cluster** (nút đồng nhất — homogeneous), **Grid** (nút không đồng nhất — heterogeneous diện rộng cho tác vụ rất lớn), **Utility** (tài nguyên tính toán/lưu trữ đóng gói) và **Cloud** (bước phát triển từ Utility, truy cập theo nhu cầu vào kho tài nguyên chia sẻ cấp phát/thu hồi nhanh).",
+            "**3 khái niệm nền tảng:** **Virtualization** (tạo tài nguyên ảo: server, OS, storage, network), **Middleware** (phần mềm cầu nối giữa OS/database và ứng dụng) và **Runtime** (phần mềm hỗ trợ thực thi chương trình).",
+            "**Virtual Machines & Hypervisor:** Virtual workspaces cung cấp hạn mức tài nguyên (CPU, memory) và cấu hình phần mềm qua giao thức xác định, triển khai trên **VM**; **Hypervisor** (như **VMWare**, **Xen**) chặn, mô phỏng lệnh từ VM và quản lý các VM.",
+            "**Đặc trưng Cloud Computing:** Linh hoạt cấp phát tài nguyên (**agility**), truy cập phổ quát mọi thiết bị/vị trí (**ubiquitous**), chia sẻ tài nguyên và chi phí giữa nhiều người dùng (**multi-tenancy**), cân bằng tải động (**dynamic load balancing**), độ tin cậy/mở rộng cao, chi phí bảo trì thấp và cải thiện bảo mật.",
+            "**SaaS vs PaaS:** **SaaS** chạy ứng dụng nhà cung cấp qua trình duyệt/app, người dùng không kiểm soát nền tảng (VD: **Google Apps**); **PaaS** cho triển khai và cấu hình ứng dụng người dùng nhưng không kiểm soát hạ tầng đám mây (VD: **Google App Engine**, **Windows Azure**).",
+            "**IaaS:** Cấp quyền truy cập OS, Storage, Network, cài đặt và chạy bất kỳ phần mềm nào, có thể kiểm soát một số thành phần mạng chọn lọc (VD: **Amazon EC2**, **GoGrid**).",
+            "**Cloud là IoT Enabler (5 lợi ích):** Giải quyết lưu trữ/quản lý dữ liệu IoT khổng lồ và phân tích nhanh để dự báo, ra quyết định; 5 lợi ích: **Scalability**, **Data Mobility**, **Time to Market**, **Security** và **Cost effectiveness**.",
+            "**Đặc trưng Cloud-Based IoT Platform:** Đối tượng dùng **HTTP** (**POST/GET**) qua **máy chủ trung gian** (không giao tiếp trực tiếp với nhau); mỗi đối tượng gắn với một **data point** kèm **tag** để khám phá qua **internal search engine** và được định danh bằng **API key**.",
+            "**Kiến trúc RESTful:** Nhẹ, dễ mở rộng, phù hợp giao thức Internet hiện tại; tài nguyên đại diện đối tượng định danh duy nhất bằng **URI**, thao tác qua HTTP (**GET, DELETE, POST, PUT**) với payload dạng **XML** hoặc **JSON**.",
+            "**Các nền tảng triển khai sớm/mở:** **Cosm** (tiền thân **Pachube** – 2011) → **Xively** (khai thác một phần PaaS); **Nimbits** (mã nguồn mở trên Google App Engine, tích hợp Twitter/Facebook); **Thingspeak**.",
+            "**Nền tảng thương mại & chuyên biệt:** **ThingWorx** (nổi tiếng cho Industrial IoT, ít phải viết mã), **SalesForce IoT Cloud** (CRM trên đám mây), **Amazon AWS IoT Core** (tích hợp dịch vụ tốt), **Microsoft Azure IoT Suite** (nhiều tính năng, có hướng dẫn miễn phí), **IBM Watson IoT** (giá phải chăng) và **Google Cloud** (quản lý/chia sẻ tài liệu, chạy mọi OS)."
+          ],
+          "table": {
+            "headers": [
+              "Ngăn xếp / Mô hình",
+              "Đặc trưng & Quyền kiểm soát chính",
+              "Ví dụ / Công nghệ tiêu biểu"
+            ],
+            "rows": [
+              [
+                "Device Software Stack",
+                "IoT OS, Hardware Abstraction (GPIO/flash/serial), Communication Support, Remote Management",
+                "Bluetooth, Z-Wave, Thread, CAN bus, MQTT, CoAP"
+              ],
+              [
+                "Gateway Software Stack",
+                "Điểm gom xử lý biên, giải quyết interoperability, lưu trữ cục bộ (offline mode), cập nhật ứng dụng động",
+                "Linux, Java / Python / Node.js; kết nối Ethernet, di động, Wi-Fi, vệ tinh"
+              ],
+              [
+                "Cloud Software Stack",
+                "Mở rộng ngang (số thiết bị) & dọc (đa dạng giải pháp); chuẩn hóa dữ liệu, Device Registry, lưu trữ, Analytics & API",
+                "OpenShift, AWS, Microsoft Azure, Cloud Foundry"
+              ],
+              [
+                "SaaS (Software-as-a-Service)",
+                "Chạy ứng dụng nhà cung cấp qua trình duyệt hoặc app; người dùng cuối không kiểm soát nền tảng đám mây",
+                "Google Apps"
+              ],
+              [
+                "PaaS (Platform-as-a-Service)",
+                "Triển khai và cấu hình ứng dụng người dùng; không kiểm soát hạ tầng đám mây bên dưới",
+                "Google App Engine, Windows Azure"
+              ],
+              [
+                "IaaS (Infrastructure-as-a-Service)",
+                "Truy cập OS, Storage, Network; cài và chạy mọi phần mềm, kiểm soát một số thành phần mạng chọn lọc",
+                "Amazon EC2, GoGrid"
+              ]
+            ]
+          },
+          "lesson": {
+            "overview": "Hệ thống hóa 3 tầng ngăn xếp phần mềm IoT (Device, Gateway, Cloud), nguyên lý điện toán phân tán, mô hình dịch vụ đám mây (SaaS/PaaS/IaaS) và nền tảng IoT RESTful.",
+            "diagrams": [
+              {
+                "title": "Kiến trúc 3 Ngăn xếp Phần mềm IoT & Chức năng Xuyên tầng (Cross-Stack)",
+                "caption": "Phân tách vai trò giữa Device Stack, Gateway Stack và Cloud Stack cùng 3 chức năng Cross-Stack chạy xuyên suốt hệ thống.",
+                "mermaid": "flowchart LR\n  DEV[\"Device Stack: IoT OS, Hardware Abstraction, Comm Support, Remote Mgmt\"] -->|\"Bluetooth, ZigBee, Z-Wave, Thread\"| GW[\"Gateway Stack: Linux, Runtime (Java/Python/Node.js), Local Persistence, Edge Interoperability\"]\n  GW -->|\"Ethernet, Cellular, Wi-Fi, Satellite\"| CLD[\"Cloud Stack: Message Routing & Normalize, Device Registry, Data Store, Analytics & UI, APIs\"]\n  XSEC[\"Cross-Stack: Security (Authentication, Encryption, Authorization)\"] -.-> DEV\n  XSEC -.-> GW\n  XSEC -.-> CLD\n  XONT[\"Cross-Stack: Ontologies (Metadata & Chuẩn dữ liệu)\"] -.-> GW\n  XONT -.-> CLD\n  XSDK[\"Cross-Stack: Dev Tools & SDKs\"] -.-> DEV\n  XSDK -.-> CLD",
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5",
+                  "Q6",
+                  "Q7",
+                  "Q8"
+                ]
+              },
+              {
+                "title": "Xu hướng Điện toán Phân tán & 3 Mô hình Dịch vụ Đám mây",
+                "caption": "Tiến hóa từ Cluster, Grid, Utility tới Cloud Computing và phân tầng quyền kiểm soát trong IaaS, PaaS, SaaS.",
+                "mermaid": "flowchart TD\n  DIST[\"Hệ thống Phân tán (Distributed System)\"] --> CLU[\"Cluster: Nút đồng nhất (Homogeneous)\"]\n  DIST --> GRD[\"Grid: Nút không đồng nhất (Heterogeneous) diện rộng\"]\n  DIST --> UTL[\"Utility: Tài nguyên tính toán và lưu trữ đóng gói\"]\n  UTL --> CLD[\"Cloud Computing: Truy cập theo nhu cầu, kho tài nguyên chia sẻ (Virtualization & Hypervisor)\"]\n  CLD --> IAAS[\"IaaS: OS, Storage, Network, cài mọi phần mềm (Amazon EC2, GoGrid)\"]\n  CLD --> PAAS[\"PaaS: Triển khai & cấu hình ứng dụng (Google App Engine, Windows Azure)\"]\n  CLD --> SAAS[\"SaaS: Chạy ứng dụng nhà cung cấp qua trình duyệt/app (Google Apps)\"]",
+                "qRefs": [
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12",
+                  "Q13",
+                  "Q14",
+                  "Q15",
+                  "Q16"
+                ]
+              }
+            ],
+            "topics": [
+              {
+                "id": "ch6-t1",
+                "title": "3 Ngăn xếp Phần mềm IoT: Device, Gateway & Cloud",
+                "tag": "IoT Stacks",
+                "points": [
+                  "**Device Software & Device Stack:** Device Software là \"chất kết dính\" (**glue**) giữa phần cứng và Cloud; Device Stack có 4 đặc trưng: **IoT OS**, **Hardware Abstraction** (flash, GPIO, serial), **Communication Support** (Bluetooth, Z-Wave, Thread, CAN bus, MQTT, CoAP) và **Remote Management** (cập nhật firmware, giám sát pin).",
+                  "**Gateway Stack (xử lý biên):** Là điểm gom (**aggregation point**) giải quyết **interoperability** giữa thiết bị không tương thích; gồm 5 thành phần: OS đa dụng (**Linux**), Runtime (**Java, Python, Node.js**), Connectivity đa giao thức/mạng, **Local Persistence** (offline mode, phân tích biên) và Remote Management.",
+                  "**Cloud Stack mở rộng 2 chiều:** Mở rộng **ngang (horizontally)** cho lượng lớn thiết bị kết nối và mở rộng **dọc (vertically)** cho sự đa dạng giải pháp IoT (VD: OpenShift, AWS, Azure, Cloud Foundry).",
+                  "**5 chức năng Cloud Platform:** **Connectivity & Message Routing** (chuẩn hóa/normalize đa giao thức), **Device Management & Device Registry**, **Data Management & Storage**, **Event Management/Analytics/UI** và **Application Enablement** (API, dashboard, báo cáo)."
+                ],
+                "qRefs": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Q5"
+                ]
+              },
+              {
+                "id": "ch6-t2",
+                "title": "Cross-Stack, 5 Đặc trưng Stack & Khái niệm IoT Platform",
+                "tag": "Kiến trúc Platform",
+                "points": [
+                  "**3 chức năng xuyên tầng (Cross-Stack):** **Security** (xác thực, mã hóa, phân quyền từ thiết bị đến Cloud), **Ontologies** (định nghĩa định dạng dữ liệu và **metadata** giữa các miền không đồng nhất) và **Development Tools & SDKs**.",
+                  "**5 đặc trưng IoT Stack:** **Loosely coupled** (3 tầng dùng độc lập từ các hãng khác nhau), **Modular** (tính năng trong 1 tầng lấy từ nhiều hãng), **Platform-independent** (chạy nhiều MCU/Cloud PaaS), **Based on open standards** và **Defined APIs**.",
+                  "**Khái niệm IoT Platform:** Là \"mọi thứ nằm giữa thiết bị và ứng dụng\" (**everything in between devices and applications**), cung cấp chuẩn kết nối thiết bị không đồng nhất, API chuẩn, hạ tầng mở rộng hàng tỷ thiết bị, cơ chế **pay what you use** và công cụ phân tích/AI/dashboard tích hợp sẵn."
+                ],
+                "qRefs": [
+                  "Q6",
+                  "Q7",
+                  "Q8"
+                ]
+              },
+              {
+                "id": "ch6-t3",
+                "title": "Điện toán Phân tán, 4 Xu hướng & Ảo hóa (Hypervisor)",
+                "tag": "Phân tán & Ảo hóa",
+                "points": [
+                  "**Distributed System:** Tập hợp máy tính độc lập hiển thị như một hệ thống thống nhất duy nhất (**single coherent system**); **Goals** gồm Making Resources Available, Distribution Transparency, Openness, Scalability, Security; **Challenges** gồm Naming & Access control, Mutual exclusion, replication/migration, failure modes, concurrency và heterogeneity.",
+                  "**4 xu hướng điện toán phân tán:** **Cluster** (nút đồng nhất — homogeneous), **Grid** (nút không đồng nhất — heterogeneous diện rộng cho tác vụ rất lớn), **Utility** (tài nguyên tính toán/lưu trữ đóng gói) và **Cloud** (bước phát triển từ Utility, truy cập theo nhu cầu vào kho tài nguyên chia sẻ cấp phát/thu hồi nhanh).",
+                  "**3 khái niệm nền tảng:** **Virtualization** (tạo tài nguyên ảo: server, OS, storage, network), **Middleware** (phần mềm cầu nối giữa OS/database và ứng dụng) và **Runtime** (phần mềm hỗ trợ thực thi chương trình).",
+                  "**Virtual Machines & Hypervisor:** Virtual workspaces cung cấp hạn mức tài nguyên (CPU, memory) và cấu hình phần mềm qua giao thức xác định, triển khai trên **VM**; **Hypervisor** (như **VMWare**, **Xen**) chặn, mô phỏng lệnh từ VM và quản lý các VM."
+                ],
+                "qRefs": [
+                  "Q9",
+                  "Q10",
+                  "Q11",
+                  "Q12"
+                ]
+              },
+              {
+                "id": "ch6-t4",
+                "title": "Đặc trưng Cloud, Mô hình SaaS / PaaS / IaaS & Lợi ích cho IoT",
+                "tag": "Cloud Computing",
+                "points": [
+                  "**Đặc trưng Cloud Computing:** Linh hoạt cấp phát tài nguyên (**agility**), truy cập phổ quát mọi thiết bị/vị trí (**ubiquitous**), chia sẻ tài nguyên và chi phí giữa nhiều người dùng (**multi-tenancy**), cân bằng tải động (**dynamic load balancing**), độ tin cậy/mở rộng cao, chi phí bảo trì thấp và cải thiện bảo mật.",
+                  "**SaaS vs PaaS:** **SaaS** chạy ứng dụng nhà cung cấp qua trình duyệt/app, người dùng không kiểm soát nền tảng (VD: **Google Apps**); **PaaS** cho triển khai và cấu hình ứng dụng người dùng nhưng không kiểm soát hạ tầng đám mây (VD: **Google App Engine**, **Windows Azure**).",
+                  "**IaaS:** Cấp quyền truy cập OS, Storage, Network, cài đặt và chạy bất kỳ phần mềm nào, có thể kiểm soát một số thành phần mạng chọn lọc (VD: **Amazon EC2**, **GoGrid**).",
+                  "**Cloud là IoT Enabler (5 lợi ích):** Giải quyết lưu trữ/quản lý dữ liệu IoT khổng lồ và phân tích nhanh để dự báo, ra quyết định; 5 lợi ích: **Scalability**, **Data Mobility**, **Time to Market**, **Security** và **Cost effectiveness**."
+                ],
+                "qRefs": [
+                  "Q13",
+                  "Q14",
+                  "Q15",
+                  "Q16"
+                ]
+              },
+              {
+                "id": "ch6-t5",
+                "title": "Nền tảng IoT Đám mây RESTful & Các Nền tảng Thực tế",
+                "tag": "RESTful & Thực tiễn",
+                "points": [
+                  "**Đặc trưng Cloud-Based IoT Platform:** Đối tượng dùng **HTTP** (**POST/GET**) qua **máy chủ trung gian** (không giao tiếp trực tiếp với nhau); mỗi đối tượng gắn với một **data point** kèm **tag** để khám phá qua **internal search engine** và được định danh bằng **API key**.",
+                  "**Kiến trúc RESTful:** Nhẹ, dễ mở rộng, phù hợp giao thức Internet hiện tại; tài nguyên đại diện đối tượng định danh duy nhất bằng **URI**, thao tác qua HTTP (**GET, DELETE, POST, PUT**) với payload dạng **XML** hoặc **JSON**.",
+                  "**Các nền tảng triển khai sớm/mở:** **Cosm** (tiền thân **Pachube** – 2011) → **Xively** (khai thác một phần PaaS); **Nimbits** (mã nguồn mở trên Google App Engine, tích hợp Twitter/Facebook); **Thingspeak**.",
+                  "**Nền tảng thương mại & chuyên biệt:** **ThingWorx** (nổi tiếng cho Industrial IoT, ít phải viết mã), **SalesForce IoT Cloud** (CRM trên đám mây), **Amazon AWS IoT Core** (tích hợp dịch vụ tốt), **Microsoft Azure IoT Suite** (nhiều tính năng, có hướng dẫn miễn phí), **IBM Watson IoT** (giá phải chăng) và **Google Cloud** (quản lý/chia sẻ tài liệu, chạy mọi OS)."
+                ],
+                "qRefs": [
+                  "Q17",
+                  "Q18",
+                  "Q19",
+                  "Q20"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "essays": []
     }
   ]
 }

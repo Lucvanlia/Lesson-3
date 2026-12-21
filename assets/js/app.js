@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Course-Style Exam Study App (UI/UX Pro Max Upgrade)
-   - Course Curriculum Sidebar + Segmented [Sơ đồ & Ghi chú | Trắc nghiệm] + Split View
-   - Mermaid UML/Flow/Sequence Diagrams + Bite-sized Topic Cards mapped to Q1..Qn
-   - Personal Notes (per chapter & per question) saved in localStorage
+   Course-Style Exam Study App (Warm Studio Paper + Micro-Learning Upgrade)
+   - 4 Chapter Modes: Học từng chặng (default) | Lật thẻ | Toàn bộ sơ đồ | Luyện cả chương
+   - Desktop Split View + Zoomable Mermaid <dialog> + Dark Mode (color-scheme)
+   - Personal Notes & Red Text Highlights (localStorage + JSON backup)
    ========================================================================== */
 
 (function () {
@@ -10,6 +10,7 @@
 
   const STORAGE_KEY = "ontap_course_progress_v2";
   const NOTES_KEY = "ontap_personal_notes_v1";
+  const HL_KEY = "ontap_highlights_v2";
   const COURSE_DATA = window.COURSE_DATA || { subjects: [], byId: {} };
   const ENGINE = window.ESSAY_ENGINE;
 
@@ -29,6 +30,10 @@
     grid: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>`,
     save: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`,
     marker: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h6l10-10a2.5 2.5 0 0 0-3.5-3.5L5 17.5z"/><path d="M12.5 6.5l3.5 3.5"/><path d="M3 21l1.5-4"/></svg>`,
+    layers: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+    cards: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 2h8"/><path d="M9 12h6"/></svg>`,
+    zoom: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`,
+    flame: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
   };
 
   function loadJson(key) {
@@ -49,13 +54,25 @@
 
   const progress = loadJson(STORAGE_KEY);
   const userNotes = loadJson(NOTES_KEY);
+  const hlStore = loadJson(HL_KEY);
 
-  // Chapter view & quiz state
+  // Chapter view & study state
   const quizState = {
     key: "",
-    viewTab: "lesson", // "lesson" | "quiz"
+    viewTab: "micro", // "micro" | "flashcard" | "lesson" | "quiz"
     splitView: false,
-    mode: "all", // "all" | "wrong" | "goc" | "topic"
+    // Micro-learning step state
+    stepIndex: 0,
+    stepQIndex: 0,
+    stepPendingMulti: new Set(),
+    // Flashcard deck state
+    fcFilter: "all", // "all" | "goc"
+    fcDeck: [],
+    fcTotal: 0,
+    fcMastered: new Set(),
+    fcFlipped: false,
+    // Full quiz state
+    mode: "all", // "all" | "wrong" | "goc" | "topic" | "todo"
     topicTitle: "",
     queue: [],
     index: 0,
@@ -63,7 +80,12 @@
     showRelatedNote: false,
     showQuestionNote: false,
     pendingMulti: new Set(),
+    // Live correct streak
+    streak: 0,
   };
+
+  // Current active chapter reference (used by keyboard handler & theme sync)
+  let activeChapterCtx = null;
 
   // Mock Exam state
   const examState = {
@@ -90,14 +112,62 @@
   }
 
   /* ------------------------------------------------------------------
-     HIGHLIGHT CÁ NHÂN THEO LỰA CHỌN — người học bôi đen một đoạn trong câu
-     hỏi rồi bấm "Thêm highlight"; đoạn đó của ĐÚNG câu đó được tô ĐỎ và lưu
-     trên trình duyệt (localStorage). Bấm vào đoạn đỏ để bỏ. Không có tô tự
-     động. Dữ liệu xuất/nhập được bằng file JSON để mang sang máy khác.
-     Cấu trúc: hlStore = { [subjectId]: { [questionId]: ["đoạn đã chọn", …] } }
+     SUBJECT COLOR THEME (Light-only Soft Sky & Sage)
      ------------------------------------------------------------------ */
-  const HL_KEY = "ontap_highlights_v2";
-  const hlStore = loadJson(HL_KEY);
+  function setActiveSubjectTheme(subjectId) {
+    if (subjectId) document.body.dataset.subject = subjectId;
+    else delete document.body.dataset.subject;
+  }
+
+  /* ------------------------------------------------------------------
+     DIAGRAM ZOOM LIGHTBOX (<dialog closedby="any"> + Safari fallback)
+     ------------------------------------------------------------------ */
+  function initDiagramModal() {
+    const dialog = document.getElementById("diagram-modal");
+    if (!dialog) return;
+    // Mandatory Safari fallback when closedBy is unsupported
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) dialog.close();
+      });
+    }
+  }
+
+  function openDiagramModal(title, svgEl) {
+    const dialog = document.getElementById("diagram-modal");
+    const titleEl = document.getElementById("diagram-modal-title");
+    const bodyEl = document.getElementById("diagram-modal-body");
+    if (!dialog || !titleEl || !bodyEl || !svgEl) return;
+    titleEl.textContent = title || "Sơ đồ kiến thức";
+    bodyEl.innerHTML = "";
+    const clone = svgEl.cloneNode(true);
+    clone.removeAttribute("style");
+    bodyEl.appendChild(clone);
+    if (typeof dialog.showModal === "function") dialog.showModal();
+  }
+
+  function bindDiagramZoomButtons(container) {
+    if (!container) return;
+    container.querySelectorAll("[data-zoom-diagram]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".diagram-card, .step-diagram-drawer");
+        if (!card) return;
+        const svg = card.querySelector(".mermaid-stage svg");
+        if (svg) openDiagramModal(btn.dataset.zoomDiagram || "Sơ đồ", svg);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     HIGHLIGHT CÁ NHÂN THEO LỰA CHỌN (ontap_highlights_v2)
+     ------------------------------------------------------------------ */
   function saveHlStore() { saveJson(HL_KEY, hlStore); }
   function qHighlights(subjectId, questionId) {
     return (hlStore[subjectId] && hlStore[subjectId][questionId]) || [];
@@ -118,8 +188,6 @@
     return { spans, qs };
   }
 
-  // Regex khớp đúng chuỗi đã chọn; mọi khoảng trắng khớp \s+ để chịu được
-  // xuống dòng / nhiều dấu cách trong văn bản gốc.
   function compileLiteralRegex(list) {
     if (!list || !list.length) return null;
     const alts = list
@@ -135,7 +203,6 @@
     return new RegExp(`(${alts.join("|")})`, "g");
   }
 
-  // Bọc <mark> chỉ ở phần NGOÀI các <mark> đã có (tránh lồng nhau).
   function wrapOutsideMarks(html, re) {
     if (!re) return html;
     return html
@@ -147,14 +214,13 @@
       )
       .join("");
   }
-  // raw = văn bản gốc; questionId có thì áp các highlight đã lưu của câu đó.
+
   function highlightText(raw, subjectId, questionId) {
     const html = esc(String(raw == null ? "" : raw));
     if (!questionId) return html;
     return wrapOutsideMarks(html, compileLiteralRegex(qHighlights(subjectId, questionId)));
   }
 
-  // Lấy đoạn người dùng vừa bôi đen, nếu nằm trong phần tử cho phép.
   function getSelectionWithin(containerEl) {
     const sel = window.getSelection && window.getSelection();
     if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return "";
@@ -162,14 +228,13 @@
     return sel.toString().replace(/\s+/g, " ").trim();
   }
 
-  /* ---------- Panel "Sao lưu highlight" (xuất / nhập JSON / xóa) ---------- */
   let hlPanelOpen = false;
 
   function updateHlButton() {
     const btn = document.getElementById("btn-hl-manager");
     if (!btn) return;
     const { spans } = hlCount();
-    btn.innerHTML = `${ICONS.save} Sao lưu highlight${spans ? ` (${spans})` : ""}`;
+    btn.innerHTML = `${ICONS.save} Highlight${spans ? ` (${spans})` : ""}`;
     btn.classList.toggle("btn-primary", hlPanelOpen);
   }
 
@@ -199,7 +264,6 @@
         alert("File JSON không đúng định dạng highlight.");
         return;
       }
-      // Hợp nhất: giữ highlight hiện có, bản nhập ghi đè theo từng câu.
       for (const sid of Object.keys(data)) {
         if (!data[sid] || typeof data[sid] !== "object") continue;
         if (!hlStore[sid]) hlStore[sid] = {};
@@ -216,8 +280,7 @@
   }
 
   function refreshAfterHlChange(subj, ch) {
-    const quizPane = document.getElementById("quiz-pane");
-    if (quizPane && !quizPane.hidden) renderQuizPane(subj, ch);
+    updateChapterWorkspace(subj, ch, false);
     updateHlButton();
     renderHlManager(subj, ch);
   }
@@ -259,6 +322,47 @@
     });
   }
 
+  function bindQuestionHighlightEvents(scopeEl, subj, q, onRedraw) {
+    const addHlBtn = scopeEl.querySelector("[data-act='add-hl']");
+    if (addHlBtn) {
+      addHlBtn.addEventListener("mousedown", (e) => e.preventDefault());
+      addHlBtn.addEventListener("click", () => {
+        const qText = scopeEl.querySelector("[data-hl-target]");
+        const picked = getSelectionWithin(qText);
+        const hint = scopeEl.querySelector("[data-hl-hint]");
+        if (!picked) {
+          if (hint) hint.textContent = "Hãy bôi đen một đoạn chữ trong câu hỏi trước đã.";
+          return;
+        }
+        const arr = qHighlights(subj.id, q.id).slice();
+        if (!arr.includes(picked)) arr.push(picked);
+        setQHighlights(subj.id, q.id, arr);
+        if (window.getSelection) window.getSelection().removeAllRanges();
+        updateHlButton();
+        onRedraw();
+      });
+    }
+    const clearHlBtn = scopeEl.querySelector("[data-act='clear-hl']");
+    if (clearHlBtn) {
+      clearHlBtn.addEventListener("click", () => {
+        setQHighlights(subj.id, q.id, []);
+        updateHlButton();
+        onRedraw();
+      });
+    }
+    scopeEl.querySelectorAll("mark.hl-user").forEach((mk) => {
+      mk.addEventListener("click", () => {
+        const t = mk.textContent.replace(/\s+/g, " ").trim();
+        setQHighlights(subj.id, q.id, qHighlights(subj.id, q.id).filter((x) => x !== t));
+        updateHlButton();
+        onRedraw();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     PROGRESS, MATH & MERMAID RENDERERS
+     ------------------------------------------------------------------ */
   function sameSet(a, b) {
     if (a.length !== b.length) return false;
     const s = new Set(a);
@@ -284,6 +388,27 @@
     return { done, right, total: chapter.questions.length };
   }
 
+  function recordAnswer(subjId, q, selectedKeys) {
+    const sp = getSubjProgress(subjId);
+    const isCorrect = sameSet(selectedKeys, q.dapAn);
+    sp[q.id] = { selected: selectedKeys, correct: isCorrect };
+    quizState.streak = isCorrect ? quizState.streak + 1 : 0;
+    saveJson(STORAGE_KEY, progress);
+    refreshSidebarStats(subjId);
+    return isCorrect;
+  }
+
+  function refreshSidebarStats(subjId) {
+    const subj = COURSE_DATA.byId[subjId];
+    if (!subj) return;
+    subj.chapters.forEach((c) => {
+      const el = document.querySelector(`[data-sidebar-ch="${c.id}"] .sidebar-stat`);
+      if (!el) return;
+      const st = getChapterStats(subj.id, c);
+      el.textContent = `${st.done}/${st.total}`;
+    });
+  }
+
   function renderMath(el) {
     if (typeof window.renderMathInElement === "function" && el) {
       window.renderMathInElement(el, {
@@ -305,25 +430,30 @@
         securityLevel: "loose",
         theme: "base",
         themeVariables: {
-          primaryColor: "#eff6ff",
-          primaryTextColor: "#0f172a",
-          primaryBorderColor: "#93c5fd",
-          lineColor: "#64748b",
-          secondaryColor: "#f8fafc",
-          tertiaryColor: "#ffffff",
+          background: "#f8fbfe",
+          primaryColor: "#e6f0ff",
+          primaryTextColor: "#0f223a",
+          primaryBorderColor: "#3b82f6",
+          lineColor: "#475569",
+          secondaryColor: "#e3f7f2",
+          tertiaryColor: "#fef4df",
+          clusterBkg: "#f2f6fa",
+          clusterBorder: "#9ac2fa",
+          edgeLabelBackground: "#ffffff",
           fontFamily: "Inter, system-ui, sans-serif",
           fontSize: "13px",
         },
       });
       mermaidReady = true;
     }
-    const nodes = container.querySelectorAll(".mermaid:not([data-processed])");
-    if (nodes.length > 0) {
-      try {
-        await window.mermaid.run({ nodes: Array.from(nodes) });
-      } catch (err) {
-        console.warn("Mermaid render warning:", err);
-      }
+    const nodes = Array.from(container.querySelectorAll(".mermaid:not([data-processed])")).filter(
+      (n) => n.offsetParent !== null
+    );
+    if (!nodes.length) return;
+    try {
+      await window.mermaid.run({ nodes });
+    } catch (err) {
+      console.warn("Mermaid render warning:", err);
     }
   }
 
@@ -527,8 +657,14 @@
      SCREEN 1: HOME
      ======================================================================== */
   function renderHome() {
+    activeChapterCtx = null;
+    setActiveSubjectTheme("");
     setBreadcrumb([{ label: "Trang chủ", href: "#/" }]);
     const app = document.getElementById("app");
+
+    let grandTotal = 0;
+    let grandDone = 0;
+    let grandRight = 0;
 
     const cards = COURSE_DATA.subjects
       .map((s) => {
@@ -541,18 +677,22 @@
           done += st.done;
           right += st.right;
         }
+        grandTotal += s.totalQuestions;
+        grandDone += done;
+        grandRight += right;
+
         const pct = s.totalQuestions ? Math.round((done / s.totalQuestions) * 100) : 0;
         return `
-          <a class="course-card" href="#/subject/${s.id}">
+          <a class="course-card subject-card" data-subject="${esc(s.id)}" href="#/subject/${s.id}">
             <div class="card-top">
-              <span>${esc(s.code)}</span>
-              <span class="badge badge-goc">${s.totalGoc} câu gốc</span>
+              <span class="card-code-pill">${esc(s.code)}</span>
+              ${s.totalGoc > 0 ? `<span class="badge badge-goc">${s.totalGoc} câu gốc</span>` : `<span class="badge">${s.totalQuestions} câu ôn tập</span>`}
             </div>
             <h2 class="card-title">${esc(s.name)}</h2>
             <div style="font-size:13.5px;color:var(--muted);">${esc(s.subtitle)}</div>
             <div class="progress-track"><div class="progress-fill ${pct === 100 ? "done" : ""}" style="width:${pct}%"></div></div>
             <div class="card-meta">
-              <span>${s.chapterCount} mục học · ${s.totalQuestions} câu hỏi</span>
+              <span>${s.chapterCount} mục học · ${s.totalQuestions} câu</span>
               <span>Đã làm ${done}/${s.totalQuestions} (Đúng ${right})</span>
             </div>
           </a>
@@ -560,12 +700,28 @@
       })
       .join("");
 
+    const overallPct = grandTotal ? Math.round((grandDone / grandTotal) * 100) : 0;
+
     app.innerHTML = `
       <div class="narrow-view">
-        <div class="page-header">
-          <h1>Khóa học ôn tập</h1>
-          <p>Chọn môn học để xem sơ đồ kiến thức trực quan, ghi chú gắn với từng câu hỏi và thi thử cuối kỳ.</p>
-        </div>
+        <section class="home-hero">
+          <div>
+            <div class="home-hero-kicker">${ICONS.layers} Học từng chặng · Lật thẻ · Thi thử</div>
+            <h1>Khóa học ôn tập cuối kỳ</h1>
+            <p>Học gọn từng chủ điểm, mở sơ đồ khi cần rồi làm ngay vài câu trắc nghiệm kế bên để nhớ sâu mà không bị ngộp chữ.</p>
+          </div>
+          <div class="home-stats">
+            <div class="home-stat-pill">
+              <div class="home-stat-val">${COURSE_DATA.subjects.length}</div>
+              <div class="home-stat-lbl">Môn học</div>
+            </div>
+            <div class="home-stat-pill">
+              <div class="home-stat-val">${grandDone}/${grandTotal}</div>
+              <div class="home-stat-lbl">Đã ôn (${overallPct}%)</div>
+            </div>
+          </div>
+        </section>
+
         <div class="subject-grid">${cards}</div>
       </div>
     `;
@@ -577,6 +733,8 @@
   function renderSubject(subjectId) {
     const subj = COURSE_DATA.byId[subjectId];
     if (!subj) return renderHome();
+    activeChapterCtx = null;
+    setActiveSubjectTheme(subj.id);
 
     setBreadcrumb([
       { label: "Trang chủ", href: "#/" },
@@ -598,21 +756,24 @@
         return `
           <a class="course-card" href="#/subject/${subj.id}/chapter/${ch.id}">
             <div class="card-top">
-              <span>${esc(ch.code)}</span>
-              <div style="display:flex;gap:5px;">
+              <span class="card-code-pill">${esc(ch.code)}</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                ${topicCount > 0 ? `<span class="badge">${topicCount} chặng</span>` : ""}
                 ${diagCount > 0 ? `<span class="badge">${diagCount} sơ đồ</span>` : ""}
                 ${ch.gocCount > 0 ? `<span class="badge badge-goc">${ch.gocCount} câu gốc</span>` : `<span class="badge">${ch.questionCount} câu</span>`}
               </div>
             </div>
             <h3 class="card-title">${esc(ch.title)}</h3>
             ${
-              ch.lesson && ch.lesson.overview
-                ? `<div style="font-size:13px;color:var(--muted);line-height:1.45;">${esc(ch.lesson.overview)}</div>`
+              ch.quizOnly
+                ? `<div style="font-size:13px;color:var(--muted);line-height:1.48;">Chỉ gồm ${ch.questionCount} câu hỏi và đáp án gốc để ôn tập trực tiếp.</div>`
+                : ch.lesson && ch.lesson.overview
+                ? `<div style="font-size:13px;color:var(--muted);line-height:1.48;">${esc(ch.lesson.overview)}</div>`
                 : ""
             }
             <div class="progress-track"><div class="progress-fill ${pct === 100 ? "done" : ""}" style="width:${pct}%"></div></div>
             <div class="card-meta">
-              <span>${topicCount ? `${topicCount} chủ điểm · ` : ""}Đã làm ${st.done}/${st.total}</span>
+              <span>Đã làm ${st.done}/${st.total}</span>
               <span>Đúng ${st.right}/${st.done || 0}</span>
             </div>
           </a>
@@ -703,8 +864,9 @@
       <div class="narrow-view">
         <div class="page-header subject-head-row">
           <div>
+            <div class="badge badge-goc" style="margin-bottom:8px;">${esc(subj.code)}</div>
             <h1>${esc(subj.name)}</h1>
-            <p>${subj.totalQuestions} câu trắc nghiệm (${subj.totalGoc} câu đề cương/gốc) · Đã làm ${totalDone}/${subj.totalQuestions} (Đúng ${totalRight})</p>
+            <p>${subj.totalQuestions} câu trắc nghiệm${subj.totalGoc > 0 ? ` (${subj.totalGoc} câu đề cương/gốc)` : ""} · Đã làm ${totalDone}/${subj.totalQuestions} (Đúng ${totalRight})</p>
           </div>
           <a class="btn btn-primary" href="#/subject/${subj.id}/exam" id="btn-go-exam">${ICONS.quiz} ${hasEssays ? "Thi thử (40 câu + 4 tự luận)" : "Thi thử (40 câu · 60 phút)"}</a>
         </div>
@@ -737,17 +899,111 @@
   }
 
   /* ========================================================================
-     SCREEN 3: COURSE CHAPTER (Sidebar + Visual Diagrams/Notes + Linked Quiz)
+     LESSON DATA HELPERS (Unified across lesson.blocks & legacy schemas)
+     ======================================================================== */
+  function lessonTopics(ch) {
+    const l = ch.lesson || {};
+    if (Array.isArray(l.blocks)) return l.blocks.filter((b) => b.type === "topic");
+    return l.topics || [];
+  }
+
+  function lessonDiagrams(ch) {
+    const l = ch.lesson || {};
+    if (Array.isArray(l.blocks)) return l.blocks.filter((b) => b.type === "diagram");
+    return l.diagrams || [];
+  }
+
+  function lessonExtraBlocks(ch) {
+    const l = ch.lesson || {};
+    if (Array.isArray(l.blocks)) {
+      return l.blocks.filter((b) => b.type !== "topic" && b.type !== "diagram");
+    }
+    return [];
+  }
+
+  function getTopicQuestions(ch, topic) {
+    if (!topic) return [];
+    const set = new Set(topic.qRefs || []);
+    return ch.questions.filter((q) => set.has(q.qLabel));
+  }
+
+  function findDiagramsForTopic(ch, topic, topicIdx, totalTopics) {
+    const diagrams = lessonDiagrams(ch);
+    if (!diagrams.length) return [];
+    const refSet = new Set(topic.qRefs || []);
+    const scored = diagrams
+      .map((d) => {
+        const overlap = (d.qRefs || []).filter((lbl) => refSet.has(lbl)).length;
+        return { d, overlap };
+      })
+      .filter((x) => x.overlap > 0)
+      .sort((a, b) => b.overlap - a.overlap);
+
+    if (scored.length) return scored.map((x) => x.d);
+    const fallbackIdx = Math.min(diagrams.length - 1, Math.floor((topicIdx * diagrams.length) / Math.max(1, totalTopics)));
+    return [diagrams[fallbackIdx]];
+  }
+
+  function findMatchingTopic(ch, qLabel) {
+    return lessonTopics(ch).find((t) => (t.qRefs || []).includes(qLabel)) || null;
+  }
+
+  function resetFlashcardDeck(ch, filterMode, shuffle) {
+    quizState.fcFilter = filterMode || "all";
+    let pool = ch.questions.slice();
+    if (quizState.fcFilter === "goc") {
+      const gocOnly = pool.filter((q) => q.goc);
+      if (gocOnly.length) pool = gocOnly;
+      else quizState.fcFilter = "all";
+    }
+    if (shuffle) {
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+    }
+    quizState.fcDeck = pool;
+    quizState.fcTotal = pool.length;
+    quizState.fcMastered = new Set();
+    quizState.fcFlipped = false;
+  }
+
+  /* ========================================================================
+     SCREEN 3: COURSE CHAPTER
      ======================================================================== */
   function initChapterState(subj, ch) {
     const key = `${subj.id}:${ch.id}`;
     if (quizState.key !== key) {
       quizState.key = key;
-      quizState.viewTab = "lesson";
+      const topics = lessonTopics(ch);
+      quizState.viewTab = ch.quizOnly ? "quiz" : topics.length > 0 ? "micro" : "lesson";
+      quizState.splitView = false;
+
+      // Resume at the first micro-step that still has unfinished or wrong questions
+      const sp = getSubjProgress(subj.id);
+      let startStep = 0;
+      let startStepQ = 0;
+      if (topics.length > 0) {
+        const incompleteIdx = topics.findIndex((t) => {
+          const tqs = getTopicQuestions(ch, t);
+          return tqs.some((q) => !sp[q.id] || !sp[q.id].correct);
+        });
+        startStep = incompleteIdx >= 0 ? incompleteIdx : 0;
+        const stepQs = getTopicQuestions(ch, topics[startStep]);
+        const firstUnans = stepQs.findIndex((q) => !sp[q.id]);
+        startStepQ = firstUnans >= 0 ? firstUnans : 0;
+      }
+      quizState.stepIndex = startStep;
+      quizState.stepQIndex = startStepQ;
+      quizState.stepPendingMulti = new Set();
+
+      // Flashcards
+      resetFlashcardDeck(ch, "all", false);
+
+      // Full quiz
       quizState.mode = "all";
       quizState.topicTitle = "";
       quizState.queue = ch.questions.slice();
-      const sp = getSubjProgress(subj.id);
       const firstUnanswered = quizState.queue.findIndex((q) => !sp[q.id]);
       quizState.index = firstUnanswered >= 0 ? firstUnanswered : 0;
       quizState.showResult = false;
@@ -776,28 +1032,6 @@
         return `<button type="button" class="${cls}" data-jump-q="${esc(label)}" title="${esc(q.cauHoi.slice(0, 90))}...">${star}${esc(label)}${mark}</button>`;
       })
       .join("");
-  }
-
-  /* ------------------------------------------------------------------
-     LESSON BLOCK SYSTEM (reusable template for every subject/chapter)
-     A chapter's lesson may provide `lesson.blocks: [...]`, an ordered
-     list of typed blocks rendered top-to-bottom like a real course.
-     Supported block types: objectives | callout | topic | diagram
-     | steps | terms | table | prose. If `lesson.blocks` is absent the
-     renderer falls back to the legacy topics/diagrams/table layout, so
-     old chapters keep working unchanged.
-     ------------------------------------------------------------------ */
-
-  // Topics/diagrams live either inside lesson.blocks or as legacy arrays.
-  function lessonTopics(ch) {
-    const l = ch.lesson || {};
-    if (Array.isArray(l.blocks)) return l.blocks.filter((b) => b.type === "topic");
-    return l.topics || [];
-  }
-  function lessonDiagrams(ch) {
-    const l = ch.lesson || {};
-    if (Array.isArray(l.blocks)) return l.blocks.filter((b) => b.type === "diagram");
-    return l.diagrams || [];
   }
 
   function topicCardHtml(t, ch, sp) {
@@ -831,7 +1065,10 @@
             <h2 class="diagram-title">${ICONS.diagram} ${esc(d.title)}</h2>
             ${d.caption ? `<p class="diagram-caption">${esc(d.caption)}</p>` : ""}
           </div>
-          <div class="q-chip-row">${renderQuestionChips(d.qRefs, ch, sp)}</div>
+          <div class="diagram-head-actions">
+            <div class="q-chip-row">${renderQuestionChips(d.qRefs, ch, sp)}</div>
+            <button type="button" class="btn btn-sm" data-zoom-diagram="${esc(d.title)}" title="Phóng to sơ đồ">${ICONS.zoom} Phóng to</button>
+          </div>
         </div>
         <div class="mermaid-stage"><pre class="mermaid">${esc(d.mermaid)}</pre></div>
       </article>`;
@@ -936,6 +1173,8 @@
     const ch = subj.chapters.find((c) => c.id === chapterId);
     if (!ch) return renderSubject(subjectId);
 
+    setActiveSubjectTheme(subj.id);
+    activeChapterCtx = { subj, ch };
     initChapterState(subj, ch);
 
     setBreadcrumb([
@@ -949,7 +1188,7 @@
         const st = getChapterStats(subj.id, c);
         const active = c.id === ch.id ? "active" : "";
         return `
-          <a class="sidebar-link ${active}" href="#/subject/${subj.id}/chapter/${c.id}">
+          <a class="sidebar-link ${active}" data-sidebar-ch="${c.id}" href="#/subject/${subj.id}/chapter/${c.id}">
             <span style="overflow:hidden;text-overflow:ellipsis;">${esc(c.code)}</span>
             <span class="sidebar-stat">${st.done}/${st.total}</span>
           </a>
@@ -966,13 +1205,16 @@
         </aside>
 
         <div class="course-main">
-          <div class="page-header" style="margin-bottom:14px;">
+          <div class="chapter-banner">
             <h1>${esc(ch.code)}: ${esc(ch.title)}</h1>
-            <p>${esc((ch.lesson && ch.lesson.overview) || `${ch.questionCount} câu hỏi ôn tập bám sát giáo trình`)}</p>
+            <p>${esc(ch.quizOnly ? `Chỉ gồm ${ch.questionCount} câu hỏi & đáp án gốc để làm và tra cứu trực tiếp.` : (ch.lesson && ch.lesson.overview) || `${ch.questionCount} câu hỏi ôn tập bám sát giáo trình`)}</p>
           </div>
 
           <div id="chapter-toolbar-mount"></div>
           <div id="chapter-panes" class="chapter-panes">
+            <div id="micro-pane"></div>
+            <div id="flashcard-pane"></div>
+            <div id="qa-pane"></div>
             <div id="lesson-pane"></div>
             <div id="quiz-pane" class="quiz-sticky-pane"></div>
           </div>
@@ -983,28 +1225,73 @@
     updateChapterWorkspace(subj, ch, true);
   }
 
-  function updateChapterWorkspace(subj, ch, renderLessonToo) {
+  function updateChapterWorkspace(subj, ch, forceLesson) {
     const st = getChapterStats(subj.id, ch);
-    const topicCount = lessonTopics(ch).length || (ch.summary || []).length;
+    const isQuizOnly = !!ch.quizOnly;
+    const topics = isQuizOnly ? [] : lessonTopics(ch);
+    const hasMicro = !isQuizOnly && topics.length > 0;
+    if (isQuizOnly) {
+      quizState.splitView = false;
+      if (!["quiz", "qa", "flashcard"].includes(quizState.viewTab)) quizState.viewTab = "quiz";
+    } else if (!hasMicro && quizState.viewTab === "micro") {
+      quizState.viewTab = "lesson";
+    }
 
     // 1. Render Toolbar
     const tb = document.getElementById("chapter-toolbar-mount");
+    if (!tb) return;
+
+    const tabsHtml = isQuizOnly
+      ? `
+          <button type="button" class="seg-btn ${quizState.viewTab === "quiz" ? "active" : ""}" data-tab="quiz">
+            ${ICONS.quiz} Làm ${ch.questionCount} câu <span class="seg-count">${st.done}/${st.total}</span>
+          </button>
+          <button type="button" class="seg-btn ${quizState.viewTab === "qa" ? "active" : ""}" data-tab="qa">
+            ${ICONS.notes} Xem ${ch.questionCount} câu &amp; đáp án
+          </button>
+          <button type="button" class="seg-btn ${quizState.viewTab === "flashcard" ? "active" : ""}" data-tab="flashcard">
+            ${ICONS.cards} Lật thẻ
+          </button>
+        `
+      : `
+          ${
+            hasMicro
+              ? `<button type="button" class="seg-btn ${!quizState.splitView && quizState.viewTab === "micro" ? "active" : ""}" data-tab="micro">
+                   ${ICONS.layers} Học từng chặng <span class="seg-count">${topics.length}</span>
+                 </button>`
+              : ""
+          }
+          <button type="button" class="seg-btn ${!quizState.splitView && quizState.viewTab === "flashcard" ? "active" : ""}" data-tab="flashcard">
+            ${ICONS.cards} Lật thẻ <span class="seg-count">${ch.questions.length}</span>
+          </button>
+          <button type="button" class="seg-btn ${!quizState.splitView && quizState.viewTab === "lesson" ? "active" : ""}" data-tab="lesson">
+            ${ICONS.diagram} Toàn bộ sơ đồ
+          </button>
+          <button type="button" class="seg-btn ${!quizState.splitView && quizState.viewTab === "quiz" ? "active" : ""}" data-tab="quiz">
+            ${ICONS.quiz} Luyện cả chương <span class="seg-count">${st.done}/${st.total}</span>
+          </button>
+        `;
+
     tb.innerHTML = `
       <div class="chapter-toolbar">
         <div class="seg-group" role="tablist" aria-label="Chế độ học trong chương">
-          <button type="button" class="seg-btn ${!quizState.splitView && quizState.viewTab === "lesson" ? "active" : ""}" data-tab="lesson">
-            ${ICONS.diagram} Sơ đồ &amp; Ghi chú <span class="seg-count">${topicCount}</span>
-          </button>
-          <button type="button" class="seg-btn ${!quizState.splitView && quizState.viewTab === "quiz" ? "active" : ""}" data-tab="quiz">
-            ${ICONS.quiz} Làm trắc nghiệm <span class="seg-count">${st.done}/${st.total}</span>
-          </button>
+          ${tabsHtml}
         </div>
 
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm ${hlPanelOpen ? "btn-primary" : ""}" id="btn-hl-manager">${ICONS.save} Sao lưu highlight${hlCount().spans ? ` (${hlCount().spans})` : ""}</button>
-          <button type="button" class="btn btn-sm hide-tablet ${quizState.splitView ? "btn-primary" : ""}" id="btn-toggle-split" title="Mở song song Sơ đồ bên trái và Câu hỏi bên phải">
-            ${ICONS.split} ${quizState.splitView ? "Đang mở song song" : "Xem song song"}
-          </button>
+          ${
+            quizState.streak >= 2
+              ? `<span class="streak-pill" title="Số câu trả lời đúng liên tiếp">${ICONS.flame} Chuỗi ${quizState.streak}</span>`
+              : ""
+          }
+          <button type="button" class="btn btn-sm ${hlPanelOpen ? "btn-primary" : ""}" id="btn-hl-manager">${ICONS.save} Highlight${hlCount().spans ? ` (${hlCount().spans})` : ""}</button>
+          ${
+            !isQuizOnly
+              ? `<button type="button" class="btn btn-sm hide-tablet ${quizState.splitView ? "btn-primary" : ""}" id="btn-toggle-split" title="Mở song song Toàn bộ sơ đồ bên trái và Câu hỏi bên phải">
+                   ${ICONS.split} ${quizState.splitView ? "Đang song song" : "Song song"}
+                 </button>`
+              : ""
+          }
         </div>
       </div>
       <div id="hl-manager-mount"></div>
@@ -1036,27 +1323,630 @@
       });
     }
 
-    // 2. Visibility of panes
+    // 2. Toggle pane visibility
     const panes = document.getElementById("chapter-panes");
+    const microPane = document.getElementById("micro-pane");
+    const fcPane = document.getElementById("flashcard-pane");
+    const qaPane = document.getElementById("qa-pane");
     const lessonPane = document.getElementById("lesson-pane");
     const quizPane = document.getElementById("quiz-pane");
 
     panes.classList.toggle("is-split", quizState.splitView);
-    lessonPane.hidden = !quizState.splitView && quizState.viewTab !== "lesson";
+    microPane.hidden = isQuizOnly || quizState.splitView || quizState.viewTab !== "micro";
+    fcPane.hidden = quizState.splitView || quizState.viewTab !== "flashcard";
+    qaPane.hidden = !isQuizOnly || quizState.viewTab !== "qa";
+    lessonPane.hidden = isQuizOnly || (!quizState.splitView && quizState.viewTab !== "lesson");
     quizPane.hidden = !quizState.splitView && quizState.viewTab !== "quiz";
 
-    if (renderLessonToo || !lessonPane.innerHTML) {
+    if (!microPane.hidden) renderMicroPane(subj, ch);
+    if (!fcPane.hidden) renderFlashcardPane(subj, ch);
+    if (!qaPane.hidden) renderQaListPane(subj, ch);
+    if (!lessonPane.hidden && (forceLesson || !lessonPane.innerHTML || quizState.splitView)) {
       renderLessonPane(subj, ch);
-    } else {
-      // Refresh chip status colors inside lessonPane lightly if visible
-      if (!lessonPane.hidden) renderLessonPane(subj, ch);
+    } else if (!lessonPane.hidden) {
+      renderLessonPane(subj, ch);
+    }
+    if (!quizPane.hidden) renderQuizPane(subj, ch);
+  }
+
+  function renderQaListPane(subj, ch) {
+    const pane = document.getElementById("qa-pane");
+    if (!pane) return;
+    pane.innerHTML = `
+      <div class="qa-list">
+        ${ch.questions
+          .map(
+            (q) => `
+              <article class="box qa-item">
+                <div class="qa-item-head">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <span class="card-code-pill">${esc(q.qLabel)}</span>
+                    ${q.dapAn.length > 1 ? `<span class="badge badge-warn">Chọn ${q.dapAn.length} đáp án</span>` : ""}
+                    <span class="badge badge-ok">Đáp án: ${esc(q.dapAn.join(", "))}</span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-qa-practice="${esc(q.qLabel)}">Làm câu này →</button>
+                </div>
+                <p class="quiz-question" style="margin:10px 0 12px;">${highlightText(q.cauHoi, subj.id, q.id)}</p>
+                <div class="qa-opts">
+                  ${q.options
+                    .map((opt) => {
+                      const isAns = q.dapAn.includes(opt.key);
+                      return `
+                        <div class="qa-opt ${isAns ? "is-ans" : ""}">
+                          <span class="opt-key">${opt.key}</span>
+                          <span>${esc(opt.text)}${isAns ? " ✓" : ""}</span>
+                        </div>
+                      `;
+                    })
+                    .join("")}
+                </div>
+                ${q.giaiThich ? `<div class="explain-box ok" style="margin-top:10px;"><strong>Giải thích:</strong> ${highlightText(q.giaiThich, subj.id, q.id)}</div>` : ""}
+              </article>
+            `
+          )
+          .join("")}
+      </div>
+    `;
+    renderMath(pane);
+    pane.querySelectorAll("[data-qa-practice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = ch.questions.findIndex((x) => x.qLabel === btn.dataset.qaPractice);
+        quizState.mode = "all";
+        quizState.queue = ch.questions.slice();
+        quizState.index = idx >= 0 ? idx : 0;
+        quizState.showResult = false;
+        quizState.viewTab = "quiz";
+        updateChapterWorkspace(subj, ch, false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  /* ========================================================================
+     MODE 1 (DEFAULT): HỌC TỪNG CHẶNG (1 Topic -> Optional Diagram -> Mini-Quiz)
+     ======================================================================== */
+  function renderMicroPane(subj, ch) {
+    const pane = document.getElementById("micro-pane");
+    const topics = lessonTopics(ch);
+    if (!topics.length) return;
+
+    if (quizState.stepIndex >= topics.length) quizState.stepIndex = 0;
+    const topic = topics[quizState.stepIndex];
+    const sp = getSubjProgress(subj.id);
+    const stepQs = getTopicQuestions(ch, topic);
+    if (quizState.stepQIndex >= stepQs.length) quizState.stepQIndex = 0;
+
+    // 1. Top Stepper Rail
+    const railHtml = topics
+      .map((t, idx) => {
+        const qs = getTopicQuestions(ch, t);
+        const right = qs.filter((q) => sp[q.id] && sp[q.id].correct).length;
+        const allRight = qs.length > 0 && right === qs.length;
+        const cls = [
+          "step-pill",
+          idx === quizState.stepIndex ? "active" : "",
+          allRight ? "is-done" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        return `
+          <button type="button" class="${cls}" data-step-idx="${idx}" title="${esc(t.title)}">
+            <span class="step-pill-idx">${allRight ? "✓" : idx + 1}</span>
+            <span class="step-pill-title">${esc(t.title)}</span>
+            <span class="step-pill-stat">${right}/${qs.length}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    // 2. Optional collapsed chapter extras (objectives / terms / table)
+    const extraBlocks = lessonExtraBlocks(ch);
+    const hasLegacyTable = !extraBlocks.length && ch.table;
+    let extrasHtml = "";
+    if (extraBlocks.length) {
+      extrasHtml = `
+        <details class="mini-drawer">
+          <summary><span>${ICONS.book} Mục tiêu, thuật ngữ &amp; bảng tóm tắt đầu chương (${extraBlocks.length} mục)</span><span class="badge">Mở nhanh</span></summary>
+          <div class="mini-drawer-body">${renderLessonBlocks(extraBlocks, ch, sp)}</div>
+        </details>
+      `;
+    } else if (hasLegacyTable) {
+      extrasHtml = `
+        <details class="mini-drawer">
+          <summary><span>${ICONS.grid} Bảng đối chiếu nhanh của ${esc(ch.code)}</span><span class="badge">Mở nhanh</span></summary>
+          <div class="mini-drawer-body">
+            <div class="table-wrap" style="margin-top:0;">
+              <table class="compare-table">
+                <thead><tr>${ch.table.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+                <tbody>${ch.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      `;
     }
 
-    if (!quizPane.hidden) {
-      renderQuizPane(subj, ch);
+    // 3. Matching diagrams (on-demand collapsible drawers so screen stays uncluttered!)
+    const matchedDiagrams = findDiagramsForTopic(ch, topic, quizState.stepIndex, topics.length);
+    const diagDrawersHtml = matchedDiagrams
+      .map(
+        (d) => `
+          <details class="step-diagram-drawer" data-step-diagram>
+            <summary>
+              <span>${ICONS.diagram} Sơ đồ liên quan: <strong>${esc(d.title)}</strong></span>
+              <span class="badge">Mở sơ đồ</span>
+            </summary>
+            <div style="margin-top:10px;">
+              ${d.caption ? `<p class="diagram-caption" style="margin-bottom:8px;">${esc(d.caption)}</p>` : ""}
+              <div class="mermaid-stage"><pre class="mermaid">${esc(d.mermaid)}</pre></div>
+              <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+                <button type="button" class="btn btn-sm" data-zoom-diagram="${esc(d.title)}">${ICONS.zoom} Phóng to toàn màn hình</button>
+              </div>
+            </div>
+          </details>
+        `
+      )
+      .join("");
+
+    // 4. Quick note drawer for this topic
+    const topicNoteKey = `topic_${subj.id}_${ch.id}_${topic.id}`;
+    const savedTopicNote = userNotes[topicNoteKey] || "";
+    const noteDrawerHtml = `
+      <details class="step-diagram-drawer is-note-drawer">
+        <summary>
+          <span>${ICONS.pen} Ghi chú nhanh chặng này</span>
+          <span class="badge ${savedTopicNote ? "badge-warn" : ""}" id="step-note-badge">${savedTopicNote ? "Đã có ghi chú ★" : "Tự động lưu"}</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <textarea class="note-textarea" id="step-note-input" placeholder="Ghi 1–2 dòng mẹo nhớ riêng cho mục '${esc(topic.title)}'...">${esc(savedTopicNote)}</textarea>
+        </div>
+      </details>
+    `;
+
+    // 5. Inline Mini-Quiz for ONLY this step's questions
+    const stepDone = stepQs.filter((q) => sp[q.id]).length;
+    const stepRight = stepQs.filter((q) => sp[q.id] && sp[q.id].correct).length;
+    const stepWrong = stepQs.filter((q) => sp[q.id] && !sp[q.id].correct);
+    const allAnswered = stepQs.length > 0 && stepDone === stepQs.length;
+    const q = stepQs[quizState.stepQIndex];
+    const rec = q ? sp[q.id] : null;
+    const isMulti = q ? q.dapAn.length > 1 : false;
+
+    const miniChipsHtml = stepQs
+      .map((item, idx) => {
+        const r = sp[item.id];
+        let cls = "q-chip";
+        let mark = "";
+        if (r) {
+          cls += r.correct ? " is-ok" : " is-err";
+          mark = r.correct ? " ✓" : " ✗";
+        } else if (item.goc) {
+          cls += " is-goc";
+        }
+        const activeStyle = idx === quizState.stepQIndex ? "box-shadow:inset 0 0 0 1.5px var(--ink);" : "";
+        return `<button type="button" class="${cls}" style="${activeStyle}" data-step-q="${idx}">${item.goc ? "★" : ""}${esc(item.qLabel)}${mark}</button>`;
+      })
+      .join("");
+
+    const nextTopic = topics[quizState.stepIndex + 1] || null;
+    const stepBannerHtml = allAnswered
+      ? `
+        <div class="step-done-banner">
+          <div>
+            <h3>${stepRight === stepQs.length ? `Hoàn thành Chặng ${quizState.stepIndex + 1}!` : `Đã xong lượt Chặng ${quizState.stepIndex + 1}`}</h3>
+            <p>Đúng <strong>${stepRight}/${stepQs.length}</strong> câu trong mục "${esc(topic.title)}".</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${
+              stepWrong.length > 0
+                ? `<button type="button" class="btn btn-sm" id="btn-step-retry-wrong">Làm lại ${stepWrong.length} câu sai</button>`
+                : ""
+            }
+            ${
+              nextTopic
+                ? `<button type="button" class="btn btn-primary" id="btn-next-step">Sang Chặng ${quizState.stepIndex + 2}: ${esc(nextTopic.title)} →</button>`
+                : `<button type="button" class="btn btn-primary" id="btn-finish-chapter-steps">Xong hết các chặng · Lật thẻ ôn nhanh →</button>`
+            }
+          </div>
+        </div>
+      `
+      : "";
+
+    const miniQuizHtml = q
+      ? `
+        <section class="box micro-quiz-card">
+          <div class="quiz-head">
+            <div style="font-weight:700;font-size:15px;">${ICONS.quiz} Kiểm tra ngay Chặng ${quizState.stepIndex + 1}</div>
+            <div class="quiz-counter">Câu ${quizState.stepQIndex + 1}/${stepQs.length} · Đúng ${stepRight}/${stepQs.length}</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill ${stepRight === stepQs.length ? "done" : ""}" style="width:${Math.round((stepDone / stepQs.length) * 100)}%"></div></div>
+
+          <div class="q-chip-row" style="margin:12px 0 8px;">${miniChipsHtml}</div>
+
+          <div class="quiz-tags">
+            ${q.goc ? `<span class="badge badge-goc">★ Câu gốc đề thi</span>` : ""}
+            ${q.canKiemTra ? `<span class="badge badge-warn">Cần kiểm tra lại</span>` : ""}
+            ${isMulti ? `<span class="badge badge-warn">Chọn ${q.dapAn.length} đáp án</span>` : ""}
+            <span class="badge">${esc(q.nguon)}</span>
+          </div>
+
+          <p class="quiz-question" data-hl-target>${highlightText(q.cauHoi, subj.id, q.id)}</p>
+
+          <div class="hl-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-act="add-hl">${ICONS.marker} Thêm highlight</button>
+            ${
+              qHighlights(subj.id, q.id).length
+                ? `<button type="button" class="btn btn-ghost btn-sm" data-act="clear-hl">Bỏ tô (${qHighlights(subj.id, q.id).length})</button>`
+                : ""
+            }
+            <span class="hl-actions-hint" data-hl-hint></span>
+          </div>
+
+          <div class="option-list">
+            ${q.options
+              .map((opt) => {
+                let cls = "opt-btn";
+                if (rec) {
+                  if (q.dapAn.includes(opt.key)) cls += " correct";
+                  else if (rec.selected.includes(opt.key)) cls += " wrong";
+                } else if (quizState.stepPendingMulti.has(opt.key)) {
+                  cls += " selected";
+                }
+                return `
+                  <button type="button" class="${cls}" data-step-opt="${opt.key}" ${rec ? "disabled" : ""}>
+                    <span class="opt-key">${opt.key}</span>
+                    <span>${esc(opt.text)}</span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+
+          ${
+            isMulti && !rec
+              ? `<div style="margin-top:12px;">
+                   <button type="button" class="btn btn-primary btn-sm" id="btn-step-confirm-multi" ${quizState.stepPendingMulti.size === 0 ? "disabled" : ""}>
+                     Xác nhận đáp án (${quizState.stepPendingMulti.size}/${q.dapAn.length})
+                   </button>
+                 </div>`
+              : ""
+          }
+
+          ${
+            rec
+              ? `<div class="explain-box ${rec.correct ? "ok" : "err"}">
+                   <strong>${rec.correct ? "Đúng!" : `Sai — Đáp án đúng: ${q.dapAn.join(", ")}.`}</strong>
+                   ${highlightText(q.giaiThich, subj.id, q.id)}
+                 </div>`
+              : ""
+          }
+
+          <div class="quiz-nav">
+            <button type="button" class="btn" id="btn-step-prev" ${quizState.stepQIndex === 0 ? "disabled" : ""}>← Câu trước</button>
+            <div style="display:flex;gap:8px;">
+              ${
+                quizState.stepQIndex < stepQs.length - 1
+                  ? `<button type="button" class="btn btn-primary" id="btn-step-next">Câu tiếp →</button>`
+                  : nextTopic
+                  ? `<button type="button" class="btn btn-primary" id="btn-step-go-next-topic">Chặng ${quizState.stepIndex + 2} →</button>`
+                  : `<button type="button" class="btn btn-primary" id="btn-step-go-quiz">Luyện cả chương →</button>`
+              }
+            </div>
+          </div>
+        </section>
+      `
+      : "";
+
+    pane.innerHTML = `
+      <div class="step-rail" role="navigation" aria-label="Các chặng học trong chương">${railHtml}</div>
+      ${extrasHtml}
+      <div class="micro-shell">
+        <article class="micro-theory-card">
+          <div class="micro-step-kicker">
+            <span class="micro-step-tag">Chặng ${quizState.stepIndex + 1}/${topics.length}</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${topic.tag ? `<span class="badge">${esc(topic.tag)}</span>` : ""}
+              <span class="badge ${stepRight === stepQs.length && stepQs.length ? "badge-ok" : ""}">Đúng ${stepRight}/${stepQs.length} câu</span>
+            </div>
+          </div>
+          <h2 class="micro-theory-title">${esc(topic.title)}</h2>
+          <ul class="topic-points">
+            ${(topic.points || []).map((pt) => `<li>${formatInlineMd(pt)}</li>`).join("")}
+          </ul>
+          <div class="step-drawer-stack">
+            ${diagDrawersHtml}
+            ${noteDrawerHtml}
+          </div>
+        </article>
+
+        ${stepBannerHtml}
+        ${miniQuizHtml}
+      </div>
+    `;
+
+    renderMath(pane);
+    bindDiagramZoomButtons(pane);
+
+    // Lazy-render Mermaid when user opens a diagram drawer
+    pane.querySelectorAll("[data-step-diagram]").forEach((det) => {
+      det.addEventListener("toggle", () => {
+        if (det.open) renderMermaidIn(det);
+      });
+    });
+
+    // Step pill switch
+    pane.querySelectorAll("[data-step-idx]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const nextIdx = Number(pill.dataset.stepIdx);
+        quizState.stepIndex = nextIdx;
+        const qs = getTopicQuestions(ch, topics[nextIdx]);
+        const firstUnans = qs.findIndex((item) => !sp[item.id]);
+        quizState.stepQIndex = firstUnans >= 0 ? firstUnans : 0;
+        quizState.stepPendingMulti = new Set();
+        renderMicroPane(subj, ch);
+      });
+    });
+
+    // Topic quick note auto-save
+    const stepNoteInput = document.getElementById("step-note-input");
+    if (stepNoteInput) {
+      stepNoteInput.addEventListener("input", () => {
+        if (stepNoteInput.value.trim()) userNotes[topicNoteKey] = stepNoteInput.value;
+        else delete userNotes[topicNoteKey];
+        saveJson(NOTES_KEY, userNotes);
+        const b = document.getElementById("step-note-badge");
+        if (b) {
+          b.textContent = stepNoteInput.value.trim() ? "Đã lưu ★" : "Tự động lưu";
+          b.classList.toggle("badge-warn", !!stepNoteInput.value.trim());
+        }
+      });
+    }
+
+    // Mini-quiz interactions
+    if (q) {
+      bindQuestionHighlightEvents(pane, subj, q, () => renderMicroPane(subj, ch));
+
+      pane.querySelectorAll("[data-step-q]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          quizState.stepQIndex = Number(chip.dataset.stepQ);
+          quizState.stepPendingMulti = new Set();
+          renderMicroPane(subj, ch);
+        });
+      });
+
+      if (!rec) {
+        pane.querySelectorAll("[data-step-opt]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.stepOpt;
+            if (isMulti) {
+              if (quizState.stepPendingMulti.has(key)) quizState.stepPendingMulti.delete(key);
+              else quizState.stepPendingMulti.add(key);
+              renderMicroPane(subj, ch);
+            } else {
+              recordAnswer(subj.id, q, [key]);
+              updateChapterWorkspace(subj, ch, false);
+            }
+          });
+        });
+
+        const confMulti = document.getElementById("btn-step-confirm-multi");
+        if (confMulti) {
+          confMulti.addEventListener("click", () => {
+            const sel = [...quizState.stepPendingMulti].sort();
+            quizState.stepPendingMulti = new Set();
+            recordAnswer(subj.id, q, sel);
+            updateChapterWorkspace(subj, ch, false);
+          });
+        }
+      }
+
+      const prevBtn = document.getElementById("btn-step-prev");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          if (quizState.stepQIndex > 0) {
+            quizState.stepQIndex--;
+            quizState.stepPendingMulti = new Set();
+            renderMicroPane(subj, ch);
+          }
+        });
+      }
+
+      const nextBtn = document.getElementById("btn-step-next");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          quizState.stepQIndex++;
+          quizState.stepPendingMulti = new Set();
+          renderMicroPane(subj, ch);
+        });
+      }
+    }
+
+    const goNextTopic = () => {
+      if (quizState.stepIndex < topics.length - 1) {
+        quizState.stepIndex++;
+        const nextQs = getTopicQuestions(ch, topics[quizState.stepIndex]);
+        const firstUnans = nextQs.findIndex((item) => !sp[item.id]);
+        quizState.stepQIndex = firstUnans >= 0 ? firstUnans : 0;
+        quizState.stepPendingMulti = new Set();
+        renderMicroPane(subj, ch);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
+    const nextStepBtn = document.getElementById("btn-next-step");
+    if (nextStepBtn) nextStepBtn.addEventListener("click", goNextTopic);
+    const nextTopicNavBtn = document.getElementById("btn-step-go-next-topic");
+    if (nextTopicNavBtn) nextTopicNavBtn.addEventListener("click", goNextTopic);
+
+    const retryWrongStep = document.getElementById("btn-step-retry-wrong");
+    if (retryWrongStep) {
+      retryWrongStep.addEventListener("click", () => {
+        stepWrong.forEach((item) => delete sp[item.id]);
+        saveJson(STORAGE_KEY, progress);
+        refreshSidebarStats(subj.id);
+        const firstIdx = stepQs.findIndex((item) => !sp[item.id]);
+        quizState.stepQIndex = firstIdx >= 0 ? firstIdx : 0;
+        quizState.stepPendingMulti = new Set();
+        updateChapterWorkspace(subj, ch, false);
+      });
+    }
+
+    const finToFc = document.getElementById("btn-finish-chapter-steps");
+    if (finToFc) {
+      finToFc.addEventListener("click", () => {
+        quizState.viewTab = "flashcard";
+        updateChapterWorkspace(subj, ch, false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const goFullQuiz = document.getElementById("btn-step-go-quiz");
+    if (goFullQuiz) {
+      goFullQuiz.addEventListener("click", () => {
+        quizState.viewTab = "quiz";
+        updateChapterWorkspace(subj, ch, false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     }
   }
 
+  /* ========================================================================
+     MODE 2: LẬT THẺ NHANH (Active Recall Flashcards)
+     ======================================================================== */
+  function handleFlashcardAction(subj, ch, remembered) {
+    if (!quizState.fcDeck.length) return;
+    const current = quizState.fcDeck.shift();
+    if (remembered) {
+      quizState.fcMastered.add(current.id);
+    } else {
+      const insertAt = Math.min(3, quizState.fcDeck.length);
+      quizState.fcDeck.splice(insertAt, 0, current);
+    }
+    quizState.fcFlipped = false;
+    renderFlashcardPane(subj, ch);
+  }
+
+  function renderFlashcardPane(subj, ch) {
+    const pane = document.getElementById("flashcard-pane");
+    const gocCount = ch.questions.filter((q) => q.goc).length;
+    const mastered = quizState.fcMastered.size;
+    const total = quizState.fcTotal || ch.questions.length;
+    const pct = total ? Math.round((mastered / total) * 100) : 0;
+
+    if (!quizState.fcDeck.length) {
+      pane.innerHTML = `
+        <div class="fc-shell">
+          <div class="step-done-banner">
+            <div>
+              <h3>Đã thuộc toàn bộ ${mastered}/${total} thẻ!</h3>
+              <p>Bạn có thể trộn lại bộ thẻ để ôn nhanh lần nữa hoặc chuyển sang Luyện cả chương.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="fc-restart">Trộn &amp; Học lại từ đầu</button>
+              <button type="button" class="btn" id="fc-to-quiz">Sang Luyện cả chương →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("fc-restart").addEventListener("click", () => {
+        resetFlashcardDeck(ch, quizState.fcFilter, true);
+        renderFlashcardPane(subj, ch);
+      });
+      document.getElementById("fc-to-quiz").addEventListener("click", () => {
+        quizState.viewTab = "quiz";
+        updateChapterWorkspace(subj, ch, false);
+      });
+      return;
+    }
+
+    const q = quizState.fcDeck[0];
+    const correctTexts = q.options
+      .filter((o) => q.dapAn.includes(o.key))
+      .map((o) => `${o.key}. ${o.text}`);
+
+    pane.innerHTML = `
+      <div class="fc-shell">
+        <div class="fc-topbar">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill ${quizState.fcFilter === "all" ? "active" : ""}" data-fc-filter="all">Tất cả (${ch.questions.length})</button>
+            ${
+              gocCount > 0 && gocCount < ch.questions.length
+                ? `<button type="button" class="filter-pill ${quizState.fcFilter === "goc" ? "active" : ""}" data-fc-filter="goc">Câu gốc (${gocCount})</button>`
+                : ""
+            }
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="quiz-counter">Đã thuộc ${mastered}/${total} · Còn ${quizState.fcDeck.length}</span>
+            <button type="button" class="btn btn-sm" id="fc-shuffle">Trộn thẻ</button>
+          </div>
+        </div>
+
+        <div class="progress-track"><div class="progress-fill ${pct === 100 ? "done" : ""}" style="width:${pct}%"></div></div>
+
+        <button type="button" class="flashcard ${quizState.fcFlipped ? "is-back" : ""}" id="fc-card-btn" aria-pressed="${quizState.fcFlipped ? "true" : "false"}">
+          <div class="fc-side-label">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="badge ${quizState.fcFlipped ? "badge-ok" : "badge-goc"}">${quizState.fcFlipped ? "Mặt sau · Đáp án" : "Mặt trước · Câu hỏi"}</span>
+              <span class="badge">${esc(q.qLabel)}</span>
+              ${q.goc ? `<span class="badge badge-goc">★ Câu gốc</span>` : ""}
+            </div>
+            <span style="font-size:12px;color:var(--muted);">${esc(q.nguon)}</span>
+          </div>
+
+          ${
+            !quizState.fcFlipped
+              ? `<div class="fc-prompt">${highlightText(q.cauHoi, subj.id, q.id)}</div>`
+              : `
+                <div style="display:grid;gap:14px;">
+                  <div style="font-size:14px;color:var(--muted);white-space:pre-line;">${highlightText(q.cauHoi, subj.id, q.id)}</div>
+                  <div class="fc-answer-box">
+                    <div class="fc-answer-key">Đáp án đúng (${esc(q.dapAn.join(", "))})</div>
+                    <div class="fc-answer-text">${correctTexts.map((t) => esc(t)).join("<br>")}</div>
+                  </div>
+                  ${q.giaiThich ? `<div class="fc-explain"><strong>Giải thích:</strong> ${highlightText(q.giaiThich, subj.id, q.id)}</div>` : ""}
+                </div>
+              `
+          }
+
+          <div class="fc-hint">
+            <span>${quizState.fcFlipped ? "Bấm vào thẻ (hoặc Space) để xem lại câu hỏi" : "Bấm vào thẻ (hoặc nhấn phím Space) để lật đáp án"}</span>
+            <span style="font-family:var(--mono);font-size:11.5px;">Space</span>
+          </div>
+        </button>
+
+        <div class="fc-actions">
+          <button type="button" class="btn btn-warn-soft" id="fc-again">Chưa nhớ — hỏi lại sau</button>
+          <button type="button" class="btn btn-ok" id="fc-got-it">Đã thuộc ✓</button>
+        </div>
+      </div>
+    `;
+
+    renderMath(pane);
+
+    document.getElementById("fc-card-btn").addEventListener("click", () => {
+      quizState.fcFlipped = !quizState.fcFlipped;
+      renderFlashcardPane(subj, ch);
+    });
+
+    document.getElementById("fc-again").addEventListener("click", () => handleFlashcardAction(subj, ch, false));
+    document.getElementById("fc-got-it").addEventListener("click", () => handleFlashcardAction(subj, ch, true));
+
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      resetFlashcardDeck(ch, quizState.fcFilter, true);
+      renderFlashcardPane(subj, ch);
+    });
+
+    pane.querySelectorAll("[data-fc-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        resetFlashcardDeck(ch, btn.dataset.fcFilter, false);
+        renderFlashcardPane(subj, ch);
+      });
+    });
+  }
+
+  /* ========================================================================
+     MODE 3: TOÀN BỘ SƠ ĐỒ & GHI CHÚ (Full Overview / Cheat Sheet)
+     ======================================================================== */
   function renderLessonPane(subj, ch) {
     const pane = document.getElementById("lesson-pane");
     const sp = getSubjProgress(subj.id);
@@ -1064,10 +1954,8 @@
 
     let lessonContentHtml;
     if (Array.isArray(lesson.blocks) && lesson.blocks.length) {
-      // New template path: ordered lesson blocks.
       lessonContentHtml = renderLessonBlocks(lesson.blocks, ch, sp);
     } else {
-      // Legacy path: diagrams grid + topic grid (or summary) + comparison table.
       const diagramsHtml = (lesson.diagrams || []).length
         ? `<div class="diagram-grid">${lesson.diagrams.map((d) => diagramCardHtml(d, ch, sp)).join("")}</div>`
         : "";
@@ -1093,7 +1981,6 @@
       lessonContentHtml = diagramsHtml + topicsHtml + tableHtml;
     }
 
-    // Personal chapter note (saved in localStorage)
     const noteKey = `ch_${subj.id}_${ch.id}`;
     const savedNote = userNotes[noteKey] || "";
 
@@ -1103,7 +1990,7 @@
       <div class="note-box">
         <div class="note-head">
           <span>${ICONS.pen} Ghi chú cá nhân (${esc(ch.code)})</span>
-          <span id="ch-note-status" style="font-weight:500;font-size:12px;opacity:0.8;">${savedNote ? "Đã lưu trên trình duyệt" : "Tự động lưu khi gõ"}</span>
+          <span id="ch-note-status" style="font-weight:500;font-size:12px;opacity:0.85;">${savedNote ? "Đã lưu trên trình duyệt" : "Tự động lưu khi gõ"}</span>
         </div>
         <textarea class="note-textarea" id="ch-note-input" placeholder="Ghi lại mẹo nhớ riêng, từ khóa hay nhầm hoặc câu cần xem lại của chương này...">${esc(savedNote)}</textarea>
       </div>
@@ -1119,8 +2006,8 @@
 
     renderMath(pane);
     renderMermaidIn(pane);
+    bindDiagramZoomButtons(pane);
 
-    // Bind Q chip click -> jump directly to that question in Quiz!
     pane.querySelectorAll("[data-jump-q]").forEach((chip) => {
       chip.addEventListener("click", () => {
         const label = chip.dataset.jumpQ;
@@ -1136,7 +2023,6 @@
       });
     });
 
-    // Bind "Luyện mục này" -> filter quiz to that topic's qRefs!
     pane.querySelectorAll("[data-practice-topic]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const tid = btn.dataset.practiceTopic;
@@ -1156,7 +2042,6 @@
       });
     });
 
-    // Bind personal note auto-save
     const noteInput = document.getElementById("ch-note-input");
     if (noteInput) {
       noteInput.addEventListener("input", () => {
@@ -1177,16 +2062,15 @@
     }
   }
 
-  function findMatchingTopic(ch, qLabel) {
-    return lessonTopics(ch).find((t) => (t.qRefs || []).includes(qLabel)) || null;
-  }
-
+  /* ========================================================================
+     MODE 4: LUYỆN CẢ CHƯƠNG (Full 1-by-1 Quiz + Filters + Highlights)
+     ======================================================================== */
   function renderQuizPane(subj, ch) {
     const pane = document.getElementById("quiz-pane");
     const sp = getSubjProgress(subj.id);
 
-    if (quizState.showResult) {
-      const list = quizState.queue;
+    if (quizState.showResult || !quizState.queue.length) {
+      const list = quizState.queue.length ? quizState.queue : ch.questions;
       const rightList = list.filter((q) => sp[q.id] && sp[q.id].correct);
       const wrongList = list.filter((q) => !sp[q.id] || !sp[q.id].correct);
 
@@ -1237,6 +2121,7 @@
         retryWrongBtn.addEventListener("click", () => {
           wrongList.forEach((q) => delete sp[q.id]);
           saveJson(STORAGE_KEY, progress);
+          refreshSidebarStats(subj.id);
           quizState.mode = "wrong";
           quizState.queue = wrongList;
           quizState.index = 0;
@@ -1249,6 +2134,7 @@
       document.getElementById("btn-retry-all").addEventListener("click", () => {
         ch.questions.forEach((q) => delete sp[q.id]);
         saveJson(STORAGE_KEY, progress);
+        refreshSidebarStats(subj.id);
         quizState.mode = "all";
         quizState.topicTitle = "";
         quizState.queue = ch.questions.slice();
@@ -1260,6 +2146,7 @@
       return;
     }
 
+    if (quizState.index >= quizState.queue.length) quizState.index = 0;
     const total = quizState.queue.length;
     const q = quizState.queue[quizState.index];
     const rec = sp[q.id];
@@ -1270,12 +2157,18 @@
     const savedQNote = userNotes[qNoteKey] || "";
 
     const gocList = ch.questions.filter((x) => x.goc);
+    const todoList = ch.questions.filter((x) => !sp[x.id] || !sp[x.id].correct);
 
     pane.innerHTML = `
       <section class="box">
         <div class="quiz-filter-bar">
           <div class="filter-pills">
             <button type="button" class="filter-pill ${quizState.mode === "all" ? "active" : ""}" data-filter="all">Tất cả (${ch.questions.length})</button>
+            ${
+              todoList.length > 0 && todoList.length < ch.questions.length
+                ? `<button type="button" class="filter-pill ${quizState.mode === "todo" ? "active" : ""}" data-filter="todo">Chưa đúng (${todoList.length})</button>`
+                : ""
+            }
             ${
               gocList.length > 0 && gocList.length < ch.questions.length
                 ? `<button type="button" class="filter-pill ${quizState.mode === "goc" ? "active" : ""}" data-filter="goc">Câu gốc (${gocList.length})</button>`
@@ -1291,6 +2184,24 @@
         </div>
 
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+        ${
+          ch.quizOnly
+            ? `<div class="q-chip-row" style="margin:12px 0 6px;">${quizState.queue
+                .map((item, idx) => {
+                  const r = sp[item.id];
+                  let cls = "q-chip";
+                  let mark = "";
+                  if (r) {
+                    cls += r.correct ? " is-ok" : " is-err";
+                    mark = r.correct ? " ✓" : " ✗";
+                  }
+                  const activeStyle = idx === quizState.index ? "box-shadow:inset 0 0 0 1.5px var(--ink);" : "";
+                  return `<button type="button" class="${cls}" style="${activeStyle}" data-quiz-jump="${idx}">${esc(item.qLabel)}${mark}</button>`;
+                })
+                .join("")}</div>`
+            : ""
+        }
 
         <div class="quiz-tags">
           ${q.goc ? `<span class="badge badge-goc">★ Câu gốc đề thi</span>` : ""}
@@ -1330,16 +2241,16 @@
             : ""
         }
 
-        <p class="quiz-question" id="quiz-question-text">${highlightText(q.cauHoi, subj.id, q.id)}</p>
+        <p class="quiz-question" id="quiz-question-text" data-hl-target>${highlightText(q.cauHoi, subj.id, q.id)}</p>
 
         <div class="hl-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="btn-add-hl">${ICONS.marker} Thêm highlight phần đang chọn</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-act="add-hl">${ICONS.marker} Thêm highlight phần đang chọn</button>
           ${
             qHighlights(subj.id, q.id).length
-              ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-clear-hl">Bỏ tô câu này (${qHighlights(subj.id, q.id).length})</button>`
+              ? `<button type="button" class="btn btn-ghost btn-sm" data-act="clear-hl">Bỏ tô câu này (${qHighlights(subj.id, q.id).length})</button>`
               : ""
           }
-          <span class="hl-actions-hint" id="hl-hint"></span>
+          <span class="hl-actions-hint" data-hl-hint></span>
         </div>
 
         <div class="option-list">
@@ -1396,52 +2307,30 @@
     `;
 
     renderMath(pane);
+    bindQuestionHighlightEvents(pane, subj, q, () => renderQuizPane(subj, ch));
 
-    // Highlight cá nhân: thêm theo vùng bôi đen, bấm đoạn đỏ để bỏ.
-    const addHlBtn = document.getElementById("btn-add-hl");
-    if (addHlBtn) {
-      // Giữ vùng bôi đen: không để nút cướp focus làm mất selection khi bấm.
-      addHlBtn.addEventListener("mousedown", (e) => e.preventDefault());
-      addHlBtn.addEventListener("click", () => {
-        const qText = document.getElementById("quiz-question-text");
-        const picked = getSelectionWithin(qText);
-        const hint = document.getElementById("hl-hint");
-        if (!picked) {
-          if (hint) hint.textContent = "Hãy bôi đen một đoạn chữ trong câu hỏi trước đã.";
-          return;
-        }
-        const arr = qHighlights(subj.id, q.id).slice();
-        if (!arr.includes(picked)) arr.push(picked);
-        setQHighlights(subj.id, q.id, arr);
-        if (window.getSelection) window.getSelection().removeAllRanges();
-        updateHlButton();
-        renderQuizPane(subj, ch);
-      });
-    }
-    const clearHlBtn = document.getElementById("btn-clear-hl");
-    if (clearHlBtn) {
-      clearHlBtn.addEventListener("click", () => {
-        setQHighlights(subj.id, q.id, []);
-        updateHlButton();
-        renderQuizPane(subj, ch);
-      });
-    }
-    pane.querySelectorAll("mark.hl-user").forEach((mk) => {
-      mk.addEventListener("click", () => {
-        const t = mk.textContent.replace(/\s+/g, " ").trim();
-        setQHighlights(subj.id, q.id, qHighlights(subj.id, q.id).filter((x) => x !== t));
-        updateHlButton();
+    pane.querySelectorAll("[data-quiz-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        quizState.index = Number(btn.dataset.quizJump);
+        quizState.showRelatedNote = false;
+        quizState.showQuestionNote = false;
+        quizState.pendingMulti = new Set();
         renderQuizPane(subj, ch);
       });
     });
 
-    // Filter pills
     pane.querySelectorAll("[data-filter]").forEach((fBtn) => {
       fBtn.addEventListener("click", () => {
         const f = fBtn.dataset.filter;
         quizState.mode = f;
         quizState.topicTitle = "";
-        quizState.queue = f === "goc" ? gocList : ch.questions.slice();
+        if (f === "goc") quizState.queue = gocList;
+        else if (f === "todo") {
+          // Clear wrong entries only on explicit retry; here show unanswered + wrong
+          quizState.queue = todoList.slice();
+        } else {
+          quizState.queue = ch.questions.slice();
+        }
         quizState.index = 0;
         quizState.showResult = false;
         quizState.pendingMulti = new Set();
@@ -1449,7 +2338,6 @@
       });
     });
 
-    // Related topic note button (in Split View, also scrolls/flashes the topic card!)
     const relBtn = document.getElementById("btn-toggle-rel-note");
     if (relBtn && matchedTopic) {
       relBtn.addEventListener("click", () => {
@@ -1467,7 +2355,6 @@
       });
     }
 
-    // Per-question personal note
     const qNoteBtn = document.getElementById("btn-toggle-q-note");
     if (qNoteBtn) {
       qNoteBtn.addEventListener("click", () => {
@@ -1496,8 +2383,7 @@
             else quizState.pendingMulti.add(key);
             renderQuizPane(subj, ch);
           } else {
-            sp[q.id] = { selected: [key], correct: sameSet([key], q.dapAn) };
-            saveJson(STORAGE_KEY, progress);
+            recordAnswer(subj.id, q, [key]);
             updateChapterWorkspace(subj, ch, false);
           }
         });
@@ -1507,9 +2393,8 @@
       if (confirmMulti) {
         confirmMulti.addEventListener("click", () => {
           const sel = [...quizState.pendingMulti].sort();
-          sp[q.id] = { selected: sel, correct: sameSet(sel, q.dapAn) };
           quizState.pendingMulti = new Set();
-          saveJson(STORAGE_KEY, progress);
+          recordAnswer(subj.id, q, sel);
           updateChapterWorkspace(subj, ch, false);
         });
       }
@@ -1560,6 +2445,8 @@
   function renderExam(subjectId) {
     const subj = COURSE_DATA.byId[subjectId];
     if (!subj) return renderHome();
+    activeChapterCtx = null;
+    setActiveSubjectTheme(subj.id);
 
     if (!examState.data || examState.subjectId !== subj.id) {
       startNewExam(subj);
@@ -1653,7 +2540,7 @@
           <div>
             <div style="font-size:13px;color:var(--muted);">Kết quả Phần I — Trắc nghiệm</div>
             <div class="result-score">${totalRight}/${total} câu đúng</div>
-            <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">Câu gốc trong đề thật: <strong>${gocRight}/${gocTotal}</strong></div>
+            ${gocTotal > 0 ? `<div style="font-size:13.5px;color:var(--muted);margin-top:4px;">Câu gốc trong đề thật: <strong>${gocRight}/${gocTotal}</strong></div>` : ""}
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="btn-new-exam">Thi lại đề mới</button>
@@ -1819,6 +2706,31 @@
   }
 
   /* ========================================================================
+     GLOBAL KEYBOARD SHORTCUTS (Flashcard Space / Arrows — safe when typing)
+     ======================================================================== */
+  document.addEventListener("keydown", (e) => {
+    if (!activeChapterCtx) return;
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag && /^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    const dialog = document.getElementById("diagram-modal");
+    if (dialog && dialog.open) return;
+
+    if (!quizState.splitView && quizState.viewTab === "flashcard" && quizState.fcDeck.length > 0) {
+      if (e.code === "Space") {
+        e.preventDefault();
+        quizState.fcFlipped = !quizState.fcFlipped;
+        renderFlashcardPane(activeChapterCtx.subj, activeChapterCtx.ch);
+      } else if (quizState.fcFlipped && e.key === "ArrowLeft") {
+        e.preventDefault();
+        handleFlashcardAction(activeChapterCtx.subj, activeChapterCtx.ch, false);
+      } else if (quizState.fcFlipped && e.key === "ArrowRight") {
+        e.preventDefault();
+        handleFlashcardAction(activeChapterCtx.subj, activeChapterCtx.ch, true);
+      }
+    }
+  });
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   function renderCurrentRoute() {
@@ -1831,7 +2743,10 @@
   }
 
   window.addEventListener("hashchange", renderCurrentRoute);
-  window.addEventListener("DOMContentLoaded", renderCurrentRoute);
+  window.addEventListener("DOMContentLoaded", () => {
+    initDiagramModal();
+    renderCurrentRoute();
+  });
   window.addEventListener("load", () => {
     renderMath(document.getElementById("app"));
     renderMermaidIn(document.getElementById("app"));

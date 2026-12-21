@@ -16,5 +16,14 @@
     "chapterCount": 5,
     "totalQuestions": 191,
     "totalGoc": 145
+  },
+  {
+    "id": "iot",
+    "code": "IOT",
+    "name": "Internet of Things (IoT)",
+    "subtitle": "6 chương bám sát slide PDF · 121 câu trắc nghiệm tiếng Việt · 12 sơ đồ Mermaid",
+    "chapterCount": 6,
+    "totalQuestions": 121,
+    "totalGoc": 0
   }
 ]
