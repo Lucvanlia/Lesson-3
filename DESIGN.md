@@ -6,9 +6,8 @@
 
 ## 1. Visual Theme & Atmosphere
 
-- **Mode:** Light-only (`color-scheme: light`). No dark mode toggle.
-- **Atmosphere:** *Soft Sky & Sage* — cool, airy mist-blue page canvas (`#F2F6FA` → `#F3F7F5`) that reduces eye strain while making crisp white study cards and color-coded sections stand out immediately.
-- **Zero Pink Cast:** All neutral surfaces lean cool sky-blue/slate (`#F2F6FA`, `#E7EEF5`, `#D5E2EE`); warm accents stay cleanly golden amber (`#D97706` / `#FEF4DF`), never pink or magenta.
+- **Light Mode (Default):** *Soft Sky & Sage* (`color-scheme: light`) — cool, airy mist-blue page canvas (`#F2F6FA` → `#F3F7F5`) with vivid per-subject accents, zero pink cast.
+- **Dark Mode (Switch in Topbar):** *True Pitch Black* (`[data-theme="dark"]`, `color-scheme: dark`, persisted in `ontap_theme_v1`) — pure neutral OLED black `#000000` canvas, `#0D0D0D` obsidian cards, `#141414` inset surfaces, `#262626` neutral borders (strictly zero dark-blue/navy tint), crisp `#F5F5F5` ink, and pure-black Mermaid diagrams.
 
 ---
 

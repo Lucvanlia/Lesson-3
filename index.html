@@ -4,9 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f6fa">
+  <script>
+    try {
+      if (localStorage.getItem("ontap_theme_v1") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+        document.querySelector('meta[name="color-scheme"]').content = "dark";
+        document.querySelector('meta[name="theme-color"]').content = "#000000";
+      }
+    } catch (e) {}
+  </script>
   <title>Ôn Tập Học Phần — Học từng chặng &amp; Luyện trắc nghiệm</title>
   <meta name="description" content="Khóa học ôn tập cuối kỳ: học từng chặng kiến thức, sơ đồ UML/Mermaid phóng to, lật thẻ ghi nhớ nhanh và luyện trắc nghiệm + tự luận KaTeX.">
-  <meta name="theme-color" content="#f2f6fa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -31,6 +40,13 @@
         </a>
         <nav id="breadcrumb" class="breadcrumb" aria-label="Đường dẫn"></nav>
       </div>
+
+      <button type="button" id="btn-theme-switch" class="theme-switch" role="switch" aria-checked="false" aria-label="Chuyển chế độ tối nền đen">
+        <span class="theme-switch-label">Dark</span>
+        <span class="theme-switch-track" aria-hidden="true">
+          <span class="theme-switch-thumb"></span>
+        </span>
+      </button>
     </div>
   </header>
 

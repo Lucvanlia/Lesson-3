@@ -112,8 +112,45 @@
   }
 
   /* ------------------------------------------------------------------
-     SUBJECT COLOR THEME (Light-only Soft Sky & Sage)
+     DARK MODE SWITCH (Light Soft Sky & Sage <-> True Pitch Black #000)
      ------------------------------------------------------------------ */
+  const THEME_KEY = "ontap_theme_v1";
+
+  function isDarkTheme() {
+    return document.documentElement.dataset.theme === "dark";
+  }
+
+  function applyTheme(dark, persist) {
+    if (dark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+
+    const csMeta = document.querySelector('meta[name="color-scheme"]');
+    if (csMeta) csMeta.content = dark ? "dark" : "light";
+    const tcMeta = document.querySelector('meta[name="theme-color"]');
+    if (tcMeta) tcMeta.content = dark ? "#000000" : "#f2f6fa";
+
+    const sw = document.getElementById("btn-theme-switch");
+    if (sw) sw.setAttribute("aria-checked", dark ? "true" : "false");
+
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+      } catch {}
+    }
+    reRenderVisibleMermaid();
+  }
+
+  function initThemeSwitch() {
+    const sw = document.getElementById("btn-theme-switch");
+    if (sw) {
+      sw.setAttribute("aria-checked", isDarkTheme() ? "true" : "false");
+      sw.addEventListener("click", () => applyTheme(!isDarkTheme(), true));
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === THEME_KEY) applyTheme(e.newValue === "dark", false);
+    });
+  }
+
   function setActiveSubjectTheme(subjectId) {
     if (subjectId) document.body.dataset.subject = subjectId;
     else delete document.body.dataset.subject;
@@ -421,40 +458,79 @@
     }
   }
 
-  let mermaidReady = false;
+  let mermaidRenderedMode = "";
   async function renderMermaidIn(container) {
     if (!window.mermaid || !container) return;
-    if (!mermaidReady) {
+    const mode = isDarkTheme() ? "dark" : "light";
+    if (mermaidRenderedMode !== mode) {
+      mermaidRenderedMode = mode;
       window.mermaid.initialize({
         startOnLoad: false,
         securityLevel: "loose",
         theme: "base",
-        themeVariables: {
-          background: "#f8fbfe",
-          primaryColor: "#e6f0ff",
-          primaryTextColor: "#0f223a",
-          primaryBorderColor: "#3b82f6",
-          lineColor: "#475569",
-          secondaryColor: "#e3f7f2",
-          tertiaryColor: "#fef4df",
-          clusterBkg: "#f2f6fa",
-          clusterBorder: "#9ac2fa",
-          edgeLabelBackground: "#ffffff",
-          fontFamily: "Inter, system-ui, sans-serif",
-          fontSize: "13px",
-        },
+        themeVariables:
+          mode === "dark"
+            ? {
+                background: "#080808",
+                primaryColor: "#141414",
+                primaryTextColor: "#f5f5f5",
+                primaryBorderColor: "#525252",
+                lineColor: "#a3a3a3",
+                secondaryColor: "#1a1a1a",
+                tertiaryColor: "#0d0d0d",
+                clusterBkg: "#0d0d0d",
+                clusterBorder: "#3a3a3a",
+                edgeLabelBackground: "#0d0d0d",
+                actorBkg: "#141414",
+                actorBorder: "#525252",
+                actorTextColor: "#f5f5f5",
+                signalColor: "#d4d4d4",
+                signalTextColor: "#f5f5f5",
+                fontFamily: "Inter, system-ui, sans-serif",
+                fontSize: "13px",
+              }
+            : {
+                background: "#f8fbfe",
+                primaryColor: "#e6f0ff",
+                primaryTextColor: "#0f223a",
+                primaryBorderColor: "#3b82f6",
+                lineColor: "#475569",
+                secondaryColor: "#e3f7f2",
+                tertiaryColor: "#fef4df",
+                clusterBkg: "#f2f6fa",
+                clusterBorder: "#9ac2fa",
+                edgeLabelBackground: "#ffffff",
+                fontFamily: "Inter, system-ui, sans-serif",
+                fontSize: "13px",
+              },
       });
-      mermaidReady = true;
     }
     const nodes = Array.from(container.querySelectorAll(".mermaid:not([data-processed])")).filter(
       (n) => n.offsetParent !== null
     );
     if (!nodes.length) return;
+    nodes.forEach((n) => {
+      if (!n.dataset.mermaidSrc) n.dataset.mermaidSrc = n.textContent;
+    });
     try {
       await window.mermaid.run({ nodes });
     } catch (err) {
       console.warn("Mermaid render warning:", err);
     }
+  }
+
+  function reRenderVisibleMermaid() {
+    if (!window.mermaid) return;
+    const app = document.getElementById("app");
+    if (!app) return;
+    app.querySelectorAll(".mermaid[data-processed]").forEach((n) => {
+      if (n.dataset.mermaidSrc) {
+        n.removeAttribute("data-processed");
+        n.textContent = n.dataset.mermaidSrc;
+      }
+    });
+    mermaidRenderedMode = "";
+    renderMermaidIn(app);
   }
 
   /* ========================================================================
@@ -2764,6 +2840,7 @@
 
   window.addEventListener("hashchange", renderCurrentRoute);
   window.addEventListener("DOMContentLoaded", () => {
+    initThemeSwitch();
     initDiagramModal();
     renderCurrentRoute();
   });
