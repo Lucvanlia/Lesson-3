@@ -94,6 +94,14 @@ Mỗi chương trong `subjects-meta.json` có `lesson`. Cách **mới, ưu tiên
 - **Đồng bộ đa thiết bị:** panel **"Sao lưu highlight"** (nút ở thanh công cụ chương) cho **Xuất file JSON** và **Nhập file JSON** (nhập = hợp nhất, bản nhập ghi đè theo từng câu) → mở web trên điện thoại, nhập file để "mang" highlight theo.
 - Trường `keywords` cũ trong `subjects-meta.json` (nếu còn) **không còn dùng** cho tô tự động nữa — có thể bỏ qua.
 
+## 6b. Thiết lập lượt luyện & giao diện
+
+- **Thiết lập** (đầu phần luyện, mọi môn): số câu mỗi lượt, đảo câu, đảo đáp án; lưu ở `ontap_drill_settings_v1` = `{ size: số | "all", shuffleQ, shuffleOpt }`. Mọi lượt mới phải tạo qua `startDrill()`; mở đúng một câu thì dùng `openQuestion()`. Thứ tự lấy câu: chưa làm → sai → đã đúng.
+- Câu làm lại nằm trong `quizState.redo`: trong phần luyện đọc kết quả bằng `quizRec()`, đừng đọc thẳng `sp[q.id]`.
+- **Đảo đáp án chỉ đổi chữ cái hiển thị** (`optLabel()`); chấm điểm và dữ liệu lưu dùng khóa gốc. Câu có lựa chọn/giải thích nhắc chữ cái ("Cả A và B", "(D)") tự động không đảo (`canShuffleOptions()`). Khi viết câu mới, nên nhắc nội dung đáp án thay vì chữ cái.
+- **Giao diện sáng/tối**: `ontap_theme_v1` = `"system"` (mặc định) | `"light"` | `"dark"`. Script đầu `index.html` và `readThemePref()` phải hiểu giống nhau.
+- **Điện thoại (≤ 640px)**: `.quiz-nav` dính đáy; vùng bấm chính ≥ 44px; ô nhập chữ ≥ 16px.
+
 ## 7. Khi sửa `app.js` / `style.css`
 - Giữ **tương thích ngược**: đừng xóa nhánh render legacy (chương cũ còn dùng `lesson.topics`/`diagrams`/`summary`/`table`).
 - Thêm loại khối mới: viết nhánh trong `renderBlock()`, thêm CSS vào mục "LESSON BLOCK SYSTEM", cập nhật bảng ở mục 4 của file này.

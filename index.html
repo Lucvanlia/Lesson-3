@@ -2,12 +2,13 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f2f6fa">
   <script>
     try {
-      if (localStorage.getItem("ontap_theme_v1") === "dark") {
+      var pref = localStorage.getItem("ontap_theme_v1");
+      if (pref === "dark" || (pref !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
         document.documentElement.dataset.theme = "dark";
         document.querySelector('meta[name="color-scheme"]').content = "dark";
         document.querySelector('meta[name="theme-color"]').content = "#000000";
@@ -41,11 +42,8 @@
         <nav id="breadcrumb" class="breadcrumb" aria-label="Đường dẫn"></nav>
       </div>
 
-      <button type="button" id="btn-theme-switch" class="theme-switch" role="switch" aria-checked="false" aria-label="Chuyển chế độ tối nền đen">
-        <span class="theme-switch-label">Dark</span>
-        <span class="theme-switch-track" aria-hidden="true">
-          <span class="theme-switch-thumb"></span>
-        </span>
+      <button type="button" id="btn-theme-switch" class="theme-switch" aria-label="Đổi giao diện sáng, tối hoặc theo hệ thống">
+        <span class="theme-switch-label">Hệ thống</span>
       </button>
     </div>
   </header>

@@ -11,6 +11,7 @@
   const STORAGE_KEY = "ontap_course_progress_v2";
   const NOTES_KEY = "ontap_personal_notes_v1";
   const HL_KEY = "ontap_highlights_v2";
+  const DRILL_KEY = "ontap_drill_settings_v1";
   const COURSE_DATA = window.COURSE_DATA || { subjects: [], byId: {} };
   const ENGINE = window.ESSAY_ENGINE;
 
@@ -33,6 +34,10 @@
     layers: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
     cards: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 2h8"/><path d="M9 12h6"/></svg>`,
     zoom: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`,
+    sliders: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11"/><path d="M20 7h1"/><circle cx="17" cy="7" r="3"/><path d="M3 17h1"/><path d="M10 17h11"/><circle cx="7" cy="17" r="3"/></svg>`,
+    monitor: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>`,
+    sun: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1 1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/></svg>`,
+    moon: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`,
     flame: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
   };
 
@@ -80,6 +85,10 @@
     showRelatedNote: false,
     showQuestionNote: false,
     pendingMulti: new Set(),
+    redo: new Set(), // câu đã làm từ trước, phải trả lời lại trong lượt này
+    optOrder: {}, // { [questionId]: [khóa gốc theo thứ tự hiển thị] }
+    drillOpen: false,
+    drillDraft: null,
     // Live correct streak
     streak: 0,
   };
@@ -120,7 +129,43 @@
     return document.documentElement.dataset.theme === "dark";
   }
 
-  function applyTheme(dark, persist) {
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const THEME_MODES = {
+    system: { label: "Hệ thống", icon: "monitor", next: "light" },
+    light: { label: "Sáng", icon: "sun", next: "dark" },
+    dark: { label: "Tối", icon: "moon", next: "system" },
+  };
+  let themePref = "system";
+
+  function readThemePref() {
+    try {
+      const v = localStorage.getItem(THEME_KEY);
+      return v === "dark" || v === "light" ? v : "system";
+    } catch {
+      return "system";
+    }
+  }
+
+  function setThemePref(pref, persist) {
+    themePref = pref;
+    const mode = THEME_MODES[pref];
+    const sw = document.getElementById("btn-theme-switch");
+    if (sw) {
+      sw.innerHTML = `${ICONS[mode.icon]}<span class="theme-switch-label">${mode.label}</span>`;
+      const text = `Giao diện: ${mode.label}. Bấm để chuyển sang ${THEME_MODES[mode.next].label}`;
+      sw.setAttribute("aria-label", text);
+      sw.title = text;
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, pref);
+      } catch {}
+    }
+    applyTheme(pref === "system" ? systemDark.matches : pref === "dark");
+  }
+
+  function applyTheme(dark) {
+    const changed = dark !== isDarkTheme();
     if (dark) document.documentElement.dataset.theme = "dark";
     else delete document.documentElement.dataset.theme;
 
@@ -128,26 +173,18 @@
     if (csMeta) csMeta.content = dark ? "dark" : "light";
     const tcMeta = document.querySelector('meta[name="theme-color"]');
     if (tcMeta) tcMeta.content = dark ? "#000000" : "#f2f6fa";
-
-    const sw = document.getElementById("btn-theme-switch");
-    if (sw) sw.setAttribute("aria-checked", dark ? "true" : "false");
-
-    if (persist) {
-      try {
-        localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
-      } catch {}
-    }
-    reRenderVisibleMermaid();
+    if (changed) reRenderVisibleMermaid();
   }
 
   function initThemeSwitch() {
     const sw = document.getElementById("btn-theme-switch");
-    if (sw) {
-      sw.setAttribute("aria-checked", isDarkTheme() ? "true" : "false");
-      sw.addEventListener("click", () => applyTheme(!isDarkTheme(), true));
-    }
+    setThemePref(readThemePref(), false);
+    if (sw) sw.addEventListener("click", () => setThemePref(THEME_MODES[themePref].next, true));
+    systemDark.addEventListener("change", () => {
+      if (themePref === "system") setThemePref("system", false);
+    });
     window.addEventListener("storage", (e) => {
-      if (e.key === THEME_KEY) applyTheme(e.newValue === "dark", false);
+      if (e.key === THEME_KEY || e.key === null) setThemePref(readThemePref(), false);
     });
   }
 
@@ -429,6 +466,7 @@
     const sp = getSubjProgress(subjId);
     const isCorrect = sameSet(selectedKeys, q.dapAn);
     sp[q.id] = { selected: selectedKeys, correct: isCorrect };
+    quizState.redo.delete(q.id);
     quizState.streak = isCorrect ? quizState.streak + 1 : 0;
     saveJson(STORAGE_KEY, progress);
     refreshSidebarStats(subjId);
@@ -842,7 +880,7 @@
             <h3 class="card-title">${esc(ch.title)}</h3>
             ${
               ch.simpleDrill
-                ? `<div style="font-size:13px;color:var(--muted);line-height:1.48;">Làm liên tục ${ch.questionCount} câu không ràng buộc — bấm chọn đáp án, xem đúng/sai rồi ấn Next.</div>`
+                ? `<div style="font-size:13px;color:var(--muted);line-height:1.48;">${ch.questionCount} câu đề cương, tự chọn số câu mỗi lượt và đảo câu — bấm đáp án để xem đúng/sai ngay.</div>`
                 : ch.quizOnly
                 ? `<div style="font-size:13px;color:var(--muted);line-height:1.48;">Chỉ gồm ${ch.questionCount} câu hỏi và đáp án gốc để ôn tập trực tiếp.</div>`
                 : ch.lesson && ch.lesson.overview
@@ -1026,6 +1064,14 @@
     return lessonTopics(ch).find((t) => (t.qRefs || []).includes(qLabel)) || null;
   }
 
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
   function resetFlashcardDeck(ch, filterMode, shuffle) {
     quizState.fcFilter = filterMode || "all";
     let pool = ch.questions.slice();
@@ -1034,12 +1080,7 @@
       if (gocOnly.length) pool = gocOnly;
       else quizState.fcFilter = "all";
     }
-    if (shuffle) {
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-    }
+    if (shuffle) shuffleArray(pool);
     quizState.fcDeck = pool;
     quizState.fcTotal = pool.length;
     quizState.fcMastered = new Set();
@@ -1079,15 +1120,9 @@
       resetFlashcardDeck(ch, "all", false);
 
       // Full quiz
-      quizState.mode = "all";
-      quizState.topicTitle = "";
-      quizState.queue = ch.questions.slice();
-      const firstUnanswered = quizState.queue.findIndex((q) => !sp[q.id]);
-      quizState.index = firstUnanswered >= 0 ? firstUnanswered : 0;
-      quizState.showResult = false;
-      quizState.showRelatedNote = false;
-      quizState.showQuestionNote = false;
-      quizState.pendingMulti = new Set();
+      startDrill(subj, ch, "all", { resume: true });
+      quizState.drillDraft = null;
+      quizState.drillOpen = !hasSavedDrillSettings();
     }
   }
 
@@ -1285,7 +1320,7 @@
         <div class="course-main">
           <div class="chapter-banner">
             <h1>${esc(ch.code)}: ${esc(ch.title)}</h1>
-            <p>${esc(ch.simpleDrill ? `Làm liên tục ${ch.questionCount} câu không ràng buộc — chọn đáp án xem đúng/sai rồi bấm Sau.` : ch.quizOnly ? `Chỉ gồm ${ch.questionCount} câu hỏi & đáp án gốc để làm và tra cứu trực tiếp.` : (ch.lesson && ch.lesson.overview) || `${ch.questionCount} câu hỏi ôn tập bám sát giáo trình`)}</p>
+            <p>${esc(ch.simpleDrill ? `Bộ ${ch.questionCount} câu, tự chọn số câu mỗi lượt và đảo câu ở Thiết lập — chọn đáp án xem đúng/sai rồi bấm Sau.` : ch.quizOnly ? `Chỉ gồm ${ch.questionCount} câu hỏi & đáp án gốc để làm và tra cứu trực tiếp.` : (ch.lesson && ch.lesson.overview) || `${ch.questionCount} câu hỏi ôn tập bám sát giáo trình`)}</p>
           </div>
 
           <div id="chapter-toolbar-mount"></div>
@@ -1474,11 +1509,7 @@
     renderMath(pane);
     pane.querySelectorAll("[data-qa-practice]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = ch.questions.findIndex((x) => x.qLabel === btn.dataset.qaPractice);
-        quizState.mode = "all";
-        quizState.queue = ch.questions.slice();
-        quizState.index = idx >= 0 ? idx : 0;
-        quizState.showResult = false;
+        openQuestion(ch, btn.dataset.qaPractice);
         quizState.viewTab = "quiz";
         updateChapterWorkspace(subj, ch, false);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2094,14 +2125,7 @@
 
     pane.querySelectorAll("[data-jump-q]").forEach((chip) => {
       chip.addEventListener("click", () => {
-        const label = chip.dataset.jumpQ;
-        quizState.mode = "all";
-        quizState.topicTitle = "";
-        quizState.queue = ch.questions.slice();
-        const idx = quizState.queue.findIndex((q) => q.qLabel === label);
-        quizState.index = idx >= 0 ? idx : 0;
-        quizState.showResult = false;
-        quizState.pendingMulti = new Set();
+        openQuestion(ch, chip.dataset.jumpQ);
         if (!quizState.splitView) quizState.viewTab = "quiz";
         updateChapterWorkspace(subj, ch, false);
       });
@@ -2115,12 +2139,7 @@
         const set = new Set(topic.qRefs || []);
         const filtered = ch.questions.filter((q) => set.has(q.qLabel));
         if (!filtered.length) return;
-        quizState.mode = "topic";
-        quizState.topicTitle = topic.title;
-        quizState.queue = filtered;
-        quizState.index = 0;
-        quizState.showResult = false;
-        quizState.pendingMulti = new Set();
+        startDrill(subj, ch, "topic", { pool: filtered, topicTitle: topic.title });
         if (!quizState.splitView) quizState.viewTab = "quiz";
         updateChapterWorkspace(subj, ch, false);
       });
@@ -2149,29 +2168,281 @@
   /* ========================================================================
      MODE 4: LUYỆN CẢ CHƯƠNG (Full 1-by-1 Quiz + Filters + Highlights)
      ======================================================================== */
+  /* ------------------------------------------------------------------
+     THIẾT LẬP LƯỢT LUYỆN (số câu mỗi lượt, đảo câu, đảo đáp án)
+     ------------------------------------------------------------------ */
+  const DRILL_PRESETS = [10, 20, 30, 50];
+
+  function loadDrillSettings() {
+    const raw = loadJson(DRILL_KEY) || {};
+    const n = Math.floor(Number(raw.size));
+    return {
+      size: raw.size === "all" ? "all" : n >= 1 ? n : 20,
+      shuffleQ: raw.shuffleQ === true,
+      shuffleOpt: raw.shuffleOpt === true,
+    };
+  }
+
+  function hasSavedDrillSettings() {
+    return Object.keys(loadJson(DRILL_KEY) || {}).length > 0;
+  }
+
+  function drillCount(size, total) {
+    return size === "all" ? total : Math.min(size, total);
+  }
+
+  function drillPool(ch, sp, mode) {
+    if (mode === "goc") return ch.questions.filter((q) => q.goc);
+    if (mode === "todo") return ch.questions.filter((q) => !sp[q.id] || !sp[q.id].correct);
+    return ch.questions.slice();
+  }
+
+  // Lựa chọn / giải thích có nhắc chữ cái đáp án ("Cả A và B", "(D)") thì giữ nguyên vị trí.
+  const OPTION_LETTER_REF =
+    /\([A-F](?![\p{L}\d])|(?:[Đđ]áp án|[Pp]hương án|[Ll]ựa chọn|[Cc]âu|[Ýý]|[Cc]ả) [A-F](?![\p{L}\d])|(?<![\p{L}\d])[A-F] ?(?:và|hoặc|lẫn|,|&|\/) ?[A-F](?![\p{L}\d])|(?:[Đđ]áp án|[Pp]hương án|[Ýý]) (?:ở |bên |kể |nêu )?trên/u;
+
+  function canShuffleOptions(q) {
+    return ![...q.options.map((o) => o.text), q.giaiThich || ""].some((t) => OPTION_LETTER_REF.test(t));
+  }
+
+  function orderedOptions(q) {
+    const order = quizState.optOrder[q.id];
+    return order ? order.map((key) => q.options.find((o) => o.key === key)) : q.options;
+  }
+
+  // Khóa gốc -> chữ cái đang hiển thị (khác nhau khi đáp án bị đảo)
+  function optLabel(q, key) {
+    const order = quizState.optOrder[q.id];
+    const pos = order ? order.indexOf(key) : -1;
+    return pos >= 0 ? q.options[pos].key : key;
+  }
+
+  function optLabels(q, keys) {
+    return keys.map((k) => optLabel(q, k)).sort().join(", ");
+  }
+
+  // Câu nằm trong `redo` được coi là chưa trả lời trong lượt này (tiến độ đã lưu vẫn còn)
+  function quizRec(sp, q) {
+    return quizState.redo.has(q.id) ? null : sp[q.id];
+  }
+
+  function resetQuizView(queue, index) {
+    quizState.queue = queue;
+    quizState.index = index;
+    quizState.showResult = false;
+    quizState.showRelatedNote = false;
+    quizState.showQuestionNote = false;
+    quizState.pendingMulti = new Set();
+  }
+
+  // Tạo một lượt luyện mới. mode: "all" | "todo" | "goc" | "topic" | "wrong"
+  // opts.pool: danh sách câu cố định (topic / wrong) — lấy đủ, chỉ áp dụng đảo.
+  // opts.resume: vào lại chương — hiện cả câu đã làm khi luyện đủ câu theo thứ tự.
+  function startDrill(subj, ch, mode, opts = {}) {
+    const sp = getSubjProgress(subj.id);
+    const cfg = loadDrillSettings();
+    let pool = opts.pool || drillPool(ch, sp, mode);
+    if (!pool.length) {
+      mode = "all";
+      pool = ch.questions.slice();
+    }
+    const count = opts.pool ? pool.length : drillCount(cfg.size, pool.length);
+
+    const groups = [
+      pool.filter((q) => !sp[q.id]),
+      pool.filter((q) => sp[q.id] && !sp[q.id].correct),
+      pool.filter((q) => sp[q.id] && sp[q.id].correct),
+    ];
+    if (cfg.shuffleQ) groups.forEach(shuffleArray);
+    const picked = groups.flat().slice(0, count);
+    let queue;
+    if (cfg.shuffleQ) {
+      queue = shuffleArray(picked);
+    } else {
+      const ids = new Set(picked.map((q) => q.id));
+      queue = pool.filter((q) => ids.has(q.id));
+    }
+
+    const showAnswered =
+      count === pool.length &&
+      !cfg.shuffleQ &&
+      mode !== "todo" &&
+      mode !== "wrong" &&
+      (opts.resume || groups[0].length > 0);
+    quizState.redo = new Set(showAnswered ? [] : queue.filter((q) => sp[q.id]).map((q) => q.id));
+
+    quizState.optOrder = {};
+    if (cfg.shuffleOpt) {
+      queue.filter(canShuffleOptions).forEach((q) => {
+        quizState.optOrder[q.id] = shuffleArray(q.options.map((o) => o.key));
+      });
+    }
+
+    quizState.mode = mode;
+    quizState.topicTitle = opts.topicTitle || "";
+    resetQuizView(queue, Math.max(0, queue.findIndex((q) => !quizRec(sp, q))));
+  }
+
+  // Mở toàn bộ danh sách tại đúng một câu (chip câu hỏi, "Làm câu này")
+  function openQuestion(ch, qLabel) {
+    quizState.mode = "all";
+    quizState.topicTitle = "";
+    quizState.redo = new Set();
+    quizState.optOrder = {};
+    resetQuizView(ch.questions.slice(), Math.max(0, ch.questions.findIndex((q) => q.qLabel === qLabel)));
+  }
+
+  // Sau khi chuyển câu: nếu đầu câu hỏi bị khuất phía trên thì cuộn về, còn thấy thì đứng yên
+  function revealQuestion(scope, targetSel) {
+    if (!scope) return;
+    const question = scope.querySelector(".quiz-question");
+    const target = scope.querySelector(targetSel) || question;
+    if (!question) return;
+    if (quizState.splitView && scope.id === "quiz-pane" && scope.scrollHeight > scope.clientHeight) {
+      scope.scrollTop = 0;
+      return;
+    }
+    const topbar = document.querySelector(".topbar");
+    const offset = (topbar ? topbar.offsetHeight : 0) + 8;
+    if (question.getBoundingClientRect().top < offset) {
+      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset, behavior: "instant" });
+    }
+  }
+
+  function goToQuizIndex(subj, ch, index) {
+    quizState.index = index;
+    quizState.showRelatedNote = false;
+    quizState.showQuestionNote = false;
+    quizState.pendingMulti = new Set();
+    renderQuizPane(subj, ch);
+    revealQuestion(document.getElementById("quiz-pane"), ".quiz-filter-bar");
+  }
+
+  function drillSettingsHtml(ch) {
+    const cfg = loadDrillSettings();
+    const total = ch.questions.length;
+    const n = drillCount(cfg.size, total);
+    const open = quizState.drillOpen;
+    const draft = quizState.drillDraft || cfg;
+    const presets = DRILL_PRESETS.filter((p) => p < total);
+    const draftIsAll = drillCount(draft.size, total) === total;
+    const isCustom = !draftIsAll && !presets.includes(draft.size);
+    const switchRow = (key, title, hint) => `
+      <button type="button" class="drill-switch" role="switch" aria-checked="${draft[key]}" data-drill-switch="${key}">
+        <span class="drill-switch-text"><strong>${title}</strong><span>${hint}</span></span>
+        <span class="drill-switch-track" aria-hidden="true"><span class="drill-switch-thumb"></span></span>
+      </button>`;
+
+    return `
+      <div class="drill-settings">
+        <div class="drill-summary">
+          <span class="drill-summary-text">${n === total ? `Cả ${total} câu` : `${n} câu mỗi lượt`} · Đảo câu: ${cfg.shuffleQ ? "bật" : "tắt"} · Đảo đáp án: ${cfg.shuffleOpt ? "bật" : "tắt"}</span>
+          <button type="button" class="btn btn-sm" id="btn-drill-toggle" aria-expanded="${open}" aria-controls="drill-panel">${ICONS.sliders} Thiết lập</button>
+        </div>
+        <div class="drill-panel" id="drill-panel" ${open ? "" : "hidden"}>
+          <div class="drill-label" id="drill-size-label">Số câu mỗi lượt</div>
+          <div class="drill-sizes" role="group" aria-labelledby="drill-size-label">
+            ${presets
+              .map((p) => `<button type="button" class="filter-pill ${!draftIsAll && draft.size === p ? "active" : ""}" aria-pressed="${!draftIsAll && draft.size === p}" data-drill-size="${p}">${p}</button>`)
+              .join("")}
+            <button type="button" class="filter-pill ${draftIsAll ? "active" : ""}" aria-pressed="${draftIsAll}" data-drill-size="all">Tất cả (${total})</button>
+            <input type="number" class="drill-custom" id="drill-custom" inputmode="numeric" min="1" max="${total}" step="1" placeholder="Số khác" aria-label="Nhập số câu khác" value="${isCustom ? draft.size : ""}">
+          </div>
+          ${switchRow("shuffleQ", "Đảo thứ tự câu hỏi", "Câu ra ngẫu nhiên, không theo thứ tự đề cương")}
+          ${switchRow("shuffleOpt", "Đảo vị trí đáp án", "Câu có đáp án kiểu “Cả A và B” được giữ nguyên")}
+          <button type="button" class="btn btn-primary drill-start" id="btn-drill-start">Bắt đầu lượt mới (${drillCount(draft.size, total)} câu)</button>
+          <div class="drill-hint">Ưu tiên câu chưa làm, rồi tới câu sai. Tiến độ đã làm vẫn được giữ.</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindDrillSettings(pane, subj, ch) {
+    const total = ch.questions.length;
+    const panel = pane.querySelector("#drill-panel");
+    const toggle = pane.querySelector("#btn-drill-toggle");
+    if (!panel || !toggle) return;
+    const draft = quizState.drillDraft || (quizState.drillDraft = loadDrillSettings());
+    const custom = panel.querySelector("#drill-custom");
+    const startBtn = panel.querySelector("#btn-drill-start");
+
+    const syncSize = () => {
+      const isAll = drillCount(draft.size, total) === total;
+      panel.querySelectorAll("[data-drill-size]").forEach((b) => {
+        const on = b.dataset.drillSize === "all" ? isAll : !isAll && Number(b.dataset.drillSize) === draft.size;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      startBtn.textContent = `Bắt đầu lượt mới (${drillCount(draft.size, total)} câu)`;
+    };
+
+    toggle.addEventListener("click", () => {
+      quizState.drillOpen = !quizState.drillOpen;
+      // Đóng bảng lần đầu = chấp nhận mặc định, lần sau không tự mở nữa
+      if (!quizState.drillOpen && !hasSavedDrillSettings()) saveJson(DRILL_KEY, loadDrillSettings());
+      panel.hidden = !quizState.drillOpen;
+      toggle.setAttribute("aria-expanded", String(quizState.drillOpen));
+    });
+
+    panel.querySelectorAll("[data-drill-size]").forEach((b) => {
+      b.addEventListener("click", () => {
+        draft.size = b.dataset.drillSize === "all" ? "all" : Number(b.dataset.drillSize);
+        custom.value = "";
+        syncSize();
+      });
+    });
+    custom.addEventListener("input", () => {
+      const v = Math.floor(Number(custom.value));
+      draft.size = v >= 1 ? (v >= total ? "all" : v) : loadDrillSettings().size;
+      syncSize();
+    });
+    panel.querySelectorAll("[data-drill-switch]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const key = b.dataset.drillSwitch;
+        draft[key] = !draft[key];
+        b.setAttribute("aria-checked", String(draft[key]));
+      });
+    });
+    startBtn.addEventListener("click", () => {
+      saveJson(DRILL_KEY, draft);
+      quizState.drillDraft = null;
+      quizState.drillOpen = false;
+      startDrill(subj, ch, ["todo", "goc"].includes(quizState.mode) ? quizState.mode : "all");
+      updateChapterWorkspace(subj, ch, false);
+      revealQuestion(document.getElementById("quiz-pane"), ".drill-settings");
+    });
+  }
+
   function renderQuizPane(subj, ch) {
     const pane = document.getElementById("quiz-pane");
     const sp = getSubjProgress(subj.id);
 
     if (quizState.showResult || !quizState.queue.length) {
       const list = quizState.queue.length ? quizState.queue : ch.questions;
-      const rightList = list.filter((q) => sp[q.id] && sp[q.id].correct);
-      const wrongList = list.filter((q) => !sp[q.id] || !sp[q.id].correct);
+      const isRight = (q) => !!(quizRec(sp, q) && quizRec(sp, q).correct);
+      const rightList = list.filter(isRight);
+      const wrongList = list.filter((q) => !isRight(q));
+      const nextMode = ["todo", "goc"].includes(quizState.mode) && drillPool(ch, sp, quizState.mode).length ? quizState.mode : "all";
+      const nextCount = drillCount(loadDrillSettings().size, drillPool(ch, sp, nextMode).length);
+      const notDone = ch.questions.filter((q) => !sp[q.id]).length;
 
       pane.innerHTML = `
         <section class="box">
+          ${drillSettingsHtml(ch)}
           <div class="result-summary">
             <div>
               <div style="font-size:13px;color:var(--muted);">Kết quả ${quizState.mode === "topic" ? esc(quizState.topicTitle) : ch.code}</div>
               <div class="result-score">${rightList.length}/${list.length} câu đúng</div>
+              <div style="font-size:13px;color:var(--muted);">${notDone ? `Cả phần còn ${notDone}/${ch.questions.length} câu chưa làm` : `Đã làm đủ ${ch.questions.length} câu của phần này`}</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btn-next-drill">Làm tiếp ${nextCount} câu →</button>
               ${
                 wrongList.length > 0
-                  ? `<button type="button" class="btn btn-primary" id="btn-retry-wrong">Làm lại câu sai (${wrongList.length})</button>`
+                  ? `<button type="button" class="btn" id="btn-retry-wrong">Làm lại câu sai (${wrongList.length})</button>`
                   : `<span class="badge badge-ok">Đã đúng toàn bộ!</span>`
               }
-              <button type="button" class="btn" id="btn-retry-all">Làm lại cả chương (${ch.questions.length})</button>
+              <button type="button" class="btn" id="btn-retry-all">Làm lại từ đầu</button>
             </div>
           </div>
           ${
@@ -2179,15 +2450,15 @@
               ? `<div style="font-weight:700;margin-bottom:8px;">Danh sách câu sai / chưa làm (${wrongList.length} câu):</div>
                  ${wrongList
                    .map((q) => {
-                     const rec = sp[q.id];
-                     const chosenText = rec ? rec.selected.join(", ") : "Chưa trả lời";
+                     const rec = quizRec(sp, q);
+                     const chosenText = rec ? optLabels(q, rec.selected) : "Chưa trả lời";
                      return `
                        <div class="wrong-item">
                          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
                            <strong>${esc(q.qLabel)}</strong>
                            ${q.goc ? `<span class="badge badge-goc">Câu gốc</span>` : ""}
                            <span class="badge">Bạn chọn: ${esc(chosenText)}</span>
-                           <span class="badge badge-ok">Đáp án: ${esc(q.dapAn.join(", "))}</span>
+                           <span class="badge badge-ok">Đáp án: ${esc(optLabels(q, q.dapAn))}</span>
                          </div>
                          <div style="font-weight:600;margin-bottom:4px;">${highlightText(q.cauHoi, subj.id, q.id)}</div>
                          <div style="color:var(--muted);">${highlightText(q.giaiThich, subj.id, q.id)}</div>
@@ -2200,32 +2471,30 @@
         </section>
       `;
 
+      bindDrillSettings(pane, subj, ch);
+      document.getElementById("btn-next-drill").addEventListener("click", () => {
+        startDrill(subj, ch, nextMode);
+        updateChapterWorkspace(subj, ch, false);
+        revealQuestion(pane, ".drill-settings");
+      });
+
       const retryWrongBtn = document.getElementById("btn-retry-wrong");
       if (retryWrongBtn) {
         retryWrongBtn.addEventListener("click", () => {
-          wrongList.forEach((q) => delete sp[q.id]);
-          saveJson(STORAGE_KEY, progress);
-          refreshSidebarStats(subj.id);
-          quizState.mode = "wrong";
-          quizState.queue = wrongList;
-          quizState.index = 0;
-          quizState.showResult = false;
-          quizState.pendingMulti = new Set();
+          startDrill(subj, ch, "wrong", { pool: wrongList });
           updateChapterWorkspace(subj, ch, false);
+          revealQuestion(pane, ".drill-settings");
         });
       }
 
       document.getElementById("btn-retry-all").addEventListener("click", () => {
+        if (!window.confirm(`Xóa tiến độ ${ch.questions.length} câu của phần này và làm lại từ đầu?`)) return;
         ch.questions.forEach((q) => delete sp[q.id]);
         saveJson(STORAGE_KEY, progress);
         refreshSidebarStats(subj.id);
-        quizState.mode = "all";
-        quizState.topicTitle = "";
-        quizState.queue = ch.questions.slice();
-        quizState.index = 0;
-        quizState.showResult = false;
-        quizState.pendingMulti = new Set();
+        startDrill(subj, ch, "all");
         updateChapterWorkspace(subj, ch, false);
+        revealQuestion(pane, ".drill-settings");
       });
       return;
     }
@@ -2233,7 +2502,7 @@
     if (quizState.index >= quizState.queue.length) quizState.index = 0;
     const total = quizState.queue.length;
     const q = quizState.queue[quizState.index];
-    const rec = sp[q.id];
+    const rec = quizRec(sp, q);
     const isMulti = q.dapAn.length > 1;
     const pct = Math.round(((quizState.index + 1) / total) * 100);
     const matchedTopic = findMatchingTopic(ch, q.qLabel);
@@ -2245,6 +2514,7 @@
 
     pane.innerHTML = `
       <section class="box">
+        ${drillSettingsHtml(ch)}
         <div class="quiz-filter-bar">
           <div class="filter-pills">
             <button type="button" class="filter-pill ${quizState.mode === "all" ? "active" : ""}" data-filter="all">Tất cả (${ch.questions.length})</button>
@@ -2271,9 +2541,9 @@
 
         ${
           ch.quizOnly && !ch.simpleDrill
-            ? `<div class="q-chip-row" style="margin:12px 0 6px;">${quizState.queue
+            ? `<div class="q-chip-row quiz-jump-row">${quizState.queue
                 .map((item, idx) => {
-                  const r = sp[item.id];
+                  const r = quizRec(sp, item);
                   let cls = "q-chip";
                   let mark = "";
                   if (r) {
@@ -2338,7 +2608,7 @@
         </div>
 
         <div class="option-list">
-          ${q.options
+          ${orderedOptions(q)
             .map((opt) => {
               let cls = "opt-btn";
               if (rec) {
@@ -2349,7 +2619,7 @@
               }
               return `
                 <button type="button" class="${cls}" data-key="${opt.key}" ${rec ? "disabled" : ""}>
-                  <span class="opt-key">${opt.key}</span>
+                  <span class="opt-key">${optLabel(q, opt.key)}</span>
                   <span>${esc(opt.text)}</span>
                 </button>
               `;
@@ -2370,7 +2640,7 @@
         ${
           rec
             ? `<div class="explain-box ${rec.correct ? "ok" : "err"}">
-                 <strong>${rec.correct ? "Đúng!" : `Sai — Đáp án đúng: ${q.dapAn.join(", ")}.`}</strong>
+                 <strong>${rec.correct ? "Đúng!" : `Sai — Đáp án đúng: ${optLabels(q, q.dapAn)}.`}</strong>
                  ${highlightText(q.giaiThich, subj.id, q.id)}
                </div>`
             : ""
@@ -2392,32 +2662,21 @@
 
     renderMath(pane);
     bindQuestionHighlightEvents(pane, subj, q, () => renderQuizPane(subj, ch));
+    bindDrillSettings(pane, subj, ch);
 
+    const jumpRow = pane.querySelector(".quiz-jump-row");
+    if (jumpRow) {
+      // Trên điện thoại hàng này cuộn ngang: đưa câu hiện tại vào giữa
+      const cur = jumpRow.children[quizState.index];
+      jumpRow.scrollLeft = cur.offsetLeft - jumpRow.offsetLeft - (jumpRow.clientWidth - cur.offsetWidth) / 2;
+    }
     pane.querySelectorAll("[data-quiz-jump]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        quizState.index = Number(btn.dataset.quizJump);
-        quizState.showRelatedNote = false;
-        quizState.showQuestionNote = false;
-        quizState.pendingMulti = new Set();
-        renderQuizPane(subj, ch);
-      });
+      btn.addEventListener("click", () => goToQuizIndex(subj, ch, Number(btn.dataset.quizJump)));
     });
 
     pane.querySelectorAll("[data-filter]").forEach((fBtn) => {
       fBtn.addEventListener("click", () => {
-        const f = fBtn.dataset.filter;
-        quizState.mode = f;
-        quizState.topicTitle = "";
-        if (f === "goc") quizState.queue = gocList;
-        else if (f === "todo") {
-          // Clear wrong entries only on explicit retry; here show unanswered + wrong
-          quizState.queue = todoList.slice();
-        } else {
-          quizState.queue = ch.questions.slice();
-        }
-        quizState.index = 0;
-        quizState.showResult = false;
-        quizState.pendingMulti = new Set();
+        startDrill(subj, ch, fBtn.dataset.filter);
         renderQuizPane(subj, ch);
       });
     });
@@ -2485,29 +2744,18 @@
     }
 
     document.getElementById("btn-prev").addEventListener("click", () => {
-      if (quizState.index > 0) {
-        quizState.index--;
-        quizState.showRelatedNote = false;
-        quizState.showQuestionNote = false;
-        quizState.pendingMulti = new Set();
-        renderQuizPane(subj, ch);
-      }
+      if (quizState.index > 0) goToQuizIndex(subj, ch, quizState.index - 1);
     });
 
     const nextBtn = document.getElementById("btn-next");
     if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        quizState.index++;
-        quizState.showRelatedNote = false;
-        quizState.showQuestionNote = false;
-        quizState.pendingMulti = new Set();
-        renderQuizPane(subj, ch);
-      });
+      nextBtn.addEventListener("click", () => goToQuizIndex(subj, ch, quizState.index + 1));
     }
 
     const openResult = () => {
       quizState.showResult = true;
       renderQuizPane(subj, ch);
+      window.scrollTo({ top: 0, behavior: "instant" });
     };
     document.getElementById("btn-finish").addEventListener("click", openResult);
     const nextFin = document.getElementById("btn-next-finish");
@@ -2771,6 +3019,7 @@
       if (examState.qIndex > 0) {
         examState.qIndex--;
         renderExamMcqBox(subj);
+        revealQuestion(box, ".quiz-question");
       }
     });
 
@@ -2779,6 +3028,7 @@
       nextBtn.addEventListener("click", () => {
         examState.qIndex++;
         renderExamMcqBox(subj);
+        revealQuestion(box, ".quiz-question");
       });
     }
 
@@ -2814,14 +3064,10 @@
     } else if (activeChapterCtx.ch.simpleDrill && quizState.viewTab === "quiz" && !quizState.showResult) {
       if (e.key === "ArrowRight" && quizState.index < quizState.queue.length - 1) {
         e.preventDefault();
-        quizState.index++;
-        quizState.pendingMulti = new Set();
-        renderQuizPane(activeChapterCtx.subj, activeChapterCtx.ch);
+        goToQuizIndex(activeChapterCtx.subj, activeChapterCtx.ch, quizState.index + 1);
       } else if (e.key === "ArrowLeft" && quizState.index > 0) {
         e.preventDefault();
-        quizState.index--;
-        quizState.pendingMulti = new Set();
-        renderQuizPane(activeChapterCtx.subj, activeChapterCtx.ch);
+        goToQuizIndex(activeChapterCtx.subj, activeChapterCtx.ch, quizState.index - 1);
       }
     }
   });
