@@ -196,7 +196,7 @@
 - A: Wireless Fidelity
 - B: Wireless LAN
 - C: Wireless FLAN
-- D: None of the mentioned
+- D: Không phương án nào ở trên
 - dap-an: A
 - giai-thich: Trong ngân hàng câu hỏi giáo trình, Wi-Fi thường được giải thích phổ thông là Wireless Fidelity.
 
@@ -204,8 +204,8 @@
 - nguon: PDF Chuong-04, tr. 92
 - goc: false
 - cau-hoi: Mạng có dây dễ bị nghe lén và gây nhiễu hơn nhiều so với mạng không dây.
-- A: True
-- B: False
+- A: Đúng
+- B: Sai
 - dap-an: B
 - giai-thich: Sai — mạng không dây mới dễ bị nghe lén và gây nhiễu hơn nhiều so với mạng có dây vì sóng phát ra không gian mở.
 
@@ -306,7 +306,7 @@
 - A: Barrier security
 - B: Traffic security
 - C: Device security
-- D: All of the above
+- D: Tất cả các phương án trên
 - dap-an: D
 - giai-thich: Cả Barrier security, Traffic security và Device security đều là 3 loại bảo mật thiết bị di động hợp lệ — câu hỏi bị lỗi dịch 'All of the above' thay cho 'None of the above'.
 
@@ -317,7 +317,7 @@
 - A: Barrier security
 - B: Traffic security
 - C: Device security
-- D: None of the mentioned
+- D: Không phương án nào ở trên
 - dap-an: C
 - giai-thich: Cấm cài đặt ứng dụng bên thứ ba trên laptop/điện thoại công ty thuộc danh mục bảo mật thiết bị (Device security).
 

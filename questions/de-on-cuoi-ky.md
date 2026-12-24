@@ -100,7 +100,7 @@
 - A: No transition
 - B: BSS transition
 - C: ESS transition
-- D: All of the mentioned
+- D: Tất cả các phương án trên
 - dap-an: C
 - giai-thich: Di chuyển từ một BSS trong ESS này sang một BSS thuộc ESS khác thuộc loại ESS transition (trong cùng 1 ESS là BSS transition, trong cùng 1 BSS là No transition).
 

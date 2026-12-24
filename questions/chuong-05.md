@@ -20,7 +20,7 @@
 - A: Wi-Fi Protected Access
 - B: Robust Security Network
 - C: Wired Equivalency Privacy
-- D: None of the mentioned
+- D: Không phương án nào ở trên
 - dap-an: B
 - giai-thich: Hình thức cuối cùng của tiêu chuẩn IEEE 802.11i được gọi là Robust Security Network (RSN).
 

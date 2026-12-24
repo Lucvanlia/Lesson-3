@@ -20,7 +20,7 @@
 - A: Physical Layer
 - B: Logic Link Control Layer
 - C: Medium Access Layer
-- D: None of the mentioned
+- D: Không phương án nào ở trên
 - dap-an: B
 - giai-thich: Lớp con LLC (Logical Link Control) trong ngăn xếp IEEE 802 đảm nhiệm kiểm soát luồng và kiểm soát lỗi.
 
@@ -42,27 +42,27 @@
 - A: Physical Layer
 - B: Logic Link Control Layer
 - C: Medium Access Layer
-- D: None of the mentioned
+- D: Không phương án nào ở trên
 - dap-an: A
 - giai-thich: Lớp vật lý (Physical Layer) định nghĩa băng tần, kỹ thuật điều chế và mã hóa tín hiệu không dây.
 
 ### Q5
 - nguon: PDF Chuong-02, tr. 88
 - goc: false
-- cau-hoi: The correct order of the of the MAC header is-
+- cau-hoi: Thứ tự đúng của phần đầu khung MAC (MAC header) là:
 - A: MAC Control, Destination MAC Address, Source MAC Address
 - B: Destination MAC Address, Source MAC Address, MAC Control
 - C: Source MAC Address, Destination MAC Address, MAC Control
-- D: none of the mentioned
+- D: Không phương án nào ở trên
 - dap-an: A
 - giai-thich: Thứ tự chuẩn trong phần đầu khung MAC (slide Ch. 02) là MAC Control, Destination MAC Address, Source MAC Address.
 
 ### Q6
 - nguon: PDF Chuong-02, tr. 88
 - goc: false
-- cau-hoi: CRC is a component of the MAC trailer.
-- A: True
-- B: False
+- cau-hoi: CRC là một thành phần của phần đuôi khung MAC (MAC trailer).
+- A: Đúng
+- B: Sai
 - dap-an: A
 - giai-thich: Đúng — mã kiểm tra dư vòng CRC (FCS) nằm ở phần đuôi khung (MAC trailer) để phát hiện lỗi truyền.
 
@@ -73,7 +73,7 @@
 - A: Physical Layer
 - B: Logic Link Control Layer
 - C: Medium Access Layer
-- D: None of the mentioned
+- D: Không phương án nào ở trên
 - dap-an: C
 - giai-thich: Lớp con MAC (Medium Access Control) thực hiện kiểm soát truy cập môi trường không dây và truyền khung đáng tin cậy.
 
@@ -84,7 +84,7 @@
 - A: Physical Layer
 - B: Logic Link Control Layer
 - C: Medium Access Layer
-- D: None of the mentioned
+- D: Không phương án nào ở trên
 - dap-an: B
 - giai-thich: Lớp con LLC theo dõi các khung đã truyền và nhận nhằm đảm bảo kiểm soát luồng và lỗi ở mức liên kết logic.
 
@@ -169,11 +169,11 @@
 ### Q16
 - nguon: PDF Chuong-02, tr. 91
 - goc: false
-- cau-hoi: When a station moves only within the direct communication range of the communication stations of a single BSS, it is referred to as –
+- cau-hoi: Khi một trạm chỉ di chuyển trong phạm vi giao tiếp trực tiếp của các trạm thuộc cùng một BSS, trường hợp này được gọi là:
 - A: No transition
 - B: BSS transition
 - C: ESS transition
-- D: All of the mentioned
+- D: Tất cả các phương án trên
 - dap-an: A
 - giai-thich: Trạm đứng yên hoặc chỉ di chuyển trong phạm vi giao tiếp trực tiếp của một BSS duy nhất gọi là No transition.
 
@@ -184,7 +184,7 @@
 - A: No transition
 - B: BSS transition
 - C: ESS transition
-- D: All of the mentioned
+- D: Tất cả các phương án trên
 - dap-an: C
 - giai-thich: Di chuyển từ một BSS trong ESS này sang một BSS thuộc ESS khác thuộc loại ESS transition (trùng Câu 9 đề gốc).
 
@@ -195,7 +195,7 @@
 - A: Association
 - B: Reassociation
 - C: Disassociation
-- D: All of the mentioned
+- D: Tất cả các phương án trên
 - dap-an: B
 - giai-thich: Reassociation cho phép chuyển liên kết đã thiết lập từ AP này sang AP khác khi trạm di động chuyển giữa các BSS.
 
