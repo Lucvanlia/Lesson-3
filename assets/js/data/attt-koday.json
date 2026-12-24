@@ -1152,7 +1152,7 @@
             },
             {
               "key": "D",
-              "text": "None of the mentioned"
+              "text": "Không phương án nào ở trên"
             }
           ],
           "dapAn": [
@@ -1212,7 +1212,7 @@
             },
             {
               "key": "D",
-              "text": "None of the mentioned"
+              "text": "Không phương án nào ở trên"
             }
           ],
           "dapAn": [
@@ -1226,7 +1226,7 @@
           "nguon": "PDF Chuong-02, tr. 88",
           "goc": false,
           "canKiemTra": false,
-          "cauHoi": "The correct order of the of the MAC header is-",
+          "cauHoi": "Thứ tự đúng của phần đầu khung MAC (MAC header) là:",
           "options": [
             {
               "key": "A",
@@ -1242,7 +1242,7 @@
             },
             {
               "key": "D",
-              "text": "none of the mentioned"
+              "text": "Không phương án nào ở trên"
             }
           ],
           "dapAn": [
@@ -1256,15 +1256,15 @@
           "nguon": "PDF Chuong-02, tr. 88",
           "goc": false,
           "canKiemTra": false,
-          "cauHoi": "CRC is a component of the MAC trailer.",
+          "cauHoi": "CRC là một thành phần của phần đuôi khung MAC (MAC trailer).",
           "options": [
             {
               "key": "A",
-              "text": "True"
+              "text": "Đúng"
             },
             {
               "key": "B",
-              "text": "False"
+              "text": "Sai"
             }
           ],
           "dapAn": [
@@ -1294,7 +1294,7 @@
             },
             {
               "key": "D",
-              "text": "None of the mentioned"
+              "text": "Không phương án nào ở trên"
             }
           ],
           "dapAn": [
@@ -1324,7 +1324,7 @@
             },
             {
               "key": "D",
-              "text": "None of the mentioned"
+              "text": "Không phương án nào ở trên"
             }
           ],
           "dapAn": [
@@ -1548,7 +1548,7 @@
           "nguon": "PDF Chuong-02, tr. 91",
           "goc": false,
           "canKiemTra": false,
-          "cauHoi": "When a station moves only within the direct communication range of the communication stations of a single BSS, it is referred to as –",
+          "cauHoi": "Khi một trạm chỉ di chuyển trong phạm vi giao tiếp trực tiếp của các trạm thuộc cùng một BSS, trường hợp này được gọi là:",
           "options": [
             {
               "key": "A",
@@ -1564,7 +1564,7 @@
             },
             {
               "key": "D",
-              "text": "All of the mentioned"
+              "text": "Tất cả các phương án trên"
             }
           ],
           "dapAn": [
@@ -1594,7 +1594,7 @@
             },
             {
               "key": "D",
-              "text": "All of the mentioned"
+              "text": "Tất cả các phương án trên"
             }
           ],
           "dapAn": [
@@ -1624,7 +1624,7 @@
             },
             {
               "key": "D",
-              "text": "All of the mentioned"
+              "text": "Tất cả các phương án trên"
             }
           ],
           "dapAn": [
@@ -3188,7 +3188,7 @@
             },
             {
               "key": "D",
-              "text": "None of the mentioned"
+              "text": "Không phương án nào ở trên"
             }
           ],
           "dapAn": [
@@ -3206,11 +3206,11 @@
           "options": [
             {
               "key": "A",
-              "text": "True"
+              "text": "Đúng"
             },
             {
               "key": "B",
-              "text": "False"
+              "text": "Sai"
             }
           ],
           "dapAn": [
@@ -3480,7 +3480,7 @@
             },
             {
               "key": "D",
-              "text": "All of the above"
+              "text": "Tất cả các phương án trên"
             }
           ],
           "dapAn": [
@@ -3510,7 +3510,7 @@
             },
             {
               "key": "D",
-              "text": "None of the mentioned"
+              "text": "Không phương án nào ở trên"
             }
           ],
           "dapAn": [
@@ -3702,7 +3702,7 @@
             },
             {
               "key": "D",
-              "text": "None of the mentioned"
+              "text": "Không phương án nào ở trên"
             }
           ],
           "dapAn": [
@@ -7322,7 +7322,7 @@
             },
             {
               "key": "D",
-              "text": "All of the mentioned"
+              "text": "Tất cả các phương án trên"
             }
           ],
           "dapAn": [
