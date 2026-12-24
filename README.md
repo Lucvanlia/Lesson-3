@@ -49,6 +49,7 @@ Toàn bộ câu hỏi nằm trong thư mục `questions/` theo định dạng ch
 ```
 
 - Câu chọn nhiều đáp án ghi `- dap-an: A, F`.
+- Câu có sơ đồ ghi thêm `- so-do: so-do/ten-file.mmd` (file Mermaid trong thư mục môn). Dòng đầu `%% che: Builder=X, ...` liệt kê các tên lộ đáp án cần che khi chưa trả lời.
 - Câu cần kiểm tra lại ghi thêm `- can-kiem-tra: true`.
 - Sau khi sửa file `.md`, chạy lệnh sau để cập nhật dữ liệu cho web (nếu push lên GitHub, GitHub Actions sẽ tự chạy bước này):
 

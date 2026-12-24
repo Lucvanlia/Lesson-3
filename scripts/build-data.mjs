@@ -15,7 +15,19 @@ const OUT_DIR = path.join(ROOT, "assets", "js", "data");
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-function parseQuestionsMd(mdText, chapterId) {
+// Sơ đồ Mermaid của câu hỏi (- so-do: đường/dẫn.mmd). Dòng "%% che: Tên=X, ..." liệt kê các tên
+// lộ đáp án: `hoi` là bản đã che (khi chưa trả lời), `dap` là bản tên thật.
+function loadDiagram(file) {
+  const src = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  const che = src.match(/^%% che:\s*(.+)$/m);
+  const dap = src.replace(/^%% che:.*\n/m, "").trim();
+  let hoi = dap;
+  const pairs = (che ? che[1].split(",") : []).map((p) => p.trim().split("=")).sort((a, b) => b[0].length - a[0].length);
+  for (const [name, mask] of pairs) hoi = hoi.split(name).join(mask);
+  return { hoi, dap };
+}
+
+function parseQuestionsMd(mdText, chapterId, qDir) {
   const blocks = mdText.split(/^###\s+/m).slice(1);
   const questions = [];
 
@@ -55,10 +67,64 @@ function parseQuestionsMd(mdText, chapterId) {
       options: optionKeys.map((k) => ({ key: k, text: options[k] })),
       dapAn: answerKeys,
       giaiThich: fields["giai-thich"] || "",
+      ...(fields["so-do"] ? { soDo: loadDiagram(path.join(qDir, fields["so-do"])) } : {}),
     });
   }
 
   return questions;
+}
+
+// Ghép từ khóa tô sẵn & mẹo nhớ (chapter.memoFile, đánh số theo câu của chương đó) vào
+// mọi câu trùng câu hỏi + đáp án đúng trong cùng môn. Cụm từ không khớp nguyên văn => dừng build.
+function correctText(q) {
+  return q.options.filter((o) => q.dapAn.includes(o.key)).map((o) => o.text).join("\n");
+}
+
+function applyMemo(chapters, qDir) {
+  for (const src of chapters.filter((c) => c.memoFile)) {
+    const errors = [];
+    const byLabel = new Map();
+    const mdText = fs.readFileSync(path.join(qDir, src.memoFile), "utf8");
+    for (const block of mdText.split(/^###\s+/m).slice(1)) {
+      const [label, ...lines] = block.split(/\r?\n/);
+      const f = {};
+      for (const line of lines) {
+        const m = line.match(/^-\s*(tu-khoa|nhan|meo)\s*:\s*(.+)$/);
+        if (m) f[m[1]] = m[2].trim();
+      }
+      const qLabel = label.trim();
+      if (byLabel.has(qLabel)) errors.push(`${qLabel}: trùng số câu`);
+      if (!src.questions.some((q) => q.qLabel === qLabel)) errors.push(`${qLabel}: không có câu này`);
+      const list = (s) => (s || "").split(";;").map((x) => x.trim()).filter(Boolean);
+      byLabel.set(qLabel, { hlQ: list(f["tu-khoa"]), hlA: list(f.nhan), meo: f.meo || "" });
+    }
+
+    const keyOf = (q) => `${q.cauHoi}\n${correctText(q)}`;
+    const byKey = new Map();
+    for (const q of src.questions) {
+      const memo = byLabel.get(q.qLabel);
+      if (!memo || !memo.hlQ.length || !memo.hlA.length || !memo.meo) {
+        errors.push(`${q.qLabel}: thiếu tu-khoa / nhan / meo`);
+        continue;
+      }
+      byKey.set(keyOf(q), memo);
+    }
+
+    for (const ch of chapters) {
+      for (const q of ch.questions) {
+        const memo = byKey.get(keyOf(q));
+        if (!memo) continue;
+        const answer = `${correctText(q)}\n${q.giaiThich}`;
+        for (const p of memo.hlQ) if (!q.cauHoi.includes(p)) errors.push(`${ch.code} ${q.qLabel}: câu hỏi không có "${p}"`);
+        for (const p of memo.hlA) if (!answer.includes(p)) errors.push(`${ch.code} ${q.qLabel}: đáp án/giải thích không có "${p}"`);
+        Object.assign(q, memo);
+      }
+    }
+    if (errors.length) {
+      console.error(`Lỗi trong ${src.memoFile}:\n- ${errors.join("\n- ")}`);
+      process.exit(1);
+    }
+  }
 }
 
 const meta = JSON.parse(fs.readFileSync(META_PATH, "utf8"));
@@ -73,7 +139,7 @@ for (const subj of meta.subjects) {
   const chapters = subj.chapters.map((ch) => {
     const mdPath = path.join(qDir, ch.file);
     const mdText = fs.readFileSync(mdPath, "utf8");
-    const questions = parseQuestionsMd(mdText, ch.id);
+    const questions = parseQuestionsMd(mdText, ch.id, qDir);
     if (!ch.excludeFromExam) {
       totalQuestions += questions.length;
       totalGoc += questions.filter((q) => q.goc).length;
@@ -85,6 +151,8 @@ for (const subj of meta.subjects) {
       questions,
     };
   });
+
+  applyMemo(chapters, qDir);
 
   const subjectFull = {
     id: subj.id,

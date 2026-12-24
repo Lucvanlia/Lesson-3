@@ -2652,6 +2652,7 @@
           "id": 6,
           "code": "Luyện 145 câu",
           "file": "tong-hop-145-cau.md",
+          "memoFile": "ghi-nho.md",
           "excludeFromExam": true,
           "quizOnly": true,
           "simpleDrill": true,

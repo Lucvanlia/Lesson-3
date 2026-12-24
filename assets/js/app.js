@@ -11,6 +11,7 @@
   const STORAGE_KEY = "ontap_course_progress_v2";
   const NOTES_KEY = "ontap_personal_notes_v1";
   const HL_KEY = "ontap_highlights_v2";
+  const PRESET_KEY = "ontap_preset_hl_v1";
   const DRILL_KEY = "ontap_drill_settings_v1";
   const COURSE_DATA = window.COURSE_DATA || { subjects: [], byId: {} };
   const ENGINE = window.ESSAY_ENGINE;
@@ -277,22 +278,55 @@
     return new RegExp(`(${alts.join("|")})`, "g");
   }
 
-  function wrapOutsideMarks(html, re) {
+  // Từ khóa tô sẵn & mẹo nhớ (questions/<môn>/ghi-nho.md), bật mặc định
+  let presetOn = loadJson(PRESET_KEY).on !== false;
+
+  const USER_MARK = `<mark class="hl-user" title="Bấm để bỏ tô">`;
+  const KEY_MARK = `<mark class="hl-key">`;
+
+  function wrapOutsideMarks(html, re, openTag) {
     if (!re) return html;
     return html
       .split(/(<mark[^>]*>[\s\S]*?<\/mark>)/g)
       .map((seg) =>
         seg.indexOf("<mark") === 0
           ? seg
-          : seg.replace(re, (m) => `<mark class="hl-user" title="Bấm để bỏ tô">${m}</mark>`)
+          : seg.replace(re, (m) => `${openTag}${m}</mark>`)
       )
       .join("");
   }
 
-  function highlightText(raw, subjectId, questionId) {
-    const html = esc(String(raw == null ? "" : raw));
-    if (!questionId) return html;
-    return wrapOutsideMarks(html, compileLiteralRegex(qHighlights(subjectId, questionId)));
+  // Tô đỏ (tự bôi) trước, tô vàng (presetList) chỉ bọc phần còn lại nên không lồng nhau
+  function highlightText(raw, subjectId, questionId, presetList) {
+    let html = esc(String(raw == null ? "" : raw));
+    if (questionId) html = wrapOutsideMarks(html, compileLiteralRegex(qHighlights(subjectId, questionId)), USER_MARK);
+    if (presetOn) html = wrapOutsideMarks(html, compileLiteralRegex(presetList), KEY_MARK);
+    return html;
+  }
+
+  // Chữ của một lựa chọn; chỉ truyền reveal = true khi đáp án đã được phép lộ
+  function optionTextHtml(q, opt, reveal) {
+    return highlightText(opt.text, null, null, reveal && q.dapAn.includes(opt.key) ? q.hlA : null);
+  }
+
+  // SVG đã vẽ của sơ đồ câu hỏi, để vẽ lại màn hình (bấm đáp án, Next) không bị nháy
+  const qDiagramCache = new Map();
+
+  // Sơ đồ của câu hỏi; chưa trả lời thì dùng bản che tên lộ đáp án
+  function questionDiagramHtml(q, reveal) {
+    if (!q.soDo) return "";
+    const src = reveal ? q.soDo.dap : q.soDo.hoi;
+    const svg = qDiagramCache.get(`${isDarkTheme() ? "dark" : "light"}|${src}`);
+    const pre = svg
+      ? `<pre class="mermaid" data-processed="true" data-mermaid-src="${esc(src)}">${svg}</pre>`
+      : `<pre class="mermaid">${esc(src)}</pre>`;
+    const note = !reveal && q.soDo.hoi !== q.soDo.dap ? `<div class="q-diagram-note">Tên lớp lộ đáp án được thay bằng X, Y; trả lời xong sẽ hiện tên thật.</div>` : "";
+    return `<div class="q-diagram"><div class="mermaid-stage">${pre}</div>${note}</div>`;
+  }
+
+  function memoTipHtml(q) {
+    if (!presetOn || !q.meo) return "";
+    return `<div class="memo-tip">${ICONS.tip}<span><strong>Mẹo nhớ:</strong> ${esc(q.meo)}</span></div>`;
   }
 
   function getSelectionWithin(containerEl) {
@@ -370,6 +404,14 @@
           Bôi đen một đoạn trong câu hỏi rồi bấm <strong>Thêm highlight</strong> để tô đỏ đoạn đó; bấm vào đoạn đỏ để bỏ.
           Highlight lưu trên trình duyệt này${spans ? ` — hiện có <strong>${spans}</strong> đoạn trong <strong>${qs}</strong> câu` : ""}.
         </div>
+        ${
+          ch.questions.some((q) => q.meo)
+            ? `<button type="button" class="drill-switch" id="hl-preset-toggle" role="switch" aria-checked="${presetOn}">
+                 <span class="drill-switch-text"><strong>Từ khóa tô sẵn &amp; mẹo nhớ</strong><span>Tô vàng; tắt đi khi muốn tự kiểm tra như thi thật</span></span>
+                 <span class="drill-switch-track" aria-hidden="true"><span class="drill-switch-thumb"></span></span>
+               </button>`
+            : ""
+        }
         <div class="hl-add-row">
           <button type="button" class="btn btn-primary btn-sm" id="hl-export" ${spans ? "" : "disabled"}>${ICONS.save} Xuất file JSON</button>
           <button type="button" class="btn btn-sm" id="hl-import-btn">Nhập file JSON</button>
@@ -380,6 +422,14 @@
       </div>
     `;
 
+    const presetBtn = mount.querySelector("#hl-preset-toggle");
+    if (presetBtn) {
+      presetBtn.addEventListener("click", () => {
+        presetOn = !presetOn;
+        saveJson(PRESET_KEY, { on: presetOn });
+        refreshAfterHlChange(subj, ch);
+      });
+    }
     mount.querySelector("#hl-export").addEventListener("click", downloadHlJson);
     const fileInput = mount.querySelector("#hl-import");
     mount.querySelector("#hl-import-btn").addEventListener("click", () => fileInput.click());
@@ -552,6 +602,9 @@
     });
     try {
       await window.mermaid.run({ nodes });
+      nodes.forEach((n) => {
+        if (n.closest(".q-diagram") && n.querySelector("svg")) qDiagramCache.set(`${mode}|${n.dataset.mermaidSrc}`, n.innerHTML);
+      });
     } catch (err) {
       console.warn("Mermaid render warning:", err);
     }
@@ -1485,7 +1538,8 @@
                   </div>
                   <button type="button" class="btn btn-ghost btn-sm" data-qa-practice="${esc(q.qLabel)}">Làm câu này →</button>
                 </div>
-                <p class="quiz-question" style="margin:10px 0 12px;">${highlightText(q.cauHoi, subj.id, q.id)}</p>
+                <p class="quiz-question" style="margin:10px 0 12px;">${highlightText(q.cauHoi, subj.id, q.id, q.hlQ)}</p>
+                ${questionDiagramHtml(q, true)}
                 <div class="qa-opts">
                   ${q.options
                     .map((opt) => {
@@ -1493,13 +1547,14 @@
                       return `
                         <div class="qa-opt ${isAns ? "is-ans" : ""}">
                           <span class="opt-key">${opt.key}</span>
-                          <span>${esc(opt.text)}${isAns ? " ✓" : ""}</span>
+                          <span>${optionTextHtml(q, opt, true)}${isAns ? " ✓" : ""}</span>
                         </div>
                       `;
                     })
                     .join("")}
                 </div>
-                ${q.giaiThich ? `<div class="explain-box ok" style="margin-top:10px;"><strong>Giải thích:</strong> ${highlightText(q.giaiThich, subj.id, q.id)}</div>` : ""}
+                ${q.giaiThich ? `<div class="explain-box ok" style="margin-top:10px;"><strong>Giải thích:</strong> ${highlightText(q.giaiThich, subj.id, q.id, q.hlA)}</div>` : ""}
+                ${memoTipHtml(q)}
               </article>
             `
           )
@@ -1507,6 +1562,7 @@
       </div>
     `;
     renderMath(pane);
+    renderMermaidIn(pane);
     pane.querySelectorAll("[data-qa-practice]").forEach((btn) => {
       btn.addEventListener("click", () => {
         openQuestion(ch, btn.dataset.qaPractice);
@@ -1685,7 +1741,8 @@
             <span class="badge">${esc(q.nguon)}</span>
           </div>
 
-          <p class="quiz-question" data-hl-target>${highlightText(q.cauHoi, subj.id, q.id)}</p>
+          <p class="quiz-question" data-hl-target>${highlightText(q.cauHoi, subj.id, q.id, q.hlQ)}</p>
+          ${questionDiagramHtml(q, !!rec)}
 
           <div class="hl-actions">
             <button type="button" class="btn btn-ghost btn-sm" data-act="add-hl">${ICONS.marker} Thêm highlight</button>
@@ -1710,7 +1767,7 @@
                 return `
                   <button type="button" class="${cls}" data-step-opt="${opt.key}" ${rec ? "disabled" : ""}>
                     <span class="opt-key">${opt.key}</span>
-                    <span>${esc(opt.text)}</span>
+                    <span>${optionTextHtml(q, opt, !!rec)}</span>
                   </button>
                 `;
               })
@@ -1731,8 +1788,8 @@
             rec
               ? `<div class="explain-box ${rec.correct ? "ok" : "err"}">
                    <strong>${rec.correct ? "Đúng!" : `Sai — Đáp án đúng: ${q.dapAn.join(", ")}.`}</strong>
-                   ${highlightText(q.giaiThich, subj.id, q.id)}
-                 </div>`
+                   ${highlightText(q.giaiThich, subj.id, q.id, q.hlA)}
+                 </div>${memoTipHtml(q)}`
               : ""
           }
 
@@ -1780,6 +1837,7 @@
     `;
 
     renderMath(pane);
+    pane.querySelectorAll(".q-diagram").forEach((el) => renderMermaidIn(el));
     bindDiagramZoomButtons(pane);
 
     // Lazy-render Mermaid when user opens a diagram drawer
@@ -2010,15 +2068,17 @@
 
           ${
             !quizState.fcFlipped
-              ? `<div class="fc-prompt">${highlightText(q.cauHoi, subj.id, q.id)}</div>`
+              ? `<div class="fc-prompt">${highlightText(q.cauHoi, subj.id, q.id, q.hlQ)}</div>${questionDiagramHtml(q, false)}`
               : `
                 <div style="display:grid;gap:14px;">
-                  <div style="font-size:14px;color:var(--muted);white-space:pre-line;">${highlightText(q.cauHoi, subj.id, q.id)}</div>
+                  <div style="font-size:14px;color:var(--muted);white-space:pre-line;">${highlightText(q.cauHoi, subj.id, q.id, q.hlQ)}</div>
+                  ${questionDiagramHtml(q, true)}
                   <div class="fc-answer-box">
                     <div class="fc-answer-key">Đáp án đúng (${esc(q.dapAn.join(", "))})</div>
-                    <div class="fc-answer-text">${correctTexts.map((t) => esc(t)).join("<br>")}</div>
+                    <div class="fc-answer-text">${correctTexts.map((t) => highlightText(t, null, null, q.hlA)).join("<br>")}</div>
                   </div>
-                  ${q.giaiThich ? `<div class="fc-explain"><strong>Giải thích:</strong> ${highlightText(q.giaiThich, subj.id, q.id)}</div>` : ""}
+                  ${q.giaiThich ? `<div class="fc-explain"><strong>Giải thích:</strong> ${highlightText(q.giaiThich, subj.id, q.id, q.hlA)}</div>` : ""}
+                  ${memoTipHtml(q)}
                 </div>
               `
           }
@@ -2037,6 +2097,7 @@
     `;
 
     renderMath(pane);
+    renderMermaidIn(pane);
 
     document.getElementById("fc-card-btn").addEventListener("click", () => {
       quizState.fcFlipped = !quizState.fcFlipped;
@@ -2460,8 +2521,8 @@
                            <span class="badge">Bạn chọn: ${esc(chosenText)}</span>
                            <span class="badge badge-ok">Đáp án: ${esc(optLabels(q, q.dapAn))}</span>
                          </div>
-                         <div style="font-weight:600;margin-bottom:4px;">${highlightText(q.cauHoi, subj.id, q.id)}</div>
-                         <div style="color:var(--muted);">${highlightText(q.giaiThich, subj.id, q.id)}</div>
+                         <div style="font-weight:600;margin-bottom:4px;">${highlightText(q.cauHoi, subj.id, q.id, q.hlQ)}</div>${questionDiagramHtml(q, true)}
+                         <div style="color:var(--muted);">${highlightText(q.giaiThich, subj.id, q.id, q.hlA)}</div>${memoTipHtml(q)}
                        </div>
                      `;
                    })
@@ -2471,6 +2532,7 @@
         </section>
       `;
 
+      renderMermaidIn(pane);
       bindDrillSettings(pane, subj, ch);
       document.getElementById("btn-next-drill").addEventListener("click", () => {
         startDrill(subj, ch, nextMode);
@@ -2595,7 +2657,8 @@
             : ""
         }
 
-        <p class="quiz-question" id="quiz-question-text" data-hl-target>${highlightText(q.cauHoi, subj.id, q.id)}</p>
+        <p class="quiz-question" id="quiz-question-text" data-hl-target>${highlightText(q.cauHoi, subj.id, q.id, q.hlQ)}</p>
+        ${questionDiagramHtml(q, !!rec)}
 
         <div class="hl-actions">
           <button type="button" class="btn btn-ghost btn-sm" data-act="add-hl">${ICONS.marker} Thêm highlight phần đang chọn</button>
@@ -2620,7 +2683,7 @@
               return `
                 <button type="button" class="${cls}" data-key="${opt.key}" ${rec ? "disabled" : ""}>
                   <span class="opt-key">${optLabel(q, opt.key)}</span>
-                  <span>${esc(opt.text)}</span>
+                  <span>${optionTextHtml(q, opt, !!rec)}</span>
                 </button>
               `;
             })
@@ -2641,8 +2704,8 @@
           rec
             ? `<div class="explain-box ${rec.correct ? "ok" : "err"}">
                  <strong>${rec.correct ? "Đúng!" : `Sai — Đáp án đúng: ${optLabels(q, q.dapAn)}.`}</strong>
-                 ${highlightText(q.giaiThich, subj.id, q.id)}
-               </div>`
+                 ${highlightText(q.giaiThich, subj.id, q.id, q.hlA)}
+               </div>${memoTipHtml(q)}`
             : ""
         }
 
@@ -2661,6 +2724,7 @@
     `;
 
     renderMath(pane);
+    renderMermaidIn(pane);
     bindQuestionHighlightEvents(pane, subj, q, () => renderQuizPane(subj, ch));
     bindDrillSettings(pane, subj, ch);
 
@@ -2917,8 +2981,8 @@
                          <span class="badge">Bạn chọn: ${sel.length ? esc(sel.join(", ")) : "Chưa làm"}</span>
                          <span class="badge badge-ok">Đáp án: ${esc(q.dapAn.join(", "))}</span>
                        </div>
-                       <div style="font-weight:600;margin-bottom:4px;">${highlightText(q.cauHoi, subj.id, q.id)}</div>
-                       <div style="color:var(--muted);">${highlightText(q.giaiThich, subj.id, q.id)}</div>
+                       <div style="font-weight:600;margin-bottom:4px;">${highlightText(q.cauHoi, subj.id, q.id, q.hlQ)}</div>${questionDiagramHtml(q, true)}
+                       <div style="color:var(--muted);">${highlightText(q.giaiThich, subj.id, q.id, q.hlA)}</div>${memoTipHtml(q)}
                      </div>
                    `
                  )
@@ -2927,6 +2991,7 @@
         }
       `;
 
+      renderMermaidIn(box);
       document.getElementById("btn-new-exam").addEventListener("click", () => {
         startNewExam(subj);
         renderExam(subj.id);
@@ -2968,6 +3033,7 @@
       ${isMulti ? `<div class="quiz-tags"><span class="badge badge-warn">Chọn ${q.dapAn.length} đáp án</span></div>` : `<div style="height:10px;"></div>`}
 
       <p class="quiz-question">${highlightText(q.cauHoi, subj.id, q.id)}</p>
+      ${questionDiagramHtml(q, false)}
 
       <div class="option-list">
         ${q.options
@@ -2992,6 +3058,7 @@
       </div>
     `;
 
+    renderMermaidIn(box);
     box.querySelectorAll(".opt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.key;

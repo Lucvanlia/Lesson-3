@@ -75,6 +75,10 @@
   --hl-hover: #fecaca;
   --hl-ink: #b91c1c;
 
+  /* Từ khóa tô sẵn (vàng) */
+  --key-bg: #fde68a;
+  --key-ink: #573a02;
+
   /* Radii & crisp cool elevation */
   --radius-xl: 16px;
   --radius-lg: 13px;
@@ -158,6 +162,9 @@
   --hl-bg: #451215;
   --hl-hover: #5e191e;
   --hl-ink: #fca5a5;
+
+  --key-bg: #4d3b06;
+  --key-ink: #fde68a;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.7);
   --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.85);
@@ -1290,6 +1297,13 @@ dialog.diagram-modal::backdrop {
   height: auto;
 }
 
+/* ---------- Sơ đồ trong câu hỏi ---------- */
+.q-diagram { margin: 4px 0 14px; }
+.q-diagram .mermaid { margin: 0; }
+.q-diagram .mermaid:not([data-processed]) { visibility: hidden; max-height: 220px; overflow: hidden; }
+.q-diagram .mermaid svg { max-height: 420px; }
+.q-diagram-note { margin-top: 6px; font-size: 13px; color: var(--muted); }
+
 /* ---------- Topic Note Cards Mapped to Quiz Questions ---------- */
 .topic-grid {
   display: grid;
@@ -1644,6 +1658,34 @@ dialog.diagram-modal::backdrop {
 .prose-block p:last-child { margin-bottom: 0; }
 
 /* ---------- Highlight cá nhân (đỏ) do người học bôi chọn ---------- */
+mark.hl-key {
+  background: var(--key-bg);
+  color: var(--key-ink);
+  font-weight: 700;
+  padding: 1px 3px;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.memo-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 13px;
+  background: var(--note-bg);
+  border: 1px solid var(--note-border);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.memo-tip > span { min-width: 0; }
+.memo-tip .svg-ic { margin-top: 2px; color: var(--warn); }
+.fc-explain + .memo-tip { margin-top: 0; }
+.hl-panel .drill-switch { margin-block: 10px; }
 mark.hl-user {
   background: var(--hl-bg);
   color: var(--hl-ink);

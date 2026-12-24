@@ -1,0 +1,20 @@
+%% che: ConcreteStrategyA=X1, ConcreteStrategyB=X2, Strategy=X, strategy=x
+classDiagram
+  class Context {
+    -strategy: Strategy
+    +setStrategy(s: Strategy)
+    +doWork()
+  }
+  class Strategy {
+    <<interface>>
+    +algorithm()
+  }
+  class ConcreteStrategyA {
+    +algorithm()
+  }
+  class ConcreteStrategyB {
+    +algorithm()
+  }
+  Context o--> Strategy
+  Strategy <|.. ConcreteStrategyA
+  Strategy <|.. ConcreteStrategyB

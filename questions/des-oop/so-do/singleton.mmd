@@ -1,0 +1,8 @@
+%% che: Singleton=X
+classDiagram
+  class Singleton {
+    -uniqueInstance: Singleton$
+    -Singleton()
+    +getInstance()$ Singleton
+  }
+  Singleton --> Singleton : uniqueInstance

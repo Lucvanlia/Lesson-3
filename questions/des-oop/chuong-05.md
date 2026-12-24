@@ -193,6 +193,7 @@
 - nguon: OOSD330879_Review.pdf (Câu 118)
 - goc: true
 - cau-hoi: Sơ đồ lớp dưới đây là cấu trúc của mẫu thiết kế nào?
+- so-do: so-do/builder.mmd
 - A: Adapter
 - B: Strategy
 - C: Builder
@@ -237,6 +238,7 @@
 - nguon: OOSD330879_Review.pdf (Câu 122)
 - goc: true
 - cau-hoi: Sơ đồ lớp dưới đây là cấu trúc của mẫu thiết kế nào?
+- so-do: so-do/adapter.mmd
 - A: Adapter
 - B: Singleton
 - C: Strategy
@@ -292,6 +294,7 @@
 - nguon: OOSD330879_Review.pdf (Câu 127)
 - goc: true
 - cau-hoi: Sơ đồ lớp dưới đây là cấu trúc của mẫu thiết kế nào?
+- so-do: so-do/singleton.mmd
 - A: Builder
 - B: Adapter
 - C: Strategy
@@ -402,6 +405,7 @@
 - nguon: OOSD330879_Review.pdf (Câu 137)
 - goc: true
 - cau-hoi: Sơ đồ lớp dưới đây là cấu trúc của mẫu thiết kế nào?
+- so-do: so-do/strategy.mmd
 - A: Singleton
 - B: Adapter
 - C: Strategy

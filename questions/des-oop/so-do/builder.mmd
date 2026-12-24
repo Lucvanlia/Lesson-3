@@ -1,0 +1,27 @@
+%% che: ConcreteBuilderA=X1, ConcreteBuilderB=X2, Builder=X, builder=x, buildPart=step
+classDiagram
+  class Director {
+    -builder: Builder
+    +construct()
+  }
+  class Builder {
+    <<interface>>
+    +buildPartA()
+    +buildPartB()
+  }
+  class ConcreteBuilderA {
+    +buildPartA()
+    +buildPartB()
+    +getResult() Product
+  }
+  class ConcreteBuilderB {
+    +buildPartA()
+    +buildPartB()
+    +getResult() Product
+  }
+  class Product
+  Director o--> Builder
+  Builder <|.. ConcreteBuilderA
+  Builder <|.. ConcreteBuilderB
+  ConcreteBuilderA ..> Product : «create»
+  ConcreteBuilderB ..> Product : «create»
