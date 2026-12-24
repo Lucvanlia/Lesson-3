@@ -112,5 +112,6 @@ Có 2 loại tô: **đỏ** = người học tự bôi (mục này), **vàng** =
 ## 7. Khi sửa `app.js` / `style.css`
 - Giữ **tương thích ngược**: đừng xóa nhánh render legacy (chương cũ còn dùng `lesson.topics`/`diagrams`/`summary`/`table`).
 - Thêm loại khối mới: viết nhánh trong `renderBlock()`, thêm CSS vào mục "LESSON BLOCK SYSTEM", cập nhật bảng ở mục 4 của file này.
-- Tiến độ, ghi chú & highlight cá nhân lưu ở `localStorage` (`ontap_course_progress_v2`, `ontap_personal_notes_v1`, `ontap_highlights_v2`) — đổi cấu trúc thì nhớ đổi tên khóa.
+- Tiến độ, ghi chú, highlight cá nhân & **lịch sử thi thử** lưu ở `localStorage` (`ontap_course_progress_v2`, `ontap_personal_notes_v1`, `ontap_highlights_v2`, `ontap_exam_history_v1`) — đổi cấu trúc thì nhớ đổi tên khóa.
+- **Lịch sử thi thử** (`ontap_exam_history_v1` = `{ [subjectId]: [attempt…] }`, mới nhất xếp đầu, giữ ≤30 lần): khi **Nộp bài** ở màn Thi thử, `persistExamAttempt()` lưu điểm tổng/câu gốc, điểm từng chương, danh sách câu sai (câu hỏi + đáp án đúng + giải thích) và kết quả tự luận. Trang môn học có khu **"Lịch sử thi thử & chương cần ôn"** (`examHistoryHtml` + `wireExamHistory` trong `app.js`, style `.exam-hist-*` trong `style.css`): gợi ý chương < 70% cần ưu tiên ôn, mỗi lần thi bung ra xem lại câu sai, có nút xóa từng lần / xóa tất cả.
 - Không thêm thư viện nặng; giữ phong cách tối giản, responsive, có dark-friendly focus states sẵn có.

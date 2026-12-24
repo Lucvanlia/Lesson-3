@@ -2211,6 +2211,62 @@ mark.hl-user:hover { background: var(--hl-hover); }
   font-size: 13.5px;
 }
 
+/* ---------- Exam history (Lịch sử thi thử) ---------- */
+.exam-hist-empty {
+  font-size: 13.5px;
+  color: var(--muted);
+  padding: 4px 2px;
+  line-height: 1.6;
+}
+
+.exam-hist-rec {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13.5px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.exam-hist-rec.warn { border-left: 4px solid #d97706; background: color-mix(in srgb, #d97706 8%, var(--card)); }
+.exam-hist-rec.ok { border-left: 4px solid var(--accent); background: var(--card-subtle); }
+.exam-hist-rec strong { display: inline-flex; align-items: center; gap: 6px; }
+
+.exam-hist-list { display: flex; flex-direction: column; gap: 8px; }
+
+details.exam-hist-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+details.exam-hist-item > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+details.exam-hist-item > summary::-webkit-details-marker { display: none; }
+details.exam-hist-item > summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1;
+}
+details.exam-hist-item[open] > summary::after { content: "−"; }
+details.exam-hist-item[open] > summary { border-bottom: 1px solid var(--border); }
+.exam-hist-date { color: var(--muted); font-family: var(--mono); font-size: 12.5px; }
+.exam-hist-score { font-weight: 700; }
+.exam-hist-body { padding: 4px 14px 14px; }
+.exam-hist-body .ch-stat-grid { margin: 6px 0 10px; }
+
 /* ---------- Essays + KaTeX ---------- */
 details.essay-card {
   background: var(--card);

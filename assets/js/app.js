@@ -13,6 +13,7 @@
   const HL_KEY = "ontap_highlights_v2";
   const PRESET_KEY = "ontap_preset_hl_v1";
   const DRILL_KEY = "ontap_drill_settings_v1";
+  const EXAM_KEY = "ontap_exam_history_v1";
   const COURSE_DATA = window.COURSE_DATA || { subjects: [], byId: {} };
   const ENGINE = window.ESSAY_ENGINE;
 
@@ -61,6 +62,45 @@
   const progress = loadJson(STORAGE_KEY);
   const userNotes = loadJson(NOTES_KEY);
   const hlStore = loadJson(HL_KEY);
+  // Mock-exam history: { [subjectId]: [ { id, ts, total, right, gocTotal, gocRight, byCh[], wrong[], essays{} }, ... ] }
+  const examHistory = loadJson(EXAM_KEY);
+
+  const MAX_EXAM_HISTORY = 30;
+
+  function getExamHistory(subjectId) {
+    return Array.isArray(examHistory[subjectId]) ? examHistory[subjectId] : [];
+  }
+
+  // Lưu/ghi đè một lần thi theo id (upsert). Mới nhất xếp đầu, giữ tối đa MAX_EXAM_HISTORY lần.
+  function persistExamAttempt(subjectId, attempt) {
+    let list = getExamHistory(subjectId).filter((a) => a.id !== attempt.id);
+    list.unshift(attempt);
+    if (list.length > MAX_EXAM_HISTORY) list = list.slice(0, MAX_EXAM_HISTORY);
+    examHistory[subjectId] = list;
+    saveJson(EXAM_KEY, examHistory);
+  }
+
+  function deleteExamAttempt(subjectId, id) {
+    examHistory[subjectId] = getExamHistory(subjectId).filter((a) => a.id !== id);
+    if (examHistory[subjectId].length === 0) delete examHistory[subjectId];
+    saveJson(EXAM_KEY, examHistory);
+  }
+
+  function clearExamHistory(subjectId) {
+    delete examHistory[subjectId];
+    saveJson(EXAM_KEY, examHistory);
+  }
+
+  function fmtExamDate(ts) {
+    try {
+      return new Date(ts).toLocaleString("vi-VN", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit",
+      });
+    } catch {
+      return "";
+    }
+  }
 
   // Chapter view & study state
   const quizState = {
@@ -105,6 +145,7 @@
     answers: {},
     submitted: false,
     essayResults: {},
+    attemptId: null,
   };
 
   function esc(str) {
@@ -1043,6 +1084,9 @@
         <h2 class="section-title">Lộ trình các chương</h2>
         <div class="chapter-grid">${chapterCards}</div>
 
+        <h2 class="section-title">Lịch sử thi thử &amp; chương cần ôn</h2>
+        <section class="box" id="exam-history-box">${examHistoryHtml(subj)}</section>
+
         ${
           hasEssays
             ? `<h2 class="section-title">Bài tập tự luận</h2>
@@ -1065,6 +1109,129 @@
     });
 
     renderMath(document.getElementById("essays-container"));
+    wireExamHistory(subj);
+    const histBox = document.getElementById("exam-history-box");
+    if (histBox) renderMath(histBox);
+  }
+
+  /* ========================================================================
+     EXAM HISTORY (Lịch sử thi thử — lưu ở localStorage, xem lại câu sai)
+     ======================================================================== */
+  function attemptDetailsHtml(subj, a) {
+    const pct = a.total ? Math.round((a.right / a.total) * 100) : 0;
+    const chRows = (a.byCh || [])
+      .map((c) => {
+        const cpct = c.total ? c.ok / c.total : 1;
+        const weakBadge = cpct < 0.7 ? `<span class="badge badge-warn">Cần ôn</span>` : "";
+        return `<div class="ch-stat-item"><span><strong>${esc(c.code)}</strong> · ${esc(c.title)} ${weakBadge}</span><span style="font-family:var(--mono);font-weight:600;">${c.ok}/${c.total}</span></div>`;
+      })
+      .join("");
+
+    const wrongHtml = (a.wrong || []).length
+      ? (a.wrong || [])
+          .map(
+            (w) => `
+              <div class="wrong-item">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                  <strong>Câu ${w.examIndex}</strong>
+                  <span class="badge">${esc(w.chapterCode)}</span>
+                  ${w.goc ? `<span class="badge badge-goc">Câu gốc</span>` : ""}
+                  <span class="badge">Bạn chọn: ${w.sel && w.sel.length ? esc(w.sel.join(", ")) : "Chưa làm"}</span>
+                  <span class="badge badge-ok">Đáp án: ${esc((w.dapAn || []).join(", "))}</span>
+                </div>
+                <div style="font-weight:600;margin-bottom:4px;">${highlightText(w.cauHoi, subj.id, w.qid)}</div>
+                <div style="color:var(--muted);">${highlightText(w.giaiThich, subj.id, w.qid)}</div>
+              </div>`
+          )
+          .join("")
+      : `<div class="explain-box ok"><strong>Không có câu sai</strong> trong lần thi này.</div>`;
+
+    const essayChips =
+      a.essays && Object.keys(a.essays).length
+        ? `<div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;">${[1, 2, 3, 4]
+            .filter((id) => a.essays[id])
+            .map((id) => `<span class="badge badge-ok">Tự luận ${id}: ${esc(a.essays[id])}</span>`)
+            .join("")}</div>`
+        : "";
+
+    return `
+      <details class="exam-hist-item">
+        <summary>
+          <span class="exam-hist-date">${fmtExamDate(a.ts)}</span>
+          <span class="exam-hist-score">${a.right}/${a.total} câu · ${pct}%</span>
+          ${a.gocTotal ? `<span class="badge badge-goc">Gốc ${a.gocRight}/${a.gocTotal}</span>` : ""}
+        </summary>
+        <div class="exam-hist-body">
+          <div style="font-weight:700;font-size:13.5px;margin:4px 0 6px;">Điểm theo chương:</div>
+          <div class="ch-stat-grid">${chRows}</div>
+          ${essayChips}
+          <div style="font-weight:700;font-size:13.5px;margin:12px 0 6px;">Câu sai / chưa làm (${(a.wrong || []).length} câu):</div>
+          ${wrongHtml}
+          <div style="margin-top:10px;"><button type="button" class="btn btn-sm" data-del-attempt="${a.id}">Xóa lần thi này</button></div>
+        </div>
+      </details>`;
+  }
+
+  function examHistoryHtml(subj) {
+    const list = getExamHistory(subj.id);
+    if (list.length === 0) {
+      return `<div class="exam-hist-empty">Chưa có lần thi thử nào được lưu. Bấm <strong>Thi thử</strong> ở trên rồi <strong>Nộp bài</strong> — kết quả (điểm, câu sai, chương cần ôn) sẽ tự lưu vào trình duyệt này để xem lại sau.</div>`;
+    }
+
+    // Gộp điểm theo chương trên tất cả lần thi để gợi ý chương cần ôn.
+    const agg = {};
+    list.forEach((a) =>
+      (a.byCh || []).forEach((c) => {
+        if (!agg[c.chapterId]) agg[c.chapterId] = { code: c.code, title: c.title, ok: 0, total: 0 };
+        agg[c.chapterId].ok += c.ok;
+        agg[c.chapterId].total += c.total;
+      })
+    );
+    const weak = Object.values(agg)
+      .filter((c) => c.total > 0)
+      .map((c) => ({ ...c, pct: c.ok / c.total }))
+      .sort((x, y) => x.pct - y.pct)
+      .filter((c) => c.pct < 0.7)
+      .slice(0, 4);
+
+    const recHtml = weak.length
+      ? `<div class="exam-hist-rec warn"><strong>${ICONS.target} Nên ưu tiên ôn lại:</strong> ${weak
+          .map((c) => `<span class="badge badge-warn">${esc(c.code)} · ${Math.round(c.pct * 100)}%</span>`)
+          .join(" ")}</div>`
+      : `<div class="exam-hist-rec ok"><strong>${ICONS.target} Các chương đều ổn</strong> — đạt ≥70% trên tất cả lần thi đã lưu.</div>`;
+
+    const items = list.map((a) => attemptDetailsHtml(subj, a)).join("");
+
+    return `
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Đã lưu <strong>${list.length}</strong> lần thi gần nhất trên trình duyệt này. Bấm từng lần để xem câu sai &amp; chương cần ôn.</div>
+      ${recHtml}
+      <div class="exam-hist-list">${items}</div>
+      <div style="margin-top:10px;"><button type="button" class="btn btn-sm" id="btn-clear-exam-hist">Xóa toàn bộ lịch sử thi</button></div>
+    `;
+  }
+
+  function wireExamHistory(subj) {
+    const box = document.getElementById("exam-history-box");
+    if (!box) return;
+    const rerender = () => {
+      box.innerHTML = examHistoryHtml(subj);
+      renderMath(box);
+      wireExamHistory(subj);
+    };
+    const clearBtn = document.getElementById("btn-clear-exam-hist");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        if (!window.confirm("Xóa toàn bộ lịch sử thi thử của môn này? Không thể hoàn tác.")) return;
+        clearExamHistory(subj.id);
+        rerender();
+      });
+    }
+    box.querySelectorAll("[data-del-attempt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        deleteExamAttempt(subj.id, Number(btn.dataset.delAttempt));
+        rerender();
+      });
+    });
   }
 
   /* ========================================================================
@@ -2836,6 +3003,7 @@
     examState.answers = {};
     examState.submitted = false;
     examState.essayResults = {};
+    examState.attemptId = null;
   }
 
   function renderExam(subjectId) {
@@ -2926,6 +3094,37 @@
         }
       });
 
+      // Lưu lại lần thi này vào trình duyệt (upsert theo attemptId) để xem lại sau.
+      if (examState.attemptId) {
+        persistExamAttempt(subj.id, {
+          id: examState.attemptId,
+          ts: examState.attemptId,
+          total,
+          right: totalRight,
+          gocTotal,
+          gocRight,
+          byCh: Object.entries(byCh).map(([chapterId, c]) => ({
+            chapterId,
+            code: c.code,
+            title: c.title,
+            ok: c.ok,
+            total: c.total,
+          })),
+          wrong: wrongList.map(({ q, sel }) => ({
+            examIndex: q.examIndex,
+            chapterCode: q.chapterCode,
+            chapterId: q.chapterId,
+            goc: !!q.goc,
+            sel,
+            dapAn: q.dapAn,
+            cauHoi: q.cauHoi,
+            giaiThich: q.giaiThich,
+            qid: q.id,
+          })),
+          essays: { ...examState.essayResults },
+        });
+      }
+
       const essaySummaryItems = [1, 2, 3, 4].map((id) => {
         const res = examState.essayResults[id];
         return `<span class="badge ${res ? "badge-ok" : ""}">Bài ${id}: ${res ? esc(res) : "chưa chấm"}</span>`;
@@ -2937,6 +3136,7 @@
             <div style="font-size:13px;color:var(--muted);">Kết quả Phần I — Trắc nghiệm</div>
             <div class="result-score">${totalRight}/${total} câu đúng</div>
             ${gocTotal > 0 ? `<div style="font-size:13.5px;color:var(--muted);margin-top:4px;">Câu gốc trong đề thật: <strong>${gocRight}/${gocTotal}</strong></div>` : ""}
+            <div style="font-size:12.5px;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:5px;">${ICONS.save} Đã lưu kết quả vào trình duyệt — xem lại ở <a href="#/subject/${subj.id}">trang môn học</a>.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="btn-new-exam">Thi lại đề mới</button>
@@ -3101,6 +3301,7 @@
 
     document.getElementById("exam-submit").addEventListener("click", () => {
       examState.submitted = true;
+      examState.attemptId = Date.now();
       renderExamMcqBox(subj);
       box.scrollIntoView({ behavior: "smooth" });
     });
